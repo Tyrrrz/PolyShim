@@ -24,23 +24,6 @@ internal static class MemberPolyfills_Net70_ArgumentException
             if (string.IsNullOrEmpty(argument))
                 throw new ArgumentException("The value cannot be an empty string.", paramName);
         }
-
-        // https://learn.microsoft.com/dotnet/api/system.argumentexception.throwifnullorwhitespace
-        public static void ThrowIfNullOrWhiteSpace(
-            string? argument,
-            [CallerArgumentExpression(nameof(argument))] string? paramName = null
-        )
-        {
-            ArgumentNullException.ThrowIfNull(argument, paramName);
-
-            if (string.IsNullOrWhiteSpace(argument))
-            {
-                throw new ArgumentException(
-                    "The value cannot be an empty string or composed entirely of whitespace.",
-                    paramName
-                );
-            }
-        }
     }
 }
 #endif
