@@ -1,6 +1,5 @@
 #if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETSTANDARD) || (NETFRAMEWORK)
 #nullable enable
-#pragma warning disable CS0436
 
 namespace System.Collections.Generic;
 

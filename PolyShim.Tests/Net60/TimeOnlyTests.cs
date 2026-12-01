@@ -1,20 +1,19 @@
 using System;
 using System.Globalization;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class TimeOnlyTests
 {
-    [Fact]
+    [Test]
     public void Constants_Test()
     {
         TimeOnly.MinValue.Should().Be(new TimeOnly(0, 0, 0));
         TimeOnly.MaxValue.Ticks.Should().Be(TimeSpan.TicksPerDay - 1);
     }
 
-    [Fact]
+    [Test]
     public void Constructor_Test()
     {
         // Act
@@ -27,7 +26,7 @@ public class TimeOnlyTests
         time.Millisecond.Should().Be(500);
     }
 
-    [Fact]
+    [Test]
     public void Add_Test()
     {
         // Arrange
@@ -44,7 +43,7 @@ public class TimeOnlyTests
         wrappedDays.Should().Be(1);
     }
 
-    [Fact]
+    [Test]
     public void IsBetween_Test()
     {
         // Act & assert
@@ -70,7 +69,7 @@ public class TimeOnlyTests
             .BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void From_Test()
     {
         // Act & assert
@@ -81,7 +80,7 @@ public class TimeOnlyTests
         TimeOnly.FromTimeSpan(new TimeSpan(13, 45, 30)).Should().Be(new TimeOnly(13, 45, 30));
     }
 
-    [Fact]
+    [Test]
     public void ToTimeSpan_Test()
     {
         // Arrange
@@ -94,7 +93,7 @@ public class TimeOnlyTests
         timeSpan.Should().Be(new TimeSpan(13, 45, 30));
     }
 
-    [Fact]
+    [Test]
     public void CompareTo_Test()
     {
         // Arrange
@@ -107,7 +106,7 @@ public class TimeOnlyTests
         a.CompareTo(a).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void Equals_Test()
     {
         // Arrange
@@ -131,7 +130,7 @@ public class TimeOnlyTests
         (new TimeOnly(1, 0, 0) - new TimeOnly(23, 0, 0)).Should().Be(TimeSpan.FromHours(2));
     }
 
-    [Fact]
+    [Test]
     public void GetHashCode_Test()
     {
         // Arrange
@@ -144,7 +143,7 @@ public class TimeOnlyTests
         a.GetHashCode().Should().NotBe(c.GetHashCode());
     }
 
-    [Fact]
+    [Test]
     public void ToString_Test()
     {
         // Arrange
@@ -154,7 +153,7 @@ public class TimeOnlyTests
         time.ToString("HH:mm:ss", CultureInfo.InvariantCulture).Should().Be("13:45:30");
     }
 
-    [Fact]
+    [Test]
     public void Parse_Test()
     {
         // Act
@@ -164,7 +163,7 @@ public class TimeOnlyTests
         time.Should().Be(new TimeOnly(13, 45, 30));
     }
 
-    [Fact]
+    [Test]
     public void ParseExact_Test()
     {
         // Act
@@ -174,7 +173,7 @@ public class TimeOnlyTests
         time.Should().Be(new TimeOnly(13, 45, 30));
     }
 
-    [Fact]
+    [Test]
     public void TryParse_Test()
     {
         // Act
@@ -190,7 +189,7 @@ public class TimeOnlyTests
         time.Should().Be(new TimeOnly(13, 45, 30));
     }
 
-    [Fact]
+    [Test]
     public void TryParse_Failure_Test()
     {
         // Act
@@ -200,7 +199,7 @@ public class TimeOnlyTests
         success.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryParse_WithDateComponent_Failure_Test()
     {
         // Arrange & Act
@@ -210,7 +209,7 @@ public class TimeOnlyTests
         success.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryParseExact_Test()
     {
         // Act

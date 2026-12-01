@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
+using TUnit.Core.Enums;
 
 namespace PolyShim.Tests.Net110;
 
@@ -59,7 +59,7 @@ public class ProcessTests
         }
     }
 
-    [Fact]
+    [Test]
     public void StartAndForget_StartInfo_Test()
     {
         // Act
@@ -69,7 +69,7 @@ public class ProcessTests
         processId.Should().BePositive();
     }
 
-    [Fact]
+    [Test]
     public void StartAndForget_FileName_Test()
     {
         // Act
@@ -82,7 +82,7 @@ public class ProcessTests
         processId.Should().BePositive();
     }
 
-    [Fact]
+    [Test]
     public void StartAndForget_StartInfo_Null_Test()
     {
         // Act & assert
@@ -90,7 +90,7 @@ public class ProcessTests
         act.Should().Throw<ArgumentNullException>();
     }
 
-    [Fact]
+    [Test]
     public void StartAndForget_StartInfo_ShellExecute_Test()
     {
         // Arrange
@@ -102,7 +102,7 @@ public class ProcessTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void StartAndForget_StartInfo_Redirected_Test()
     {
         // Act & assert
@@ -110,7 +110,7 @@ public class ProcessTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void StartAndForget_FileName_Null_Test()
     {
         // Act & assert
@@ -118,7 +118,7 @@ public class ProcessTests
         act.Should().Throw<ArgumentNullException>();
     }
 
-    [Fact]
+    [Test]
     public void StartAndForget_FileName_Empty_Test()
     {
         // Act & assert
@@ -126,7 +126,7 @@ public class ProcessTests
         act.Should().Throw<ArgumentException>();
     }
 
-    [Fact]
+    [Test]
     public void TryGetProcessById_Test()
     {
         // Act
@@ -140,7 +140,7 @@ public class ProcessTests
         process.Dispose();
     }
 
-    [Fact]
+    [Test]
     public void TryGetProcessById_NotFound_Test()
     {
         // Act
@@ -151,9 +151,9 @@ public class ProcessTests
         process.Should().BeNull();
     }
 
-    [Theory]
-    [InlineData(0)]
-    [InlineData(-1)]
+    [Test]
+    [Arguments(0)]
+    [Arguments(-1)]
     public void TryGetProcessById_Invalid_Test(int processId)
     {
         // Act & assert
@@ -161,7 +161,7 @@ public class ProcessTests
         act.Should().Throw<ArgumentOutOfRangeException>();
     }
 
-    [Fact]
+    [Test]
     public void ReadAllBytes_Test()
     {
         // Arrange
@@ -175,11 +175,10 @@ public class ProcessTests
         Encoding.UTF8.GetString(standardError).Trim().Should().Be("err");
     }
 
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     public void ReadAllBytes_Large_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         // Both streams have to be drained concurrently, otherwise the process blocks
         using var process = StartProcess(
@@ -194,7 +193,7 @@ public class ProcessTests
         standardError.Should().HaveCount(500000);
     }
 
-    [Fact]
+    [Test]
     public void ReadAllBytes_NotRedirected_Test()
     {
         // Arrange
@@ -207,7 +206,7 @@ public class ProcessTests
         process.WaitForExit();
     }
 
-    [Fact]
+    [Test]
     public void ReadAllBytes_Timeout_Test()
     {
         // Arrange
@@ -225,7 +224,7 @@ public class ProcessTests
         }
     }
 
-    [Fact]
+    [Test]
     public void ReadAllBytes_StreamFailure_Test()
     {
         // Arrange
@@ -249,7 +248,7 @@ public class ProcessTests
         }
     }
 
-    [Fact]
+    [Test]
     public void ReadAllBytes_InvalidTimeout_Test()
     {
         // Arrange
@@ -262,7 +261,7 @@ public class ProcessTests
         process.WaitForExit();
     }
 
-    [Fact]
+    [Test]
     public void ReadAllText_Test()
     {
         // Arrange
@@ -276,7 +275,7 @@ public class ProcessTests
         standardError.Trim().Should().Be("err");
     }
 
-    [Fact]
+    [Test]
     public void ReadAllLines_Test()
     {
         // Arrange
@@ -304,11 +303,10 @@ public class ProcessTests
             .Equal("err1", "err2");
     }
 
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     public void ReadAllLines_LineBreaks_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         // Same line break rules as TextReader.ReadLine(): "\r", "\n", "\r\n", no trailing empty line
         using var process = StartProcess(
@@ -322,11 +320,10 @@ public class ProcessTests
         lines.Should().Equal("a", "b", "c", "", "d");
     }
 
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     public void ReadAllLines_LineBreaks_Split_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         // "\r\n" may be split across separate reads, which must still produce a single line break
         using var process = StartProcess(
@@ -340,11 +337,10 @@ public class ProcessTests
         lines.Should().Equal("a", "b");
     }
 
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     public void ReadAllLines_MultiByte_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         // Multi-byte characters may be split across separate reads (octal escapes, as POSIX printf has no \x).
         // The output is longer than 4 bytes because native doesn't split lines on shorter outputs.
@@ -359,7 +355,7 @@ public class ProcessTests
         lines.Should().Equal("abc\u00e9");
     }
 
-    [Fact]
+    [Test]
     public void ReadAllLines_NotRedirected_Test()
     {
         // Arrange
@@ -372,7 +368,7 @@ public class ProcessTests
         process.WaitForExit();
     }
 
-    [Fact]
+    [Test]
     public void ReadAllLines_Timeout_Test()
     {
         // Arrange
@@ -390,11 +386,10 @@ public class ProcessTests
         }
     }
 
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     public void ReadAllLines_EarlyDisposal_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         using var process = StartProcess(CreateStartInfo("exec yes", ""));
 
@@ -414,7 +409,7 @@ public class ProcessTests
         }
     }
 
-    [Fact]
+    [Test]
     public void ReadAllLines_StreamFailure_Test()
     {
         // Arrange
@@ -438,7 +433,7 @@ public class ProcessTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllBytesAsync_Test()
     {
         // Arrange
@@ -452,7 +447,7 @@ public class ProcessTests
         Encoding.UTF8.GetString(standardError).Trim().Should().Be("err");
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllBytesAsync_NotRedirected_Test()
     {
         // Arrange
@@ -465,7 +460,7 @@ public class ProcessTests
         process.WaitForExit();
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllBytesAsync_Cancellation_Test()
     {
         // Arrange
@@ -484,7 +479,7 @@ public class ProcessTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllTextAsync_Test()
     {
         // Arrange
@@ -498,7 +493,7 @@ public class ProcessTests
         standardError.Trim().Should().Be("err");
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllLinesAsync_Test()
     {
         // Arrange
@@ -528,11 +523,10 @@ public class ProcessTests
             .Equal("err1", "err2");
     }
 
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     public async Task ReadAllBytesAsync_Large_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         // Both streams have to be drained concurrently, otherwise the process blocks
         using var process = StartProcess(
@@ -547,7 +541,7 @@ public class ProcessTests
         standardError.Should().HaveCount(500000);
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllBytesAsync_StreamFailure_Test()
     {
         // Arrange
@@ -571,11 +565,10 @@ public class ProcessTests
         }
     }
 
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     public async Task ReadAllLinesAsync_LineBreaks_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         // Same line break rules as TextReader.ReadLine(): "\r", "\n", "\r\n", no trailing empty line
         using var process = StartProcess(
@@ -594,11 +587,10 @@ public class ProcessTests
         lines.Should().Equal("a", "b", "c", "", "d");
     }
 
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     public async Task ReadAllLinesAsync_LineBreaks_Split_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         // "\r\n" may be split across separate reads, which must still produce a single line break
         using var process = StartProcess(
@@ -617,11 +609,10 @@ public class ProcessTests
         lines.Should().Equal("a", "b");
     }
 
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     public async Task ReadAllLinesAsync_MultiByte_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         // Multi-byte characters may be split across separate reads (octal escapes, as POSIX printf has no \x).
         // The output is longer than 4 bytes because native doesn't split lines on shorter outputs.
@@ -641,7 +632,7 @@ public class ProcessTests
         lines.Should().Equal("abc\u00e9");
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllLinesAsync_Cancellation_Test()
     {
         // Arrange
@@ -664,7 +655,7 @@ public class ProcessTests
         }
     }
 
-    [Fact]
+    [Test]
     public void RunAndCaptureText_StartInfo_Test()
     {
         // Act
@@ -678,7 +669,7 @@ public class ProcessTests
         output.ProcessId.Should().BePositive();
     }
 
-    [Fact]
+    [Test]
     public void RunAndCaptureText_FileName_Test()
     {
         // Act
@@ -693,7 +684,7 @@ public class ProcessTests
         output.ExitStatus.ExitCode.Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void RunAndCaptureText_ExitCode_Test()
     {
         // Act
@@ -704,7 +695,7 @@ public class ProcessTests
         output.ExitStatus.Canceled.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void RunAndCaptureText_NotRedirected_Test()
     {
         // Act & assert
@@ -712,7 +703,7 @@ public class ProcessTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void RunAndCaptureText_ShellExecute_Test()
     {
         // Arrange
@@ -724,7 +715,7 @@ public class ProcessTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void RunAndCaptureText_Null_Test()
     {
         // Act & assert
@@ -732,7 +723,7 @@ public class ProcessTests
         act.Should().Throw<ArgumentNullException>();
     }
 
-    [Fact]
+    [Test]
     public void RunAndCaptureText_FileName_Empty_Test()
     {
         // Act & assert
@@ -740,7 +731,7 @@ public class ProcessTests
         act.Should().Throw<ArgumentException>();
     }
 
-    [Fact]
+    [Test]
     public void RunAndCaptureText_Timeout_Test()
     {
         // Act & assert
@@ -750,11 +741,10 @@ public class ProcessTests
         act.Should().Throw<TimeoutException>();
     }
 
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     public void RunAndCaptureText_Timeout_Exit_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         // The streams are closed right away, but the process itself keeps running
         var startInfo = CreateStartInfo("exec >&- 2>&-; exec sleep 30", string.Empty);
@@ -766,7 +756,7 @@ public class ProcessTests
         output.ExitStatus.Canceled.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task RunAndCaptureTextAsync_StartInfo_Test()
     {
         // Act
@@ -780,7 +770,7 @@ public class ProcessTests
         output.ProcessId.Should().BePositive();
     }
 
-    [Fact]
+    [Test]
     public async Task RunAndCaptureTextAsync_FileName_Test()
     {
         // Act
@@ -795,7 +785,7 @@ public class ProcessTests
         output.ExitStatus.ExitCode.Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public async Task RunAndCaptureTextAsync_ExitCode_Test()
     {
         // Act
@@ -806,7 +796,7 @@ public class ProcessTests
         output.ExitStatus.Canceled.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public async Task RunAndCaptureTextAsync_NotRedirected_Test()
     {
         // Act & assert
@@ -814,7 +804,7 @@ public class ProcessTests
         await act.Should().ThrowAsync<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public async Task RunAndCaptureTextAsync_FileName_Empty_Test()
     {
         // Act & assert
@@ -822,7 +812,7 @@ public class ProcessTests
         await act.Should().ThrowAsync<ArgumentException>();
     }
 
-    [Fact]
+    [Test]
     public async Task RunAndCaptureTextAsync_Cancellation_Test()
     {
         // Arrange
@@ -835,11 +825,10 @@ public class ProcessTests
         await act.Should().ThrowAsync<OperationCanceledException>();
     }
 
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     public async Task RunAndCaptureTextAsync_Cancellation_Exit_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         // The streams are closed right away, but the process itself keeps running
         var startInfo = CreateStartInfo("exec >&- 2>&-; exec sleep 30", string.Empty);
@@ -852,7 +841,7 @@ public class ProcessTests
         output.ExitStatus.Canceled.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Run_StartInfo_Test()
     {
         // Act
@@ -863,7 +852,7 @@ public class ProcessTests
         status.Canceled.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Run_FileName_Test()
     {
         // Act
@@ -877,7 +866,7 @@ public class ProcessTests
         status.Canceled.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Run_FileName_Silent_Test()
     {
         // Act
@@ -891,7 +880,7 @@ public class ProcessTests
         status.ExitCode.Should().Be(4);
     }
 
-    [Fact]
+    [Test]
     public void Run_FileName_Silent_Timeout_Test()
     {
         // The process keeps the redirected streams open, so draining them never completes
@@ -907,7 +896,7 @@ public class ProcessTests
         status.Canceled.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Run_Null_Test()
     {
         // Act & assert
@@ -915,7 +904,7 @@ public class ProcessTests
         act.Should().Throw<ArgumentNullException>();
     }
 
-    [Fact]
+    [Test]
     public void Run_ShellExecute_Test()
     {
         // Arrange
@@ -929,7 +918,7 @@ public class ProcessTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void Run_Redirected_Test()
     {
         // Act & assert
@@ -937,7 +926,7 @@ public class ProcessTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void Run_FileName_Empty_Test()
     {
         // Act & assert
@@ -945,7 +934,7 @@ public class ProcessTests
         act.Should().Throw<ArgumentException>();
     }
 
-    [Fact]
+    [Test]
     public void Run_Timeout_Invalid_Test()
     {
         // Act & assert
@@ -955,7 +944,7 @@ public class ProcessTests
         act.Should().Throw<ArgumentOutOfRangeException>();
     }
 
-    [Fact]
+    [Test]
     public void Run_Timeout_Test()
     {
         // Act
@@ -968,7 +957,7 @@ public class ProcessTests
         status.Canceled.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Run_Timeout_Exit_Test()
     {
         // Act
@@ -982,7 +971,7 @@ public class ProcessTests
         status.Canceled.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public async Task RunAsync_StartInfo_Test()
     {
         // Act
@@ -993,7 +982,7 @@ public class ProcessTests
         status.Canceled.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public async Task RunAsync_FileName_Test()
     {
         // Act
@@ -1007,7 +996,7 @@ public class ProcessTests
         status.Canceled.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public async Task RunAsync_FileName_Silent_Test()
     {
         // Act
@@ -1021,7 +1010,7 @@ public class ProcessTests
         status.ExitCode.Should().Be(4);
     }
 
-    [Fact]
+    [Test]
     public async Task RunAsync_FileName_Silent_Cancellation_Test()
     {
         // Arrange
@@ -1039,7 +1028,7 @@ public class ProcessTests
         status.Canceled.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task RunAsync_Null_Test()
     {
         // Act & assert
@@ -1047,7 +1036,7 @@ public class ProcessTests
         await act.Should().ThrowAsync<ArgumentNullException>();
     }
 
-    [Fact]
+    [Test]
     public async Task RunAsync_Redirected_Test()
     {
         // Act & assert
@@ -1055,7 +1044,7 @@ public class ProcessTests
         await act.Should().ThrowAsync<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public async Task RunAsync_FileName_Empty_Test()
     {
         // Act & assert
@@ -1063,7 +1052,7 @@ public class ProcessTests
         await act.Should().ThrowAsync<ArgumentException>();
     }
 
-    [Fact]
+    [Test]
     public async Task RunAsync_Cancellation_Test()
     {
         // Arrange
@@ -1079,7 +1068,7 @@ public class ProcessTests
         status.Canceled.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void WaitForExitStatus_Test()
     {
         // Arrange
@@ -1093,7 +1082,7 @@ public class ProcessTests
         status.Canceled.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryWaitForExitStatus_Test()
     {
         // Arrange
@@ -1107,7 +1096,7 @@ public class ProcessTests
         status!.ExitCode.Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void TryWaitForExitStatus_Timeout_Test()
     {
         // Arrange
@@ -1134,7 +1123,7 @@ public class ProcessTests
         }
     }
 
-    [Fact]
+    [Test]
     public void TryWaitForExitStatus_Timeout_Invalid_Test()
     {
         // Arrange
@@ -1145,7 +1134,7 @@ public class ProcessTests
         act.Should().Throw<ArgumentOutOfRangeException>();
     }
 
-    [Fact]
+    [Test]
     public async Task WaitForExitStatusAsync_Test()
     {
         // Arrange
@@ -1159,7 +1148,7 @@ public class ProcessTests
         status.Canceled.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public async Task WaitForExitStatusAsync_Cancellation_Test()
     {
         // Arrange

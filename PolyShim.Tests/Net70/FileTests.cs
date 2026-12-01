@@ -1,17 +1,16 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PolyShim.Tests.Utils.Extensions;
-using Xunit;
+using TUnit.Core.Enums;
 
 namespace PolyShim.Tests.Net70;
 
 public class FileTests
 {
-    [Fact]
+    [Test]
     public async Task ReadLinesAsync_Test()
     {
         // Arrange
@@ -35,12 +34,11 @@ public class FileTests
         }
     }
 
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     [UnsupportedOSPlatform("windows")]
     public void SetUnixFileMode_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         var tempFilePath = Path.GetTempFileName();
 

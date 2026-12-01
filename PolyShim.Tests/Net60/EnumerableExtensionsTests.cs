@@ -2,13 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class EnumerableExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Chunk_Test()
     {
         // Arrange
@@ -26,7 +25,7 @@ public class EnumerableExtensionsTests
             ]);
     }
 
-    [Fact]
+    [Test]
     public void DistinctBy_Test()
     {
         // Arrange
@@ -54,7 +53,7 @@ public class EnumerableExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void ElementAt_Test()
     {
         // Arrange
@@ -65,7 +64,7 @@ public class EnumerableExtensionsTests
         source.ElementAt(^2).Should().Be(4);
     }
 
-    [Fact]
+    [Test]
     public void ElementAtOrDefault_Test()
     {
         // Arrange
@@ -78,7 +77,7 @@ public class EnumerableExtensionsTests
         source.ElementAtOrDefault(^10).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void ExceptBy_Test()
     {
         // Arrange
@@ -102,7 +101,7 @@ public class EnumerableExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void FirstOrDefault_Test()
     {
         // Act & assert
@@ -110,7 +109,7 @@ public class EnumerableExtensionsTests
         Array.Empty<int>().FirstOrDefault(69).Should().Be(69);
     }
 
-    [Fact]
+    [Test]
     public void FirstOrDefault_Predicate_Test()
     {
         // Arrange
@@ -121,7 +120,7 @@ public class EnumerableExtensionsTests
         source.FirstOrDefault(x => x > 5, 69).Should().Be(69);
     }
 
-    [Fact]
+    [Test]
     public void IntersectBy_Test()
     {
         // Arrange
@@ -145,7 +144,7 @@ public class EnumerableExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void LastOrDefault_Test()
     {
         // Act & assert
@@ -153,7 +152,7 @@ public class EnumerableExtensionsTests
         Array.Empty<int>().LastOrDefault(69).Should().Be(69);
     }
 
-    [Fact]
+    [Test]
     public void LastOrDefault_Predicate_Test()
     {
         // Arrange
@@ -164,7 +163,7 @@ public class EnumerableExtensionsTests
         source.LastOrDefault(x => x > 5, 69).Should().Be(69);
     }
 
-    [Fact]
+    [Test]
     public void Max_Test()
     {
         // Arrange
@@ -174,7 +173,7 @@ public class EnumerableExtensionsTests
         source.Max(Comparer<int>.Default).Should().Be(5);
     }
 
-    [Fact]
+    [Test]
     public void MaxBy_Test()
     {
         // Arrange
@@ -194,7 +193,7 @@ public class EnumerableExtensionsTests
         result.Value.Should().Be(69);
     }
 
-    [Fact]
+    [Test]
     public void Min_Test()
     {
         // Arrange
@@ -204,7 +203,7 @@ public class EnumerableExtensionsTests
         source.Min(Comparer<int>.Default).Should().Be(1);
     }
 
-    [Fact]
+    [Test]
     public void MinBy_Test()
     {
         // Arrange
@@ -224,7 +223,7 @@ public class EnumerableExtensionsTests
         result.Value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void SingleOrDefault_Test()
     {
         // Act & assert
@@ -232,7 +231,7 @@ public class EnumerableExtensionsTests
         Array.Empty<int>().SingleOrDefault(69).Should().Be(69);
     }
 
-    [Fact]
+    [Test]
     public void SingleOrDefault_Predicate_Test()
     {
         // Arrange
@@ -243,7 +242,7 @@ public class EnumerableExtensionsTests
         source.SingleOrDefault(x => x > 5, 69).Should().Be(69);
     }
 
-    [Fact]
+    [Test]
     public void Take_Test()
     {
         // Arrange
@@ -253,7 +252,7 @@ public class EnumerableExtensionsTests
         source.Take(2..^1).Should().Equal(3, 4);
     }
 
-    [Fact]
+    [Test]
     public void UnionBy_Test()
     {
         // Arrange
@@ -284,7 +283,7 @@ public class EnumerableExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void Zip_ThreeSequences_Test()
     {
         // Arrange
@@ -302,7 +301,7 @@ public class EnumerableExtensionsTests
         result[2].Should().Be((3, "c", true));
     }
 
-    [Fact]
+    [Test]
     public void Zip_ThreeSequences_UnequalLength_Test()
     {
         // Arrange

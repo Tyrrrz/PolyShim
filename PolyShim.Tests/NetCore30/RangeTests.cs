@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
 public class RangeTests
 {
-    [Fact]
+    [Test]
     public void Slice_Test()
     {
         // Arrange
@@ -18,7 +17,7 @@ public class RangeTests
         str[6..].Should().Be("world!");
     }
 
-    [Fact]
+    [Test]
     public void Equals_Test()
     {
         // Arrange
@@ -34,7 +33,7 @@ public class RangeTests
         a.Equals(null).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void GetHashCode_Test()
     {
         // Arrange
@@ -47,7 +46,7 @@ public class RangeTests
         a.GetHashCode().Should().NotBe(c.GetHashCode());
     }
 
-    [Fact]
+    [Test]
     public void ToString_Test()
     {
         // Act & Assert
@@ -56,7 +55,7 @@ public class RangeTests
         Range.All.ToString().Should().Be("0..^0");
     }
 
-    [Fact]
+    [Test]
     public void StartAt_Test()
     {
         // Act
@@ -67,7 +66,7 @@ public class RangeTests
         range.End.Equals(Index.End).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void EndAt_Test()
     {
         // Act
@@ -78,7 +77,7 @@ public class RangeTests
         range.End.Equals(new Index(5)).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void All_Test()
     {
         // Act

@@ -1,12 +1,11 @@
 using System.Linq;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class EnumerableExtensionsTests
 {
-    [Fact]
+    [Test]
     public void SkipLast_Test()
     {
         // Arrange
@@ -16,7 +15,7 @@ public class EnumerableExtensionsTests
         source.SkipLast(3).Should().Equal(1, 2);
     }
 
-    [Fact]
+    [Test]
     public void TakeLast_Test()
     {
         // Arrange
@@ -26,7 +25,7 @@ public class EnumerableExtensionsTests
         source.TakeLast(3).Should().Equal(3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void ToHashSet_Test()
     {
         // Arrange

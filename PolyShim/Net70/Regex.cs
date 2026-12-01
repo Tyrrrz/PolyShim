@@ -1,6 +1,5 @@
 #if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
-#pragma warning disable CS0436
 
 using System;
 using System.Text.RegularExpressions;

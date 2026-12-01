@@ -1,13 +1,12 @@
 using System;
 using System.Buffers;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class ReadOnlySequenceTests
 {
-    [Fact]
+    [Test]
     public void Slice_Test()
     {
         // Arrange
@@ -30,7 +29,7 @@ public class ReadOnlySequenceTests
             .Equal(30, 40, 50);
     }
 
-    [Fact]
+    [Test]
     public void GetPosition_Test()
     {
         // Arrange
@@ -44,7 +43,7 @@ public class ReadOnlySequenceTests
         sliced.ToArray().Should().Equal(4, 5);
     }
 
-    [Fact]
+    [Test]
     public void CopyTo_Test()
     {
         // Arrange
@@ -58,7 +57,7 @@ public class ReadOnlySequenceTests
         destination.Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void PositionOf_Test()
     {
         // Arrange
@@ -72,7 +71,7 @@ public class ReadOnlySequenceTests
         sequence.Slice(position!.Value).ToArray().Should().Equal(7, 8);
     }
 
-    [Fact]
+    [Test]
     public void ToArray_Test()
     {
         // Arrange
@@ -85,7 +84,7 @@ public class ReadOnlySequenceTests
         array.Should().Equal(3, 1, 4, 1, 5);
     }
 
-    [Fact]
+    [Test]
     public void SegmentConstructor_Test()
     {
         // Arrange

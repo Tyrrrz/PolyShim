@@ -189,7 +189,7 @@
 
       <!--
         FEATURE_VALUETASK: ValueTask + ValueTask<T> + awaiters + async method builders.
-        The compatibility package provides the complete set on .NET Framework (any) and .NET Standard >= 2.0;
+        The compatibility package provides the complete set on .NET Framework and any referenced .NET Standard target;
         on older .NET Core it only ships ValueTask<T>, so those TFMs are excluded here.
         On .NET Standard >= 2.1, these types are available natively without the package.
       -->
@@ -201,7 +201,7 @@
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
         >true</FeatureValueTask>
       <FeatureValueTask
-        Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0')) AND @(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Threading.Tasks.Extensions'))"
+        Condition="$(IsNetStandard) AND @(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Threading.Tasks.Extensions'))"
         >true</FeatureValueTask>
       <FeatureValueTask
         Condition="$(IsNetFramework) AND @(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Threading.Tasks.Extensions'))"
@@ -211,7 +211,7 @@
 
       <!--
         FEATURE_VALUETASK_SOURCES: IValueTaskSource<T>, ValueTaskSourceStatus, and ValueTaskSourceOnCompletedFlags.
-        The compatibility package provides these on .NET Framework >= 4.6.1 and .NET Standard >= 2.0;
+        The compatibility package provides these on referenced .NET Standard targets and .NET Framework >= 4.6.1;
         on older .NET Core these types are not included.
         On .NET Standard >= 2.1, these types are available natively without the package.
       -->
@@ -223,7 +223,7 @@
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
         >true</FeatureValueTaskSources>
       <FeatureValueTaskSources
-        Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0')) AND @(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Threading.Tasks.Extensions'))"
+        Condition="$(IsNetStandard) AND @(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Threading.Tasks.Extensions'))"
         >true</FeatureValueTaskSources>
       <FeatureValueTaskSources
         Condition="$(IsNetFramework) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '4.6.1')) AND @(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Threading.Tasks.Extensions'))"

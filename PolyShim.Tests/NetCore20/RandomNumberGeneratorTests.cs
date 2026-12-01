@@ -1,13 +1,12 @@
 using System.Linq;
 using System.Security.Cryptography;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class RandomNumberGeneratorTests
 {
-    [Fact]
+    [Test]
     public void GetBytes_PartialArray_Test()
     {
         for (var i = 0; i < 100; i++)
@@ -26,7 +25,7 @@ public class RandomNumberGeneratorTests
         }
     }
 
-    [Fact]
+    [Test]
     public void GetBytes_EmptyCount_Test()
     {
         // Arrange
@@ -40,7 +39,7 @@ public class RandomNumberGeneratorTests
         data.Should().OnlyContain(b => b == 0);
     }
 
-    [Fact]
+    [Test]
     public void GetNonZeroBytes_Array_Test()
     {
         for (var i = 0; i < 100; i++)

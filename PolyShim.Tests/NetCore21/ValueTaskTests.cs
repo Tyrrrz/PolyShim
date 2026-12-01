@@ -1,6 +1,5 @@
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
@@ -17,7 +16,7 @@ file static class ValueTaskHelpers
 
 public class ValueTaskTests
 {
-    [Fact]
+    [Test]
     public void Default_Test()
     {
         // Act
@@ -30,7 +29,7 @@ public class ValueTaskTests
         task.IsCanceled.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public async Task FromResult_Test()
     {
         // Arrange
@@ -45,7 +44,7 @@ public class ValueTaskTests
         (await task.ConfigureAwait(true)).Should().Be(42);
     }
 
-    [Fact]
+    [Test]
     public async Task FromTask_Test()
     {
         // Arrange
@@ -68,7 +67,7 @@ public class ValueTaskTests
         (await taskOfT.ConfigureAwait(true)).Should().Be(42);
     }
 
-    [Fact]
+    [Test]
     public async Task AsyncMethodBuilder_Test()
     {
         // Act
@@ -79,7 +78,7 @@ public class ValueTaskTests
         result.Should().Be(42);
     }
 
-    [Fact]
+    [Test]
     public async Task AsTask_Test()
     {
         // Arrange
@@ -99,7 +98,7 @@ public class ValueTaskTests
         result.Should().Be(42);
     }
 
-    [Fact]
+    [Test]
     public void Equals_Test()
     {
         // Arrange

@@ -1,13 +1,12 @@
 using System;
 using System.Diagnostics;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
 public class ProcessTests
 {
-    [Fact]
+    [Test]
     public void WaitForExit_TimeSpan_Test()
     {
         // Arrange
@@ -32,7 +31,7 @@ public class ProcessTests
         process.HasExited.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void WaitForExit_TimeSpan_Timeout_Test()
     {
         // Arrange

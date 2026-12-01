@@ -3,13 +3,12 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class TextWriterTests
 {
-    [Fact]
+    [Test]
     public async Task FlushAsync_Test()
     {
         // Arrange
@@ -24,7 +23,7 @@ public class TextWriterTests
         stream.ToArray().Should().StartWith("Hello"u8.ToArray());
     }
 
-    [Fact]
+    [Test]
     public async Task FlushAsync_Cancellation_Test()
     {
         // Arrange
@@ -34,7 +33,7 @@ public class TextWriterTests
         await cts.CancelAsync();
 
         // Act & Assert
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        await Assert.ThrowsAsync<OperationCanceledException>(async () =>
         {
             await writer.FlushAsync(cts.Token);
         });

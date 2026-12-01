@@ -1,13 +1,12 @@
 using System;
 using System.Text;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class EncoderTests
 {
-    [Fact]
+    [Test]
     public void Convert_Test()
     {
         // Arrange
@@ -31,7 +30,7 @@ public class EncoderTests
         buffer.AsSpan(0, bytesUsed).ToArray().Should().Equal(Encoding.UTF8.GetBytes(text));
     }
 
-    [Fact]
+    [Test]
     public void Convert_Partial_Test()
     {
         // Arrange

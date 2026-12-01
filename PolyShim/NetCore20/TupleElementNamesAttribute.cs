@@ -1,6 +1,5 @@
 #if !FEATURE_VALUETUPLE
 #nullable enable
-#pragma warning disable CS0436
 
 namespace System.Runtime.CompilerServices;
 

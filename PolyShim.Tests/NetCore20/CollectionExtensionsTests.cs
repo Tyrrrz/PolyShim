@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class CollectionExtensionsTests
 {
-    [Fact]
+    [Test]
     public void GetValueOrDefault_Test()
     {
         // Arrange
@@ -22,7 +21,7 @@ public class CollectionExtensionsTests
         dictionary.GetValueOrDefault("d").Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void Remove_IDictionary_Test()
     {
         // Arrange
@@ -39,7 +38,7 @@ public class CollectionExtensionsTests
         dictionary.Should().HaveCount(1);
     }
 
-    [Fact]
+    [Test]
     public void Remove_IDictionary_NonExistent_Test()
     {
         // Arrange
@@ -54,7 +53,7 @@ public class CollectionExtensionsTests
         dictionary.Should().HaveCount(1);
     }
 
-    [Fact]
+    [Test]
     public void TryAdd_IDictionary_Test()
     {
         // Arrange
@@ -71,7 +70,7 @@ public class CollectionExtensionsTests
         dictionary.Should().HaveCount(3);
     }
 
-    [Fact]
+    [Test]
     public void TryAdd_IDictionary_Exists_Test()
     {
         // Arrange

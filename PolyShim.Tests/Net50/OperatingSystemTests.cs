@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
 public class OperatingSystemTests
 {
-    [Fact]
+    [Test]
     public void IsLinuxMacOsWindows_Test()
     {
         // Act
@@ -34,7 +33,7 @@ public class OperatingSystemTests
 #endif
     }
 
-    [Fact]
+    [Test]
     public void IsWindowsVersionAtLeast_Test()
     {
         // Act & assert

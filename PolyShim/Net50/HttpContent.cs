@@ -2,7 +2,6 @@
 // HttpClient is not available on all target frameworks within this TFM range without a NuGet package reference
 #if FEATURE_HTTPCLIENT
 #nullable enable
-#pragma warning disable CS0436
 
 using System.IO;
 using System.Net;

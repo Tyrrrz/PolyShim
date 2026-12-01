@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class HashSetTests
 {
-    [Fact]
+    [Test]
     public void TryGetValue_Test()
     {
         // Arrange
@@ -21,7 +20,7 @@ public class HashSetTests
         actualValue.Should().Be("banana");
     }
 
-    [Fact]
+    [Test]
     public void TryGetValue_NotFound_Test()
     {
         // Arrange
@@ -35,7 +34,7 @@ public class HashSetTests
         actualValue.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void TryGetValue_CustomComparer_Test()
     {
         // Arrange

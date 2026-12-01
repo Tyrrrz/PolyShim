@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class RandomTests
 {
-    [Fact]
+    [Test]
     public void Shared_Test()
     {
         // Act & assert
@@ -14,7 +13,7 @@ public class RandomTests
         Random.Shared.Next(1, 100).Should().BeInRange(1, 99);
     }
 
-    [Fact]
+    [Test]
     public void NextInt64_Test()
     {
         // Act & assert
@@ -26,7 +25,7 @@ public class RandomTests
         }
     }
 
-    [Fact]
+    [Test]
     public void NextSingle_Test()
     {
         // Act & assert

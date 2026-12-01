@@ -1,13 +1,12 @@
 using System;
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net110;
 
 public class ReadOnlyMemoryStreamTests
 {
-    [Fact]
+    [Test]
     public void Read_Test()
     {
         // Arrange
@@ -24,7 +23,7 @@ public class ReadOnlyMemoryStreamTests
         stream.Position.Should().Be(5);
     }
 
-    [Fact]
+    [Test]
     public void Read_Empty_Test()
     {
         // Arrange
@@ -39,7 +38,7 @@ public class ReadOnlyMemoryStreamTests
         stream.ReadByte().Should().Be(-1);
     }
 
-    [Fact]
+    [Test]
     public void Seek_Test()
     {
         // Arrange
@@ -56,7 +55,7 @@ public class ReadOnlyMemoryStreamTests
         stream.Position.Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void Write_NotSupported_Test()
     {
         // Arrange
@@ -71,7 +70,7 @@ public class ReadOnlyMemoryStreamTests
         setLengthAct.Should().Throw<NotSupportedException>();
     }
 
-    [Fact]
+    [Test]
     public void Dispose_Test()
     {
         // Arrange

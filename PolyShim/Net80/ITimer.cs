@@ -1,6 +1,5 @@
 #if !FEATURE_TIMEPROVIDER
 #nullable enable
-#pragma warning disable CS0436
 
 namespace System.Threading;
 

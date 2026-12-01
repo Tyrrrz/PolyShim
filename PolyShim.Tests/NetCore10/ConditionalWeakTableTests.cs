@@ -1,12 +1,11 @@
 using System.Runtime.CompilerServices;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore10;
 
 public class ConditionalWeakTableTests
 {
-    [Fact]
+    [Test]
     public void GetValue_Test()
     {
         // Arrange
@@ -24,7 +23,7 @@ public class ConditionalWeakTableTests
         existingValue.Should().Be("hello");
     }
 
-    [Fact]
+    [Test]
     public void TryGetValue_Test()
     {
         // Arrange
@@ -40,7 +39,7 @@ public class ConditionalWeakTableTests
         table.TryGetValue(missingKey, out _).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Remove_Test()
     {
         // Arrange

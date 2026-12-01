@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
 public class EnumTests
 {
-    [Fact]
+    [Test]
     public void IsDefined_Test()
     {
         // Act & assert
@@ -15,7 +14,7 @@ public class EnumTests
         Enum.IsDefined((DayOfWeek)7).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void GetNames_Test()
     {
         // Act & assert
@@ -24,7 +23,7 @@ public class EnumTests
             .Equal("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday");
     }
 
-    [Fact]
+    [Test]
     public void GetValues_Test()
     {
         // Act & assert

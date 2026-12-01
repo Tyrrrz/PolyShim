@@ -1,7 +1,6 @@
 #if !FEATURE_BASE64URL
 #if (NETCOREAPP && !NET9_0_OR_GREATER) || (NETSTANDARD) || (NETFRAMEWORK)
 #nullable enable
-#pragma warning disable CS0436
 
 using System.Diagnostics.CodeAnalysis;
 using System.Text;

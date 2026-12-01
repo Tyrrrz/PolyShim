@@ -1,13 +1,12 @@
 using System;
 using System.Security.Cryptography;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class RandomNumberGeneratorTests
 {
-    [Fact]
+    [Test]
     public void GetHexString_Test()
     {
         // Act & assert
@@ -19,7 +18,7 @@ public class RandomNumberGeneratorTests
         }
     }
 
-    [Fact]
+    [Test]
     public void GetString_Test()
     {
         // Arrange
@@ -40,7 +39,7 @@ public class RandomNumberGeneratorTests
         }
     }
 
-    [Fact]
+    [Test]
     public void GetItems_Test()
     {
         // Arrange
@@ -61,7 +60,7 @@ public class RandomNumberGeneratorTests
         }
     }
 
-    [Fact]
+    [Test]
     public void GetItems_Span_Test()
     {
         // Arrange
@@ -83,7 +82,7 @@ public class RandomNumberGeneratorTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Shuffle_Test()
     {
         // Arrange

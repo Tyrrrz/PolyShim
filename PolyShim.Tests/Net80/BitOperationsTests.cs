@@ -1,13 +1,12 @@
 using System.Numerics;
 using System.Text;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class BitOperationsTests
 {
-    [Fact]
+    [Test]
     public void Crc32C_Byte_KnownCheckValue_Test()
     {
         // Arrange
@@ -24,7 +23,7 @@ public class BitOperationsTests
         crc.Should().Be(0xE3069283u);
     }
 
-    [Fact]
+    [Test]
     public void Crc32C_UInt16_MatchesByteByByte_Test()
     {
         // Arrange
@@ -40,7 +39,7 @@ public class BitOperationsTests
         viaUInt16.Should().Be(viaBytes);
     }
 
-    [Fact]
+    [Test]
     public void Crc32C_UInt32_MatchesByteByByte_Test()
     {
         // Arrange
@@ -58,7 +57,7 @@ public class BitOperationsTests
         viaUInt32.Should().Be(viaBytes);
     }
 
-    [Fact]
+    [Test]
     public void Crc32C_UInt64_MatchesUInt32Halves_Test()
     {
         // Arrange

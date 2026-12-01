@@ -3,13 +3,12 @@ using System.IO;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PolyShim.Tests.Utils.Extensions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class FileTests
 {
-    [Fact]
+    [Test]
     public async Task AppendAllLinesAsync_Test()
     {
         // Arrange
@@ -31,7 +30,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task AppendAllTextAsync_Test()
     {
         // Arrange
@@ -53,7 +52,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllBytesAsync_Test()
     {
         // Arrange
@@ -76,7 +75,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllLinesAsync_Test()
     {
         // Arrange
@@ -99,7 +98,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllTextAsync_Test()
     {
         // Arrange
@@ -122,7 +121,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task WriteAllBytesAsync_Test()
     {
         // Arrange
@@ -144,7 +143,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task WriteAllLinesAsync_Test()
     {
         // Arrange
@@ -166,7 +165,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task WriteAllTextAsync_Test()
     {
         // Arrange

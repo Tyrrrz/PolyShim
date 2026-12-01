@@ -1,13 +1,12 @@
 using System;
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net110;
 
 public class WritableMemoryStreamTests
 {
-    [Fact]
+    [Test]
     public void ReadWrite_Test()
     {
         // Arrange
@@ -25,7 +24,7 @@ public class WritableMemoryStreamTests
         buffer.Should().Equal(1, 2, 3, 0, 0);
     }
 
-    [Fact]
+    [Test]
     public void WriteBeyondCapacity_Throws_Test()
     {
         // Arrange
@@ -38,7 +37,7 @@ public class WritableMemoryStreamTests
         act.Should().Throw<NotSupportedException>();
     }
 
-    [Fact]
+    [Test]
     public void SeekPastCapacity_ThenWrite_Throws_Test()
     {
         // Arrange
@@ -53,7 +52,7 @@ public class WritableMemoryStreamTests
         act.Should().Throw<NotSupportedException>();
     }
 
-    [Fact]
+    [Test]
     public void SetLengthBeyondCapacity_Throws_Test()
     {
         // Arrange
@@ -67,7 +66,7 @@ public class WritableMemoryStreamTests
         stream.Length.Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void WritePastShrunkenLength_ExtendsAndZeroesGap_Test()
     {
         // Arrange
@@ -88,7 +87,7 @@ public class WritableMemoryStreamTests
         readBack.Should().Equal(1, 2, 0, 0, 42);
     }
 
-    [Fact]
+    [Test]
     public void Dispose_Test()
     {
         // Arrange

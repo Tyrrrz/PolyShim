@@ -2,13 +2,12 @@ using System;
 using System.Buffers;
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class BinaryWriterTests
 {
-    [Fact]
+    [Test]
     public void Write_ByteSpan_Test()
     {
         // Arrange
@@ -36,7 +35,7 @@ public class BinaryWriterTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Write_CharSpan_Test()
     {
         // Arrange

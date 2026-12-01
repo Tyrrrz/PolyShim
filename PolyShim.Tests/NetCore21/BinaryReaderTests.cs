@@ -2,13 +2,12 @@ using System;
 using System.Buffers;
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class BinaryReaderTests
 {
-    [Fact]
+    [Test]
     public void Read_ByteSpan_Test()
     {
         // Arrange
@@ -31,7 +30,7 @@ public class BinaryReaderTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Read_CharSpan_Test()
     {
         // Arrange

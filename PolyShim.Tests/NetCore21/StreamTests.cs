@@ -3,13 +3,12 @@ using System.Buffers;
 using System.IO;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class StreamTests
 {
-    [Fact]
+    [Test]
     public async Task CopyToAsync_Test()
     {
         // Arrange
@@ -23,7 +22,7 @@ public class StreamTests
         destination.ToArray().Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Read_Test()
     {
         // Arrange
@@ -45,7 +44,7 @@ public class StreamTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Write_Test()
     {
         // Arrange
@@ -72,7 +71,7 @@ public class StreamTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAsync_Test()
     {
         // Arrange
@@ -87,7 +86,7 @@ public class StreamTests
         buffer.Memory.ToArray().Should().StartWith([1, 2, 3, 4, 5]);
     }
 
-    [Fact]
+    [Test]
     public async Task WriteAsync_Test()
     {
         // Arrange

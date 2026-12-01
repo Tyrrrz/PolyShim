@@ -1,13 +1,12 @@
 using System;
 using System.Diagnostics;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class EnvironmentTests
 {
-    [Fact]
+    [Test]
     public void ProcessPath_Test()
     {
         // Arrange

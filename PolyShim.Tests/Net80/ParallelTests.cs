@@ -2,13 +2,12 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class ParallelTests
 {
-    [Fact]
+    [Test]
     public async Task ForAsync_Test()
     {
         // Act
@@ -23,24 +22,24 @@ public class ParallelTests
         sum.Should().Be(15);
     }
 
-    [Fact]
+    [Test]
     public async Task ForAsync_Cancellation_Test()
     {
         // Arrange
         var cancellationToken = new CancellationToken(true);
 
         // Act & assert
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await Parallel.ForAsync(1, 6, cancellationToken, async (_, innerCancellationToken) =>
             {
                 await Task.Delay(10, innerCancellationToken);
             })
         );
 
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
     }
 
-    [Fact]
+    [Test]
     public async Task ForAsync_MaxDegreeOfParallelism_Test()
     {
         // Arrange

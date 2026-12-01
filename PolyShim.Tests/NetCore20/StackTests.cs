@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class StackTests
 {
-    [Fact]
+    [Test]
     public void TryPeek_Test()
     {
         // Arrange
@@ -27,7 +26,7 @@ public class StackTests
         stack.Should().HaveCount(3);
     }
 
-    [Fact]
+    [Test]
     public void TryPeek_Empty_Test()
     {
         // Arrange
@@ -42,7 +41,7 @@ public class StackTests
         stack.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void TryPeek_AfterPop_Test()
     {
         // Arrange
@@ -60,7 +59,7 @@ public class StackTests
         stack.Should().HaveCount(1);
     }
 
-    [Fact]
+    [Test]
     public void TryPop_Test()
     {
         // Arrange
@@ -84,7 +83,7 @@ public class StackTests
         stack.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void TryPop_Empty_Test()
     {
         // Arrange

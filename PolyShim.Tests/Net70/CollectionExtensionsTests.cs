@@ -1,13 +1,12 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
 public class CollectionExtensionsTests
 {
-    [Fact]
+    [Test]
     public void AsReadOnly_IList_Test()
     {
         // Arrange
@@ -21,7 +20,7 @@ public class CollectionExtensionsTests
         readOnly.Should().Equal("a", "b", "c");
     }
 
-    [Fact]
+    [Test]
     public void AsReadOnly_IList_ReflectsChanges_Test()
     {
         // Arrange
@@ -36,7 +35,7 @@ public class CollectionExtensionsTests
         readOnly.Should().Equal("a", "b", "c");
     }
 
-    [Fact]
+    [Test]
     public void AsReadOnly_IDictionary_Test()
     {
         // Arrange

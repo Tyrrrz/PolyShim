@@ -2,13 +2,12 @@ using System;
 using System.IO;
 using System.IO.Compression;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class ZLibStreamTests
 {
-    [Fact]
+    [Test]
     public void Compress_Decompress_RoundTrip_Test()
     {
         // Arrange
@@ -31,7 +30,7 @@ public class ZLibStreamTests
         decompressed.ToArray().Should().Equal(data);
     }
 
-    [Fact]
+    [Test]
     public void Compress_Empty_Test()
     {
         // Arrange
@@ -56,7 +55,7 @@ public class ZLibStreamTests
         decompressed.ToArray().Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void Dispose_Test()
     {
         // Arrange
@@ -71,7 +70,7 @@ public class ZLibStreamTests
         act.Should().Throw<ObjectDisposedException>();
     }
 
-    [Fact]
+    [Test]
     public void Dispose_LeaveOpen_Test()
     {
         // Arrange

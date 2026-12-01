@@ -1,13 +1,12 @@
 using System;
 using System.Buffers;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class ReadOnlySequenceSegmentTests
 {
-    [Fact]
+    [Test]
     public void Memory_Test()
     {
         // Arrange
@@ -17,7 +16,7 @@ public class ReadOnlySequenceSegmentTests
         segment.Memory.ToArray().Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void NextAndRunningIndex_Test()
     {
         // Arrange

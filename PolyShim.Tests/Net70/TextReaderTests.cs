@@ -3,13 +3,12 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
 public class TextReaderTests
 {
-    [Fact]
+    [Test]
     public async Task ReadLineAsync_Test()
     {
         // Arrange
@@ -29,7 +28,7 @@ public class TextReaderTests
         line4.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public async Task ReadLineAsync_Cancellation_Test()
     {
         // Arrange
@@ -39,13 +38,13 @@ public class TextReaderTests
         await cts.CancelAsync();
 
         // Act & Assert
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        await Assert.ThrowsAsync<OperationCanceledException>(async () =>
         {
             await reader.ReadLineAsync(cts.Token);
         });
     }
 
-    [Fact]
+    [Test]
     public async Task ReadToEndAsync_Test()
     {
         // Arrange
@@ -59,7 +58,7 @@ public class TextReaderTests
         content.Should().Be("Hello, World!");
     }
 
-    [Fact]
+    [Test]
     public async Task ReadToEndAsync_Cancellation_Test()
     {
         // Arrange
@@ -69,7 +68,7 @@ public class TextReaderTests
         await cts.CancelAsync();
 
         // Act & Assert
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        await Assert.ThrowsAsync<OperationCanceledException>(async () =>
         {
             await reader.ReadToEndAsync(cts.Token);
         });

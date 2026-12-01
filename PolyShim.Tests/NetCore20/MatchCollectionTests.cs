@@ -1,13 +1,12 @@
 using System.Linq;
 using System.Text.RegularExpressions;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class MatchCollectionTests
 {
-    [Fact]
+    [Test]
     public void AsEnumerable_Test()
     {
         // Arrange
@@ -20,7 +19,7 @@ public class MatchCollectionTests
         enumerable.Should().Equal(matches.Cast<Match>());
     }
 
-    [Fact]
+    [Test]
     public void ToArray_Test()
     {
         // Arrange

@@ -3,13 +3,12 @@ using System.Collections.Concurrent;
 using System.Linq;
 using System.Threading;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore10;
 
 public class BlockingCollectionTests
 {
-    [Fact]
+    [Test]
     public void AddAndTake_Test()
     {
         // Arrange
@@ -25,7 +24,7 @@ public class BlockingCollectionTests
         collection.Take().Should().Be(2);
     }
 
-    [Fact]
+    [Test]
     public void TryTake_Test()
     {
         // Arrange
@@ -39,7 +38,7 @@ public class BlockingCollectionTests
         collection.TryTake(out _).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryTake_Timeout_Test()
     {
         // Arrange
@@ -51,7 +50,7 @@ public class BlockingCollectionTests
         collection.IsCompleted.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryTake_InvalidTimeout_Test()
     {
         // Arrange
@@ -62,7 +61,7 @@ public class BlockingCollectionTests
         act.Should().Throw<ArgumentOutOfRangeException>();
     }
 
-    [Fact]
+    [Test]
     public void TryTake_Blocking_Test()
     {
         // Arrange
@@ -84,7 +83,7 @@ public class BlockingCollectionTests
         item.Should().Be(42);
     }
 
-    [Fact]
+    [Test]
     public void CompleteAdding_Test()
     {
         // Arrange
@@ -110,7 +109,7 @@ public class BlockingCollectionTests
         take.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void CompleteAdding_Wakes_Test()
     {
         // Arrange
@@ -132,7 +131,7 @@ public class BlockingCollectionTests
         collection.IsCompleted.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void GetConsumingEnumerable_Test()
     {
         // Arrange

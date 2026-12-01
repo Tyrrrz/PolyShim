@@ -1,13 +1,11 @@
 using System;
-using System.Buffers;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class StringTests
 {
-    [Fact]
+    [Test]
     public void Contains_Char_Test()
     {
         // Arrange
@@ -18,7 +16,7 @@ public class StringTests
         str.Contains('B', StringComparison.Ordinal).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Contains_String_Test()
     {
         // Arrange
@@ -29,7 +27,7 @@ public class StringTests
         str.Contains("B", StringComparison.Ordinal).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Create_Test()
     {
         // Act & assert
@@ -42,14 +40,14 @@ public class StringTests
             .Be("xxxxx");
     }
 
-    [Fact]
+    [Test]
     public void Create_Empty_Test()
     {
         // Act & assert
         string.Create(0, 0, (_, _) => { }).Should().Be(string.Empty);
     }
 
-    [Fact]
+    [Test]
     public void Create_NegativeLength_Test()
     {
         // Act & assert
@@ -57,7 +55,7 @@ public class StringTests
         act.Should().Throw<ArgumentOutOfRangeException>();
     }
 
-    [Fact]
+    [Test]
     public void Create_NullAction_Test()
     {
         // Act & assert

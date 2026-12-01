@@ -2,13 +2,12 @@ using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
 public class ProcessTests
 {
-    [Fact]
+    [Test]
     public async Task WaitForExitAsync_Test()
     {
         // Arrange

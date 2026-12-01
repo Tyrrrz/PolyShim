@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class MemoryTests
 {
-    [Fact]
+    [Test]
     public void ImplicitConversion_Test()
     {
         // Act
@@ -16,7 +15,7 @@ public class MemoryTests
         memory.ToArray().Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Slice_Test()
     {
         // Arrange
@@ -28,7 +27,7 @@ public class MemoryTests
         memory.Slice(4, 1).ToArray().Should().Equal(50);
     }
 
-    [Fact]
+    [Test]
     public void CopyTo_Test()
     {
         // Arrange
@@ -42,7 +41,7 @@ public class MemoryTests
         destination.ToArray().Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void TryCopyTo_Test()
     {
         // Arrange
@@ -57,7 +56,7 @@ public class MemoryTests
         destination.ToArray().Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Equals_Test()
     {
         // Arrange
@@ -74,7 +73,7 @@ public class MemoryTests
         a.Equals(null).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void GetHashCode_Test()
     {
         // Arrange

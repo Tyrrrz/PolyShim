@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore10;
 
 public class WeakReferenceTests
 {
-    [Fact]
+    [Test]
     public void TryGetTarget_Test()
     {
         // Arrange
@@ -18,7 +17,7 @@ public class WeakReferenceTests
         target.Should().BeSameAs(obj);
     }
 
-    [Fact]
+    [Test]
     public void TryGetTarget_AfterSet_Test()
     {
         // Arrange

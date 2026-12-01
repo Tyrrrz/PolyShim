@@ -1,5 +1,4 @@
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
@@ -12,7 +11,7 @@ file class MyClass
 
 public class RequiredMemberAttributeTests
 {
-    [Fact]
+    [Test]
     public void Initialization_Test()
     {
         // Act

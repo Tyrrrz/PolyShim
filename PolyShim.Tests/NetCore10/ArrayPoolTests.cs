@@ -1,13 +1,12 @@
 using System;
 using System.Buffers;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore10;
 
 public class ArrayPoolTests
 {
-    [Fact]
+    [Test]
     public void Rent_Test()
     {
         // Act
@@ -17,14 +16,14 @@ public class ArrayPoolTests
         array.Length.Should().BeGreaterThanOrEqualTo(10);
     }
 
-    [Fact]
+    [Test]
     public void Rent_NegativeLength_Test()
     {
         // Act & assert
-        Assert.Throws<ArgumentOutOfRangeException>(() => ArrayPool<int>.Shared.Rent(-1));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => ArrayPool<int>.Shared.Rent(-1));
     }
 
-    [Fact]
+    [Test]
     public void Rent_SmallerThanCached_Test()
     {
         // Arrange
@@ -39,7 +38,7 @@ public class ArrayPoolTests
         smaller.Length.Should().BeGreaterThanOrEqualTo(8);
     }
 
-    [Fact]
+    [Test]
     public void Rent_LargerThanCached_Test()
     {
         // Arrange

@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net90;
 
 public class ConvertTests
 {
-    [Fact]
+    [Test]
     public void ToHexStringLower_Array_Test()
     {
         // Act & assert
@@ -15,7 +14,7 @@ public class ConvertTests
         Convert.ToHexStringLower("John"u8.ToArray(), 1, 2).Should().Be("6f68");
     }
 
-    [Fact]
+    [Test]
     public void ToHexStringLower_Span_Test()
     {
         // Act & assert

@@ -1,20 +1,19 @@
 using System;
 using System.Globalization;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class DateOnlyTests
 {
-    [Fact]
+    [Test]
     public void Constants_Test()
     {
         DateOnly.MinValue.Should().Be(new DateOnly(1, 1, 1));
         DateOnly.MaxValue.Should().Be(new DateOnly(9999, 12, 31));
     }
 
-    [Fact]
+    [Test]
     public void Constructor_Test()
     {
         // Act
@@ -29,7 +28,7 @@ public class DateOnlyTests
         new DateOnly(1, 1, 1).DayNumber.Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void Add_Test()
     {
         // Arrange
@@ -41,7 +40,7 @@ public class DateOnlyTests
         date.AddYears(1).Should().Be(new DateOnly(2024, 5, 17));
     }
 
-    [Fact]
+    [Test]
     public void From_Test()
     {
         // Act & assert
@@ -52,7 +51,7 @@ public class DateOnlyTests
         DateOnly.FromDayNumber(0).Should().Be(new DateOnly(1, 1, 1));
     }
 
-    [Fact]
+    [Test]
     public void ToDateTime_Test()
     {
         // Arrange
@@ -66,7 +65,7 @@ public class DateOnlyTests
         dateTime.Should().Be(new DateTime(2023, 5, 17, 13, 45, 30));
     }
 
-    [Fact]
+    [Test]
     public void CompareTo_Test()
     {
         // Arrange
@@ -79,7 +78,7 @@ public class DateOnlyTests
         a.CompareTo(a).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void Equals_Test()
     {
         // Arrange
@@ -101,7 +100,7 @@ public class DateOnlyTests
         (c >= a).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void GetHashCode_Test()
     {
         // Arrange
@@ -114,7 +113,7 @@ public class DateOnlyTests
         a.GetHashCode().Should().NotBe(c.GetHashCode());
     }
 
-    [Fact]
+    [Test]
     public void ToString_Test()
     {
         // Arrange
@@ -124,7 +123,7 @@ public class DateOnlyTests
         date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture).Should().Be("2023-05-17");
     }
 
-    [Fact]
+    [Test]
     public void Parse_Test()
     {
         // Act
@@ -134,7 +133,7 @@ public class DateOnlyTests
         date.Should().Be(new DateOnly(2023, 5, 17));
     }
 
-    [Fact]
+    [Test]
     public void ParseExact_Test()
     {
         // Act
@@ -144,7 +143,7 @@ public class DateOnlyTests
         date.Should().Be(new DateOnly(2023, 5, 17));
     }
 
-    [Fact]
+    [Test]
     public void TryParse_Test()
     {
         // Act
@@ -160,7 +159,7 @@ public class DateOnlyTests
         date.Should().Be(new DateOnly(2023, 5, 17));
     }
 
-    [Fact]
+    [Test]
     public void TryParse_Failure_Test()
     {
         // Act
@@ -170,7 +169,7 @@ public class DateOnlyTests
         success.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryParse_WithTimeComponent_Failure_Test()
     {
         // Arrange & Act
@@ -180,7 +179,7 @@ public class DateOnlyTests
         success.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryParseExact_Test()
     {
         // Act

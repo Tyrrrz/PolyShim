@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
@@ -11,7 +10,7 @@ public class CallerArgumentExpressionAttributeTests
         [CallerArgumentExpression("condition")] string? expression = null
     ) => expression;
 
-    [Fact]
+    [Test]
     public void Initialization_Test()
     {
         // Act

@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class DictionaryTests
 {
-    [Fact]
+    [Test]
     public void TryAdd_Test()
     {
         // Arrange
@@ -22,7 +21,7 @@ public class DictionaryTests
         dictionary.Should().HaveCount(3);
     }
 
-    [Fact]
+    [Test]
     public void TryAdd_Exists_Test()
     {
         // Arrange

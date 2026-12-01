@@ -1,13 +1,12 @@
 using System;
 using System.Buffers.Binary;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class BinaryPrimitivesTests
 {
-    [Fact]
+    [Test]
     public void ReverseEndianness_Int16_Test()
     {
         BinaryPrimitives.ReverseEndianness((short)0x1234).Should().Be(0x3412);
@@ -15,14 +14,14 @@ public class BinaryPrimitivesTests
         BinaryPrimitives.ReverseEndianness(unchecked((short)0xFF00)).Should().Be(0x00FF);
     }
 
-    [Fact]
+    [Test]
     public void ReverseEndianness_UInt16_Test()
     {
         BinaryPrimitives.ReverseEndianness((ushort)0x1234).Should().Be(0x3412);
         BinaryPrimitives.ReverseEndianness((ushort)0xFF00).Should().Be(0x00FF);
     }
 
-    [Fact]
+    [Test]
     public void ReverseEndianness_Int32_Test()
     {
         BinaryPrimitives.ReverseEndianness(0x12345678).Should().Be(0x78563412);
@@ -30,112 +29,112 @@ public class BinaryPrimitivesTests
         BinaryPrimitives.ReverseEndianness(unchecked((int)0xFF000000)).Should().Be(0x000000FF);
     }
 
-    [Fact]
+    [Test]
     public void ReverseEndianness_UInt32_Test()
     {
         BinaryPrimitives.ReverseEndianness(0x12345678U).Should().Be(0x78563412U);
         BinaryPrimitives.ReverseEndianness(0xFF000000U).Should().Be(0x000000FFU);
     }
 
-    [Fact]
+    [Test]
     public void ReverseEndianness_Int64_Test()
     {
         BinaryPrimitives.ReverseEndianness(0x0102030405060708L).Should().Be(0x0807060504030201L);
         BinaryPrimitives.ReverseEndianness(0L).Should().Be(0L);
     }
 
-    [Fact]
+    [Test]
     public void ReverseEndianness_UInt64_Test()
     {
         BinaryPrimitives.ReverseEndianness(0x0102030405060708UL).Should().Be(0x0807060504030201UL);
         BinaryPrimitives.ReverseEndianness(0UL).Should().Be(0UL);
     }
 
-    [Fact]
+    [Test]
     public void ReadInt16BigEndian_Test()
     {
         byte[] bytes = [0x12, 0x34, 0xFF];
         BinaryPrimitives.ReadInt16BigEndian(bytes).Should().Be(0x1234);
     }
 
-    [Fact]
+    [Test]
     public void ReadInt16LittleEndian_Test()
     {
         byte[] bytes = [0x34, 0x12, 0xFF];
         BinaryPrimitives.ReadInt16LittleEndian(bytes).Should().Be(0x1234);
     }
 
-    [Fact]
+    [Test]
     public void ReadUInt16BigEndian_Test()
     {
         byte[] bytes = [0xFF, 0x00];
         BinaryPrimitives.ReadUInt16BigEndian(bytes).Should().Be(0xFF00);
     }
 
-    [Fact]
+    [Test]
     public void ReadUInt16LittleEndian_Test()
     {
         byte[] bytes = [0x00, 0xFF];
         BinaryPrimitives.ReadUInt16LittleEndian(bytes).Should().Be(0xFF00);
     }
 
-    [Fact]
+    [Test]
     public void ReadInt32BigEndian_Test()
     {
         byte[] bytes = [0x12, 0x34, 0x56, 0x78];
         BinaryPrimitives.ReadInt32BigEndian(bytes).Should().Be(0x12345678);
     }
 
-    [Fact]
+    [Test]
     public void ReadInt32LittleEndian_Test()
     {
         byte[] bytes = [0x78, 0x56, 0x34, 0x12];
         BinaryPrimitives.ReadInt32LittleEndian(bytes).Should().Be(0x12345678);
     }
 
-    [Fact]
+    [Test]
     public void ReadUInt32BigEndian_Test()
     {
         byte[] bytes = [0xFF, 0x00, 0xFF, 0x00];
         BinaryPrimitives.ReadUInt32BigEndian(bytes).Should().Be(0xFF00FF00U);
     }
 
-    [Fact]
+    [Test]
     public void ReadUInt32LittleEndian_Test()
     {
         byte[] bytes = [0x00, 0xFF, 0x00, 0xFF];
         BinaryPrimitives.ReadUInt32LittleEndian(bytes).Should().Be(0xFF00FF00U);
     }
 
-    [Fact]
+    [Test]
     public void ReadInt64BigEndian_Test()
     {
         byte[] bytes = [0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08];
         BinaryPrimitives.ReadInt64BigEndian(bytes).Should().Be(0x0102030405060708L);
     }
 
-    [Fact]
+    [Test]
     public void ReadInt64LittleEndian_Test()
     {
         byte[] bytes = [0x08, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01];
         BinaryPrimitives.ReadInt64LittleEndian(bytes).Should().Be(0x0102030405060708L);
     }
 
-    [Fact]
+    [Test]
     public void ReadUInt64BigEndian_Test()
     {
         byte[] bytes = [0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08];
         BinaryPrimitives.ReadUInt64BigEndian(bytes).Should().Be(0x0102030405060708UL);
     }
 
-    [Fact]
+    [Test]
     public void ReadUInt64LittleEndian_Test()
     {
         byte[] bytes = [0x08, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01];
         BinaryPrimitives.ReadUInt64LittleEndian(bytes).Should().Be(0x0102030405060708UL);
     }
 
-    [Fact]
+    [Test]
     public void ReadSingleBigEndian_Test()
     {
         // 1.0f in IEEE 754: 0x3F800000
@@ -143,7 +142,7 @@ public class BinaryPrimitivesTests
         BinaryPrimitives.ReadSingleBigEndian(bytes).Should().Be(1.0f);
     }
 
-    [Fact]
+    [Test]
     public void ReadSingleLittleEndian_Test()
     {
         // 1.0f in IEEE 754: 0x3F800000 (little-endian bytes)
@@ -151,7 +150,7 @@ public class BinaryPrimitivesTests
         BinaryPrimitives.ReadSingleLittleEndian(bytes).Should().Be(1.0f);
     }
 
-    [Fact]
+    [Test]
     public void ReadDoubleBigEndian_Test()
     {
         // 1.0 in IEEE 754: 0x3FF0000000000000
@@ -159,7 +158,7 @@ public class BinaryPrimitivesTests
         BinaryPrimitives.ReadDoubleBigEndian(bytes).Should().Be(1.0);
     }
 
-    [Fact]
+    [Test]
     public void ReadDoubleLittleEndian_Test()
     {
         // 1.0 in IEEE 754: 0x3FF0000000000000 (little-endian bytes)
@@ -167,14 +166,14 @@ public class BinaryPrimitivesTests
         BinaryPrimitives.ReadDoubleLittleEndian(bytes).Should().Be(1.0);
     }
 
-    [Fact]
+    [Test]
     public void TryReadInt32BigEndian_TooShort_Test()
     {
         byte[] bytes = [0x01, 0x02];
         BinaryPrimitives.TryReadInt32BigEndian(bytes, out _).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryReadInt32BigEndian_Success_Test()
     {
         byte[] bytes = [0x12, 0x34, 0x56, 0x78];
@@ -182,14 +181,14 @@ public class BinaryPrimitivesTests
         value.Should().Be(0x12345678);
     }
 
-    [Fact]
+    [Test]
     public void TryReadInt64LittleEndian_TooShort_Test()
     {
         byte[] bytes = [0x01, 0x02, 0x03, 0x04];
         BinaryPrimitives.TryReadInt64LittleEndian(bytes, out _).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void WriteInt16BigEndian_Test()
     {
         var buf = new byte[2];
@@ -197,7 +196,7 @@ public class BinaryPrimitivesTests
         buf.Should().Equal(0x12, 0x34);
     }
 
-    [Fact]
+    [Test]
     public void WriteInt16LittleEndian_Test()
     {
         var buf = new byte[2];
@@ -205,7 +204,7 @@ public class BinaryPrimitivesTests
         buf.Should().Equal(0x34, 0x12);
     }
 
-    [Fact]
+    [Test]
     public void WriteInt32BigEndian_Test()
     {
         var buf = new byte[4];
@@ -213,7 +212,7 @@ public class BinaryPrimitivesTests
         buf.Should().Equal(0x12, 0x34, 0x56, 0x78);
     }
 
-    [Fact]
+    [Test]
     public void WriteInt32LittleEndian_Test()
     {
         var buf = new byte[4];
@@ -221,7 +220,7 @@ public class BinaryPrimitivesTests
         buf.Should().Equal(0x78, 0x56, 0x34, 0x12);
     }
 
-    [Fact]
+    [Test]
     public void WriteInt64BigEndian_Test()
     {
         var buf = new byte[8];
@@ -229,7 +228,7 @@ public class BinaryPrimitivesTests
         buf.Should().Equal(0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08);
     }
 
-    [Fact]
+    [Test]
     public void WriteInt64LittleEndian_Test()
     {
         var buf = new byte[8];
@@ -237,7 +236,7 @@ public class BinaryPrimitivesTests
         buf.Should().Equal(0x08, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01);
     }
 
-    [Fact]
+    [Test]
     public void WriteSingleBigEndian_Test()
     {
         var buf = new byte[4];
@@ -246,7 +245,7 @@ public class BinaryPrimitivesTests
         buf.Should().Equal(0x3F, 0x80, 0x00, 0x00);
     }
 
-    [Fact]
+    [Test]
     public void WriteSingleLittleEndian_Test()
     {
         var buf = new byte[4];
@@ -255,7 +254,7 @@ public class BinaryPrimitivesTests
         buf.Should().Equal(0x00, 0x00, 0x80, 0x3F);
     }
 
-    [Fact]
+    [Test]
     public void WriteDoubleBigEndian_Test()
     {
         var buf = new byte[8];
@@ -264,7 +263,7 @@ public class BinaryPrimitivesTests
         buf.Should().Equal(0x3F, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
     }
 
-    [Fact]
+    [Test]
     public void WriteDoubleLittleEndian_Test()
     {
         var buf = new byte[8];
@@ -273,14 +272,14 @@ public class BinaryPrimitivesTests
         buf.Should().Equal(0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0x3F);
     }
 
-    [Fact]
+    [Test]
     public void TryWriteInt32BigEndian_TooShort_Test()
     {
         var buf = new byte[2];
         BinaryPrimitives.TryWriteInt32BigEndian(buf, 0x12345678).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryWriteInt32BigEndian_Success_Test()
     {
         var buf = new byte[4];
@@ -288,7 +287,7 @@ public class BinaryPrimitivesTests
         buf.Should().Equal(0x12, 0x34, 0x56, 0x78);
     }
 
-    [Fact]
+    [Test]
     public void ReadWrite_RoundTrip_Int32BigEndian_Test()
     {
         var value = -123456789;
@@ -297,7 +296,7 @@ public class BinaryPrimitivesTests
         BinaryPrimitives.ReadInt32BigEndian(buf).Should().Be(value);
     }
 
-    [Fact]
+    [Test]
     public void ReadWrite_RoundTrip_DoubleBigEndian_Test()
     {
         var value = Math.PI;

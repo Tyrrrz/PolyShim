@@ -1,15 +1,16 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net90;
 
 public class TaskTests
 {
-    [Fact(Timeout = 5000)]
-    public async Task WhenEach_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WhenEach_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var tcs1 = new TaskCompletionSource();
@@ -41,8 +42,9 @@ public class TaskTests
         completedTasks.Should().Equal(tcs2.Task, tcs1.Task, tcs3.Task);
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WhenEach_Empty_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WhenEach_Empty_Test(CancellationToken cancellationToken)
     {
         // Act
         var tasks = new List<Task>();
@@ -55,8 +57,9 @@ public class TaskTests
         tasks.Should().BeEmpty();
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WhenEach_Exception_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WhenEach_Exception_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var tcs1 = new TaskCompletionSource();
@@ -86,13 +89,16 @@ public class TaskTests
 
         // Assert
         completedTasks.Should().Equal(tcs2.Task, tcs1.Task, tcs3.Task);
-        await Assert.ThrowsAsync<InvalidOperationException>(async () => await completedTasks[0]);
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
+            await completedTasks[0]
+        );
         await completedTasks[1];
         await completedTasks[2];
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WhenEach_Result_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WhenEach_Result_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var tcs1 = new TaskCompletionSource<int>();
@@ -127,8 +133,9 @@ public class TaskTests
         (await completedTasks[2]).Should().Be(33);
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WhenEach_Result_Empty_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WhenEach_Result_Empty_Test(CancellationToken cancellationToken)
     {
         // Act
         var tasks = new List<Task<int>>();
@@ -141,8 +148,9 @@ public class TaskTests
         tasks.Should().BeEmpty();
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WhenEach_Result_Exception_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WhenEach_Result_Exception_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var tcs1 = new TaskCompletionSource<int>();
@@ -172,7 +180,9 @@ public class TaskTests
 
         // Assert
         completedTasks.Should().Equal(tcs2.Task, tcs1.Task, tcs3.Task);
-        await Assert.ThrowsAsync<InvalidOperationException>(async () => await completedTasks[0]);
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
+            await completedTasks[0]
+        );
         (await completedTasks[1]).Should().Be(22);
         (await completedTasks[2]).Should().Be(33);
     }

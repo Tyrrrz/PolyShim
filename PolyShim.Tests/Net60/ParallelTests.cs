@@ -4,13 +4,12 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class ParallelTests
 {
-    [Fact]
+    [Test]
     public async Task ForEachAsync_Test()
     {
         // Arrange
@@ -28,7 +27,7 @@ public class ParallelTests
         results.Should().BeEquivalentTo(items);
     }
 
-    [Fact]
+    [Test]
     public async Task ForEachAsync_Cancellation_Test()
     {
         // Arrange
@@ -36,7 +35,7 @@ public class ParallelTests
         var cancellationToken = new CancellationToken(true);
 
         // Act & assert
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await Parallel.ForEachAsync(
                 items,
                 cancellationToken,
@@ -44,10 +43,10 @@ public class ParallelTests
             )
         );
 
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
     }
 
-    [Fact]
+    [Test]
     public async Task ForEachAsync_MaxDegreeOfParallelism_Test()
     {
         // Arrange
@@ -83,7 +82,7 @@ public class ParallelTests
         maxObservedParallelism.Should().BeLessThanOrEqualTo(2);
     }
 
-    [Fact]
+    [Test]
     public async Task ForEachAsync_AsyncEnumerable_Test()
     {
         // Arrange

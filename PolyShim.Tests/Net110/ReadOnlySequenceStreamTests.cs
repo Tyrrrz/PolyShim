@@ -1,15 +1,12 @@
 using System;
 using System.Buffers;
-using System.Collections.Generic;
-using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net110;
 
 public class ReadOnlySequenceStreamTests
 {
-    [Fact]
+    [Test]
     public void Read_Test()
     {
         // Arrange
@@ -25,7 +22,7 @@ public class ReadOnlySequenceStreamTests
         destination.Should().Equal([1, 2, 3, 4, 5]);
     }
 
-    [Fact]
+    [Test]
     public void Read_MultiSegment_Test()
     {
         // Arrange
@@ -41,7 +38,7 @@ public class ReadOnlySequenceStreamTests
         destination.Should().Equal([1, 2, 3, 4, 5]);
     }
 
-    [Fact]
+    [Test]
     public void Read_Empty_Test()
     {
         // Arrange
@@ -56,7 +53,7 @@ public class ReadOnlySequenceStreamTests
         stream.ReadByte().Should().Be(-1);
     }
 
-    [Fact]
+    [Test]
     public void Write_NotSupported_Test()
     {
         // Arrange
@@ -73,7 +70,7 @@ public class ReadOnlySequenceStreamTests
         setLengthAct.Should().Throw<NotSupportedException>();
     }
 
-    [Fact]
+    [Test]
     public void Dispose_Test()
     {
         // Arrange

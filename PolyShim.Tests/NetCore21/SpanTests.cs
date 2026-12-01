@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class SpanTests
 {
-    [Fact]
+    [Test]
     public void ImplicitConversion_Test()
     {
         // Act
@@ -17,7 +16,7 @@ public class SpanTests
         span.ToArray().Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Indexer_Test()
     {
         // Arrange
@@ -31,7 +30,7 @@ public class SpanTests
         span[4].Should().Be(50);
     }
 
-    [Fact]
+    [Test]
     public void Slice_Test()
     {
         // Arrange
@@ -44,7 +43,7 @@ public class SpanTests
         slice.ToArray().Should().Equal(2, 3, 4);
     }
 
-    [Fact]
+    [Test]
     public void Fill_Test()
     {
         // Arrange
@@ -57,7 +56,7 @@ public class SpanTests
         span.ToArray().Should().Equal(42, 42, 42, 42, 42);
     }
 
-    [Fact]
+    [Test]
     public void Clear_Test()
     {
         // Arrange
@@ -70,7 +69,7 @@ public class SpanTests
         span.ToArray().Should().Equal(0, 0, 0, 0, 0);
     }
 
-    [Fact]
+    [Test]
     public void CopyTo_Test()
     {
         // Arrange
@@ -84,7 +83,7 @@ public class SpanTests
         destination.ToArray().Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void TryCopyTo_Test()
     {
         // Arrange
@@ -99,7 +98,7 @@ public class SpanTests
         destination.ToArray().Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Enumeration_Test()
     {
         // Arrange
@@ -114,7 +113,7 @@ public class SpanTests
         collected.Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Contains_Test()
     {
         // Act & Assert

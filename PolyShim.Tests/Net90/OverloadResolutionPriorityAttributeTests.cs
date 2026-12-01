@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net90;
 
@@ -11,7 +10,7 @@ public class OverloadResolutionPriorityAttributeTests
 
     private int Foo() => 42;
 
-    [Fact]
+    [Test]
     public void Initialization_Test()
     {
         // Act & assert

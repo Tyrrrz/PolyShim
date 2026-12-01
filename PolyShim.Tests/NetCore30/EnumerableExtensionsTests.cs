@@ -1,12 +1,11 @@
 using System.Linq;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
 public class EnumerableExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Zip_Test()
     {
         // Arrange
@@ -20,7 +19,7 @@ public class EnumerableExtensionsTests
         result.Should().Equal((1, "a"), (2, "b"), (3, "c"));
     }
 
-    [Fact]
+    [Test]
     public void Zip_Tuple_Test()
     {
         // Arrange
@@ -34,7 +33,7 @@ public class EnumerableExtensionsTests
         result.Should().Equal((1, "a"), (2, "b"), (3, "c"));
     }
 
-    [Fact]
+    [Test]
     public void Zip_Tuple_UnequalLengths_Test()
     {
         // Arrange

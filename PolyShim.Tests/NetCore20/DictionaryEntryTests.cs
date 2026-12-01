@@ -1,12 +1,11 @@
 using System.Collections;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class DictionaryEntryTests
 {
-    [Fact]
+    [Test]
     public void Deconstruct_Test()
     {
         // Arrange
