@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class QueueTests
 {
-    [Fact]
+    [Test]
     public void EnsureCapacity_HigherCapacity_Test()
     {
         // Arrange
@@ -23,7 +22,7 @@ public class QueueTests
         queue.Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void EnsureCapacity_LowerCapacity_Test()
     {
         // Arrange

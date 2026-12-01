@@ -1,13 +1,12 @@
 using System;
 using System.Linq;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net110;
 
 public class EnumerableExtensionsTests
 {
-    [Fact]
+    [Test]
     public void FullJoin_Test()
     {
         // Arrange
@@ -28,7 +27,7 @@ public class EnumerableExtensionsTests
         result.Should().Equal("a-", "bx", "bz", "cx", "cz", "-y");
     }
 
-    [Fact]
+    [Test]
     public void FullJoin_EmptyFirstArray_PreservesSecondOrder_Test()
     {
         // Arrange
@@ -55,7 +54,7 @@ public class EnumerableExtensionsTests
         secondKeySelectorCalls.Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void FullJoin_NullKeys_DoNotMatch_Test()
     {
         // Arrange

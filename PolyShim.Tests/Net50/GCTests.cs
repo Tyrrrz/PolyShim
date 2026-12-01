@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
 public class GCTests
 {
-    [Fact]
+    [Test]
     public void AllocateUninitializedArray_Test()
     {
         // Act
@@ -16,7 +15,7 @@ public class GCTests
         array.Should().HaveCount(16);
     }
 
-    [Fact]
+    [Test]
     public void AllocateUninitializedArray_Pinned_Test()
     {
         // Act

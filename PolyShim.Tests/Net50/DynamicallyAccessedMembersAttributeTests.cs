@@ -1,5 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
@@ -11,7 +10,7 @@ file class MyClass
 
 public class DynamicallyAccessedMembersAttributeTests
 {
-    [Fact]
+    [Test]
     public void Initialization_Test()
     {
         // Arrange

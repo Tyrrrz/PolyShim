@@ -1,12 +1,11 @@
 using System.Numerics;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class BitOperationsTests
 {
-    [Fact]
+    [Test]
     public void IsPow2_Int32_Test()
     {
         // Act & assert
@@ -17,7 +16,7 @@ public class BitOperationsTests
         BitOperations.IsPow2(-4).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void IsPow2_UInt32_Test()
     {
         // Act & assert
@@ -27,7 +26,7 @@ public class BitOperationsTests
         BitOperations.IsPow2(1023u).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void IsPow2_Int64_Test()
     {
         // Act & assert
@@ -37,7 +36,7 @@ public class BitOperationsTests
         BitOperations.IsPow2(-4L).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void IsPow2_UInt64_Test()
     {
         // Act & assert
@@ -47,7 +46,7 @@ public class BitOperationsTests
         BitOperations.IsPow2(1023ul).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void RoundUpToPowerOf2_UInt32_Test()
     {
         // Act & assert
@@ -59,11 +58,11 @@ public class BitOperationsTests
         BitOperations.RoundUpToPowerOf2(1000u).Should().Be(1024u);
     }
 
-    [Fact]
+    [Test]
     public void RoundUpToPowerOf2_UInt32_Overflow_Test() =>
         BitOperations.RoundUpToPowerOf2(uint.MaxValue).Should().Be(0u);
 
-    [Fact]
+    [Test]
     public void RoundUpToPowerOf2_UInt64_Test()
     {
         // Act & assert
@@ -73,7 +72,7 @@ public class BitOperationsTests
         BitOperations.RoundUpToPowerOf2(1000ul).Should().Be(1024ul);
     }
 
-    [Fact]
+    [Test]
     public void RoundUpToPowerOf2_UInt64_Overflow_Test() =>
         BitOperations.RoundUpToPowerOf2(ulong.MaxValue).Should().Be(0ul);
 }

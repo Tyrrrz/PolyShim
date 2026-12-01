@@ -1,13 +1,12 @@
 using System;
 using System.Buffers.Text;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net90;
 
 public class Base64UrlTests
 {
-    [Fact]
+    [Test]
     public void IsValid_Test()
     {
         // Act & assert
@@ -21,7 +20,7 @@ public class Base64UrlTests
         Base64Url.IsValid("SGVsbG8gd29ybGQh!"u8).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void GetEncodedLength_Test()
     {
         // Act & assert
@@ -34,7 +33,7 @@ public class Base64UrlTests
         Base64Url.GetEncodedLength(77).Should().Be(103);
     }
 
-    [Fact]
+    [Test]
     public void GetMaxDecodedLength_Test()
     {
         // Act & assert
@@ -48,7 +47,7 @@ public class Base64UrlTests
         Base64Url.GetMaxDecodedLength(103).Should().Be(77);
     }
 
-    [Fact]
+    [Test]
     public void DecodeFromChars_Test()
     {
         // Act & assert
@@ -72,7 +71,7 @@ public class Base64UrlTests
             ]);
     }
 
-    [Fact]
+    [Test]
     public void DecodeFromChars_WithDestination_Test()
     {
         // Arrange
@@ -103,7 +102,7 @@ public class Base64UrlTests
             ]);
     }
 
-    [Fact]
+    [Test]
     public void DecodeFromChars_WithDestination_Overflow_Test()
     {
         // Arrange
@@ -116,7 +115,7 @@ public class Base64UrlTests
         act.Should().Throw<ArgumentException>();
     }
 
-    [Fact]
+    [Test]
     public void DecodeFromUtf8_Test()
     {
         // Act & assert
@@ -140,7 +139,7 @@ public class Base64UrlTests
             ]);
     }
 
-    [Fact]
+    [Test]
     public void DecodeFromUtf8_WithDestination_Test()
     {
         // Arrange
@@ -171,7 +170,7 @@ public class Base64UrlTests
             ]);
     }
 
-    [Fact]
+    [Test]
     public void DecodeFromUtf8_WithDestination_Overflow_Test()
     {
         // Arrange
@@ -184,7 +183,7 @@ public class Base64UrlTests
         act.Should().Throw<ArgumentException>();
     }
 
-    [Fact]
+    [Test]
     public void DecodeFromUtf8InPlace_Test()
     {
         // Arrange
@@ -215,7 +214,7 @@ public class Base64UrlTests
             ]);
     }
 
-    [Fact]
+    [Test]
     public void EncodeToChars_Test()
     {
         // Act & assert
@@ -230,7 +229,7 @@ public class Base64UrlTests
             .Equal("SGVsbG8gd29ybGQh".ToCharArray());
     }
 
-    [Fact]
+    [Test]
     public void EncodeToChars_WithDestination_Test()
     {
         // Arrange
@@ -251,7 +250,7 @@ public class Base64UrlTests
             .Equal("SGVsbG8gd29ybGQh".ToCharArray());
     }
 
-    [Fact]
+    [Test]
     public void EncodeToChars_WithDestination_Overflow_Test()
     {
         // Arrange
@@ -268,7 +267,7 @@ public class Base64UrlTests
         act.Should().Throw<ArgumentException>();
     }
 
-    [Fact]
+    [Test]
     public void EncodeToUtf8_Test()
     {
         // Act & assert
@@ -283,7 +282,7 @@ public class Base64UrlTests
             .Equal("SGVsbG8gd29ybGQh"u8.ToArray());
     }
 
-    [Fact]
+    [Test]
     public void EncodeToUtf8_WithDestination_Test()
     {
         // Arrange
@@ -304,7 +303,7 @@ public class Base64UrlTests
             .Equal("SGVsbG8gd29ybGQh"u8.ToArray());
     }
 
-    [Fact]
+    [Test]
     public void EncodeToUtf8_WithDestination_Overflow_Test()
     {
         // Arrange
@@ -321,7 +320,7 @@ public class Base64UrlTests
         act.Should().Throw<ArgumentException>();
     }
 
-    [Fact]
+    [Test]
     public void EncodeToString_Test()
     {
         // Act & assert

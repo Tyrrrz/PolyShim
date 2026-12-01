@@ -1,12 +1,10 @@
-using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
 public class CharTests
 {
-    [Fact]
+    [Test]
     public void IsBetween_Test()
     {
         // Act & assert
@@ -17,7 +15,7 @@ public class CharTests
         char.IsBetween('1', 'a', 'z').Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void IsAsciiDigit_Test()
     {
         // Act & assert
@@ -28,7 +26,7 @@ public class CharTests
         char.IsAsciiDigit('A').Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void IsAsciiHexDigit_Test()
     {
         // Act & assert
@@ -43,7 +41,7 @@ public class CharTests
         char.IsAsciiHexDigit('z').Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void IsAsciiHexDigitLower_Test()
     {
         // Act & assert
@@ -57,7 +55,7 @@ public class CharTests
         char.IsAsciiHexDigitLower('z').Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void IsAsciiHexDigitUpper_Test()
     {
         // Act & assert
@@ -71,7 +69,7 @@ public class CharTests
         char.IsAsciiHexDigitUpper('Z').Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void IsAsciiLetter_Test()
     {
         // Act & assert
@@ -83,7 +81,7 @@ public class CharTests
         char.IsAsciiLetter('!').Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void IsAsciiLetterLower_Test()
     {
         // Act & assert
@@ -94,7 +92,7 @@ public class CharTests
         char.IsAsciiLetterLower('0').Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void IsAsciiLetterUpper_Test()
     {
         // Act & assert
@@ -105,7 +103,7 @@ public class CharTests
         char.IsAsciiLetterUpper('0').Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void IsAsciiLetterOrDigit_Test()
     {
         // Act & assert

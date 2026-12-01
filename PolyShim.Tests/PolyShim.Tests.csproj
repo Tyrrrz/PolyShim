@@ -4,7 +4,8 @@
   <Import Project="../PolyShim/PolyShim.targets" />
 
   <PropertyGroup>
-    <TargetFrameworks>net6.0;net7.0;net8.0;net10.0;net11.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net6.0;net7.0;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::IsOsPlatform('Windows'))"
       >$(TargetFrameworks);net472</TargetFrameworks>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -23,7 +24,12 @@
   <PropertyGroup>
     <!-- Enable coverage collection for referenced source files -->
     <DefineConstants>$(DefineConstants);POLYSHIM_INCLUDE_COVERAGE</DefineConstants>
-    <RunSettingsFilePath>PolyShim.Tests.runsettings</RunSettingsFilePath>
+    <!--
+      Coverage tools rewrite the IL of the test assembly (it contains the polyfill sources).
+      Doing so on an optimized build crashes the test host with a BadImageFormatException
+      after the tests finish, so keep optimizations off in all configurations.
+    -->
+    <Optimize>false</Optimize>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -41,14 +47,9 @@
 
   <ItemGroup>
     <PackageReference Include="AwesomeAssertions" />
-    <PackageReference Include="coverlet.collector" PrivateAssets="all" />
     <PackageReference Include="CSharpier.MsBuild" PrivateAssets="all" />
-    <PackageReference Include="GitHubActionsTestLogger" PrivateAssets="all" />
-    <!-- Needs to be pinned to lowest supported version for compatibility with older targets -->
-    <PackageReference Include="Microsoft.NET.Test.Sdk" VersionOverride="17.13.0" />
-    <PackageReference Include="xunit" />
-    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
-    <PackageReference Include="Xunit.SkippableFact" />
+    <PackageReference Include="GitHubActionsTestLogger" />
+    <PackageReference Include="TUnit" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'">

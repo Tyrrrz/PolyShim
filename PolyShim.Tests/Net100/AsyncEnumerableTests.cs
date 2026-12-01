@@ -1,44 +1,42 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net100;
 
 public class AsyncEnumerableTests
 {
-    [Fact]
+    [Test]
     public async Task Empty_Test()
     {
         // Act & assert
         (await AsyncEnumerable.Empty<int>().ToArrayAsync()).Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task Range_Test()
     {
         // Act & assert
         (await AsyncEnumerable.Range(3, 3).ToArrayAsync()).Should().Equal(3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public async Task Repeat_Test()
     {
         // Act & assert
         (await AsyncEnumerable.Repeat("a", 2).ToArrayAsync()).Should().Equal("a", "a");
     }
 
-    [Fact]
+    [Test]
     public async Task ToAsyncEnumerable_Test()
     {
         // Act & assert
         (await new[] { 1, 2, 3 }.ToAsyncEnumerable().ToArrayAsync()).Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public async Task AggregateAsync_Test()
     {
         // Arrange
@@ -56,7 +54,7 @@ public class AsyncEnumerableTests
         await act.Should().ThrowAsync<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public async Task AggregateBy_Test()
     {
         // Arrange
@@ -117,7 +115,7 @@ public class AsyncEnumerableTests
             .BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task AllAsync_Test()
     {
         // Arrange
@@ -129,7 +127,7 @@ public class AsyncEnumerableTests
         (await source.AllAsync((x, _) => new ValueTask<bool>(x > 0))).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task AnyAsync_Test()
     {
         // Arrange
@@ -142,7 +140,7 @@ public class AsyncEnumerableTests
         (await AsyncEnumerable.Empty<int>().AnyAsync()).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public async Task Append_Test()
     {
         // Act & assert
@@ -151,7 +149,7 @@ public class AsyncEnumerableTests
             .Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public async Task Chunk_Test()
     {
         // Arrange
@@ -177,7 +175,7 @@ public class AsyncEnumerableTests
         act.Should().Throw<ArgumentOutOfRangeException>();
     }
 
-    [Fact]
+    [Test]
     public async Task Concat_Test()
     {
         // Arrange
@@ -187,14 +185,14 @@ public class AsyncEnumerableTests
         (await source.Concat(source).ToArrayAsync()).Should().Equal(1, 2, 2, 1, 2, 2);
     }
 
-    [Fact]
+    [Test]
     public async Task ContainsAsync_Test()
     {
         // Act & assert
         (await new[] { 1, 2, 3 }.ToAsyncEnumerable().ContainsAsync(2)).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task CountAsync_Test()
     {
         // Arrange
@@ -206,7 +204,7 @@ public class AsyncEnumerableTests
         (await source.CountAsync((x, _) => new ValueTask<bool>(x > 1))).Should().Be(2);
     }
 
-    [Fact]
+    [Test]
     public async Task CountBy_Test()
     {
         // Arrange
@@ -231,7 +229,7 @@ public class AsyncEnumerableTests
             .BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task DefaultIfEmpty_Test()
     {
         // Act & assert
@@ -242,7 +240,7 @@ public class AsyncEnumerableTests
         (await AsyncEnumerable.Empty<int>().DefaultIfEmpty(5).ToArrayAsync()).Should().Equal(5);
     }
 
-    [Fact]
+    [Test]
     public async Task DistinctBy_Test()
     {
         // Arrange
@@ -255,7 +253,7 @@ public class AsyncEnumerableTests
             .Equal("a", "bb");
     }
 
-    [Fact]
+    [Test]
     public async Task Distinct_Test()
     {
         // Act & assert
@@ -264,21 +262,21 @@ public class AsyncEnumerableTests
             .Equal(1, 2);
     }
 
-    [Fact]
+    [Test]
     public async Task ElementAtAsync_Test()
     {
         // Act & assert
         (await new[] { 3, 1, 2 }.ToAsyncEnumerable().ElementAtAsync(1)).Should().Be(1);
     }
 
-    [Fact]
+    [Test]
     public async Task ElementAtOrDefaultAsync_Test()
     {
         // Act & assert
         (await new[] { 3, 1, 2 }.ToAsyncEnumerable().ElementAtOrDefaultAsync(5)).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public async Task ExceptBy_Test()
     {
         // Arrange
@@ -292,7 +290,7 @@ public class AsyncEnumerableTests
             .Equal("a", "ccc");
     }
 
-    [Fact]
+    [Test]
     public async Task Except_Test()
     {
         // Act & assert
@@ -306,7 +304,7 @@ public class AsyncEnumerableTests
             .Equal(1, 2);
     }
 
-    [Fact]
+    [Test]
     public async Task FirstAsync_Test()
     {
         // Arrange
@@ -320,14 +318,14 @@ public class AsyncEnumerableTests
         await act.Should().ThrowAsync<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public async Task FirstOrDefaultAsync_Test()
     {
         // Act & assert
         (await AsyncEnumerable.Empty<int>().FirstOrDefaultAsync()).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public async Task GroupBy_Test()
     {
         // Act & assert
@@ -340,7 +338,7 @@ public class AsyncEnumerableTests
         groups[1].Should().Equal("a", "b");
     }
 
-    [Fact]
+    [Test]
     public async Task Index_Test()
     {
         // Act & assert
@@ -350,7 +348,7 @@ public class AsyncEnumerableTests
         (await AsyncEnumerable.Empty<int>().Index().ToArrayAsync()).Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task IntersectBy_Test()
     {
         // Arrange
@@ -366,7 +364,7 @@ public class AsyncEnumerableTests
             .Equal("bb", "ccc");
     }
 
-    [Fact]
+    [Test]
     public async Task Intersect_Test()
     {
         // Act & assert
@@ -380,7 +378,7 @@ public class AsyncEnumerableTests
             .Equal(2, 3);
     }
 
-    [Fact]
+    [Test]
     public async Task Join_Test()
     {
         // Arrange
@@ -393,28 +391,28 @@ public class AsyncEnumerableTests
             .Equal(6);
     }
 
-    [Fact]
+    [Test]
     public async Task LastAsync_Test()
     {
         // Act & assert
         (await new[] { 3, 1, 2 }.ToAsyncEnumerable().LastAsync()).Should().Be(2);
     }
 
-    [Fact]
+    [Test]
     public async Task LastOrDefaultAsync_Test()
     {
         // Act & assert
         (await AsyncEnumerable.Empty<int>().LastOrDefaultAsync()).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public async Task LongCountAsync_Test()
     {
         // Act & assert
         (await new[] { 1, 2, 3 }.ToAsyncEnumerable().LongCountAsync()).Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public async Task MaxByAsync_Test()
     {
         // Arrange
@@ -430,14 +428,14 @@ public class AsyncEnumerableTests
         await act.Should().ThrowAsync<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public async Task MaxAsync_Test()
     {
         // Act & assert
         (await new[] { 3, 1, 2 }.ToAsyncEnumerable().MaxAsync()).Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public async Task MinByAsync_Test()
     {
         // Arrange
@@ -452,14 +450,14 @@ public class AsyncEnumerableTests
         await act.Should().ThrowAsync<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public async Task MinAsync_Test()
     {
         // Act & assert
         (await new[] { 3, 1, 2 }.ToAsyncEnumerable().MinAsync()).Should().Be(1);
     }
 
-    [Fact]
+    [Test]
     public async Task OrderBy_Test()
     {
         // Arrange
@@ -471,7 +469,7 @@ public class AsyncEnumerableTests
             .Equal("a", "b", "bb", "aa", "ccc");
     }
 
-    [Fact]
+    [Test]
     public async Task Order_Test()
     {
         // Act & assert
@@ -480,7 +478,7 @@ public class AsyncEnumerableTests
             .Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public async Task OrderByDescending_Test()
     {
         // Arrange
@@ -492,7 +490,7 @@ public class AsyncEnumerableTests
             .Equal("ccc", "bb", "aa", "a", "b");
     }
 
-    [Fact]
+    [Test]
     public async Task OrderDescending_Test()
     {
         // Act & assert
@@ -501,7 +499,7 @@ public class AsyncEnumerableTests
             .Equal(3, 2, 1);
     }
 
-    [Fact]
+    [Test]
     public async Task Prepend_Test()
     {
         // Act & assert
@@ -510,7 +508,7 @@ public class AsyncEnumerableTests
             .Equal(0, 1, 2);
     }
 
-    [Fact]
+    [Test]
     public async Task Reverse_Test()
     {
         // Act & assert
@@ -519,7 +517,7 @@ public class AsyncEnumerableTests
             .Equal(3, 2, 1);
     }
 
-    [Fact]
+    [Test]
     public async Task Select_Test()
     {
         // Arrange
@@ -537,7 +535,7 @@ public class AsyncEnumerableTests
             .Equal(2, 3, 4, 5, 6);
     }
 
-    [Fact]
+    [Test]
     public async Task SelectMany_Test()
     {
         // Arrange
@@ -549,7 +547,7 @@ public class AsyncEnumerableTests
             .Equal(1, 2, 2, 3, 3, 3);
     }
 
-    [Fact]
+    [Test]
     public async Task SequenceEqualAsync_Test()
     {
         // Act & assert
@@ -570,7 +568,7 @@ public class AsyncEnumerableTests
             .BeFalse();
     }
 
-    [Fact]
+    [Test]
     public async Task Shuffle_Test()
     {
         // Arrange
@@ -581,7 +579,7 @@ public class AsyncEnumerableTests
         (await AsyncEnumerable.Empty<int>().Shuffle().ToArrayAsync()).Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task SingleAsync_Test()
     {
         // Act & assert
@@ -591,14 +589,14 @@ public class AsyncEnumerableTests
         await act.Should().ThrowAsync<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public async Task SingleOrDefaultAsync_Test()
     {
         // Act & assert
         (await AsyncEnumerable.Empty<int>().SingleOrDefaultAsync()).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public async Task Skip_Test()
     {
         // Act & assert
@@ -607,7 +605,7 @@ public class AsyncEnumerableTests
             .Equal(3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public async Task SkipLast_Test()
     {
         // Arrange
@@ -619,7 +617,7 @@ public class AsyncEnumerableTests
         (await source.SkipLast(10).ToArrayAsync()).Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task SkipWhile_Test()
     {
         // Act & assert
@@ -628,7 +626,7 @@ public class AsyncEnumerableTests
             .Equal(3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public async Task Take_Test()
     {
         // Act & assert
@@ -637,7 +635,7 @@ public class AsyncEnumerableTests
             .Equal(1, 2);
     }
 
-    [Fact]
+    [Test]
     public async Task TakeLast_Test()
     {
         // Arrange
@@ -649,7 +647,7 @@ public class AsyncEnumerableTests
         (await source.TakeLast(10).ToArrayAsync()).Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public async Task TakeWhile_Test()
     {
         // Act & assert
@@ -658,14 +656,14 @@ public class AsyncEnumerableTests
             .Equal(1, 2);
     }
 
-    [Fact]
+    [Test]
     public async Task ToArrayAsync_Test()
     {
         // Act & assert
         (await new[] { 3, 1, 2 }.ToAsyncEnumerable().ToArrayAsync()).Should().Equal(3, 1, 2);
     }
 
-    [Fact]
+    [Test]
     public async Task ToDictionaryAsync_Test()
     {
         // Act & assert
@@ -674,7 +672,7 @@ public class AsyncEnumerableTests
             .ContainKey(6);
     }
 
-    [Fact]
+    [Test]
     public async Task ToHashSetAsync_Test()
     {
         // Act & assert
@@ -683,14 +681,14 @@ public class AsyncEnumerableTests
             .BeEquivalentTo([1, 2]);
     }
 
-    [Fact]
+    [Test]
     public async Task ToListAsync_Test()
     {
         // Act & assert
         (await new[] { 3, 1, 2 }.ToAsyncEnumerable().ToArrayAsync()).Should().Equal(3, 1, 2);
     }
 
-    [Fact]
+    [Test]
     public async Task UnionBy_Test()
     {
         // Arrange
@@ -706,7 +704,7 @@ public class AsyncEnumerableTests
             .Equal("a", "bb", "ddd");
     }
 
-    [Fact]
+    [Test]
     public async Task Union_Test()
     {
         // Act & assert
@@ -720,7 +718,7 @@ public class AsyncEnumerableTests
             .Equal(1, 2, 3, 4);
     }
 
-    [Fact]
+    [Test]
     public async Task Where_Test()
     {
         // Arrange
@@ -734,7 +732,7 @@ public class AsyncEnumerableTests
             .Equal(4, 5);
     }
 
-    [Fact]
+    [Test]
     public async Task Zip_Test()
     {
         // Arrange
@@ -746,7 +744,7 @@ public class AsyncEnumerableTests
         (await first.Zip(second, (x, y) => x * y).ToArrayAsync()).Should().Equal(3, 8);
     }
 
-    [Fact]
+    [Test]
     public async Task AverageAsync_Test()
     {
         // Act & assert
@@ -806,7 +804,7 @@ public class AsyncEnumerableTests
         await act.Should().ThrowAsync<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public async Task SumAsync_Test()
     {
         // Act & assert
@@ -833,7 +831,7 @@ public class AsyncEnumerableTests
             .Be(3);
     }
 
-    [Fact]
+    [Test]
     public async Task ThenBy_Test()
     {
         // Arrange
@@ -854,7 +852,7 @@ public class AsyncEnumerableTests
             .Equal("a", "b", "aa", "bb", "ccc");
     }
 
-    [Fact]
+    [Test]
     public async Task ThenByDescending_Test()
     {
         // Arrange

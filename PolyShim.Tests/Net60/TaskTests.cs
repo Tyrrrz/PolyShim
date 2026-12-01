@@ -2,14 +2,14 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class TaskTests
 {
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_Token_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_Token_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var task = Task.Delay(TimeSpan.FromSeconds(0.1));
@@ -18,23 +18,25 @@ public class TaskTests
         await task.WaitAsync(CancellationToken.None);
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_Token_Cancellation_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_Token_Cancellation_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var task = Task.Delay(Timeout.InfiniteTimeSpan);
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(0.1));
 
         // Act & assert
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await task.WaitAsync(cts.Token)
         );
 
-        ex.CancellationToken.Should().Be(cts.Token);
+        ex!.CancellationToken.Should().Be(cts.Token);
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_Timeout_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_Timeout_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var task = Task.Delay(TimeSpan.FromSeconds(0.1));
@@ -43,20 +45,22 @@ public class TaskTests
         await task.WaitAsync(Timeout.InfiniteTimeSpan);
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_Timeout_Cancellation_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_Timeout_Cancellation_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var task = Task.Delay(Timeout.InfiniteTimeSpan);
 
         // Act & assert
-        await Assert.ThrowsAnyAsync<TimeoutException>(async () =>
+        await Assert.ThrowsAsync<TimeoutException>(async () =>
             await task.WaitAsync(TimeSpan.FromSeconds(0.1))
         );
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_TokenAndTimeout_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_TokenAndTimeout_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var task = Task.Delay(TimeSpan.FromSeconds(0.1));
@@ -65,35 +69,42 @@ public class TaskTests
         await task.WaitAsync(Timeout.InfiniteTimeSpan, CancellationToken.None);
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_TokenAndTimeout_CancellationByToken_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_TokenAndTimeout_CancellationByToken_Test(
+        CancellationToken cancellationToken
+    )
     {
         // Arrange
         var task = Task.Delay(Timeout.InfiniteTimeSpan);
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(0.1));
 
         // Act & assert
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await task.WaitAsync(Timeout.InfiniteTimeSpan, cts.Token)
         );
 
-        ex.CancellationToken.Should().Be(cts.Token);
+        ex!.CancellationToken.Should().Be(cts.Token);
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_TokenAndTimeout_CancellationByTimeout_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_TokenAndTimeout_CancellationByTimeout_Test(
+        CancellationToken cancellationToken
+    )
     {
         // Arrange
         var task = Task.Delay(Timeout.InfiniteTimeSpan);
 
         // Act & assert
-        await Assert.ThrowsAnyAsync<TimeoutException>(async () =>
+        await Assert.ThrowsAsync<TimeoutException>(async () =>
             await task.WaitAsync(TimeSpan.FromSeconds(0.1), CancellationToken.None)
         );
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_Result_Token_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_Result_Token_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var task = Task.Run(async () =>
@@ -109,8 +120,9 @@ public class TaskTests
         result.Should().Be(42);
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_Result_Token_Cancellation_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_Result_Token_Cancellation_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var task = Task.Run(async () =>
@@ -122,15 +134,16 @@ public class TaskTests
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(0.1));
 
         // Act & assert
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await task.WaitAsync(cts.Token)
         );
 
-        ex.CancellationToken.Should().Be(cts.Token);
+        ex!.CancellationToken.Should().Be(cts.Token);
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_Result_Timeout_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_Result_Timeout_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var task = Task.Run(async () =>
@@ -146,8 +159,11 @@ public class TaskTests
         result.Should().Be(42);
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_Result_Timeout_Cancellation_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_Result_Timeout_Cancellation_Test(
+        CancellationToken cancellationToken
+    )
     {
         // Arrange
         var task = Task.Run(async () =>
@@ -157,13 +173,14 @@ public class TaskTests
         });
 
         // Act & assert
-        await Assert.ThrowsAnyAsync<TimeoutException>(async () =>
+        await Assert.ThrowsAsync<TimeoutException>(async () =>
             await task.WaitAsync(TimeSpan.FromSeconds(0.1))
         );
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_Result_TokenAndTimeout_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_Result_TokenAndTimeout_Test(CancellationToken cancellationToken)
     {
         // Arrange
         var task = Task.Run(async () =>
@@ -179,8 +196,11 @@ public class TaskTests
         result.Should().Be(42);
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_Result_TokenAndTimeout_CancellationByToken_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_Result_TokenAndTimeout_CancellationByToken_Test(
+        CancellationToken cancellationToken
+    )
     {
         // Arrange
         var task = Task.Run(async () =>
@@ -192,15 +212,18 @@ public class TaskTests
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(0.1));
 
         // Act & assert
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await task.WaitAsync(Timeout.InfiniteTimeSpan, cts.Token)
         );
 
-        ex.CancellationToken.Should().Be(cts.Token);
+        ex!.CancellationToken.Should().Be(cts.Token);
     }
 
-    [Fact(Timeout = 5000)]
-    public async Task WaitAsync_Result_TokenAndTimeout_CancellationByTimeout_Test()
+    [Test]
+    [Timeout(5000)]
+    public async Task WaitAsync_Result_TokenAndTimeout_CancellationByTimeout_Test(
+        CancellationToken cancellationToken
+    )
     {
         // Arrange
         var task = Task.Run(async () =>
@@ -210,7 +233,7 @@ public class TaskTests
         });
 
         // Act & assert
-        await Assert.ThrowsAnyAsync<TimeoutException>(async () =>
+        await Assert.ThrowsAsync<TimeoutException>(async () =>
             await task.WaitAsync(TimeSpan.FromSeconds(0.1), CancellationToken.None)
         );
     }

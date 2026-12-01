@@ -1,12 +1,11 @@
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class PathTests
 {
-    [Fact]
+    [Test]
     public void GetRelativePath_Test()
     {
         // Act & assert

@@ -2,13 +2,12 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net90;
 
 public class TaskCompletionSourceTests
 {
-    [Fact]
+    [Test]
     public async Task SetFromTask_RanToCompletion_Test()
     {
         // Arrange
@@ -22,7 +21,7 @@ public class TaskCompletionSourceTests
         tcs.Task.IsCompletedSuccessfully.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task SetFromTask_Faulted_Test()
     {
         // Arrange
@@ -31,14 +30,16 @@ public class TaskCompletionSourceTests
 
         // Act
         tcs.SetFromTask(Task.FromException(exception));
-        var ex = await Assert.ThrowsAsync<InvalidOperationException>(async () => await tcs.Task);
+        var ex = await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
+            await tcs.Task
+        );
 
         // Assert
         tcs.Task.IsFaulted.Should().BeTrue();
         ex.Should().Be(exception);
     }
 
-    [Fact]
+    [Test]
     public async Task SetFromTask_Canceled_Test()
     {
         // Arrange
@@ -47,16 +48,14 @@ public class TaskCompletionSourceTests
 
         // Act
         tcs.SetFromTask(Task.FromCanceled(cancellationToken));
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
-            await tcs.Task
-        );
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () => await tcs.Task);
 
         // Assert
         tcs.Task.IsCanceled.Should().BeTrue();
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
     }
 
-    [Fact]
+    [Test]
     public void SetFromTask_NotCompleted_Test()
     {
         // Arrange
@@ -64,10 +63,10 @@ public class TaskCompletionSourceTests
         var other = new TaskCompletionSource();
 
         // Act & assert
-        Assert.Throws<ArgumentException>(() => tcs.SetFromTask(other.Task));
+        Assert.ThrowsExactly<ArgumentException>(() => tcs.SetFromTask(other.Task));
     }
 
-    [Fact]
+    [Test]
     public void SetFromTask_AlreadyCompleted_Test()
     {
         // Arrange
@@ -75,10 +74,10 @@ public class TaskCompletionSourceTests
         tcs.SetResult();
 
         // Act & assert
-        Assert.Throws<InvalidOperationException>(() => tcs.SetFromTask(Task.CompletedTask));
+        Assert.ThrowsExactly<InvalidOperationException>(() => tcs.SetFromTask(Task.CompletedTask));
     }
 
-    [Fact]
+    [Test]
     public async Task TrySetFromTask_RanToCompletion_Test()
     {
         // Arrange
@@ -93,7 +92,7 @@ public class TaskCompletionSourceTests
         tcs.Task.IsCompletedSuccessfully.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task TrySetFromTask_Faulted_Test()
     {
         // Arrange
@@ -102,7 +101,9 @@ public class TaskCompletionSourceTests
 
         // Act
         var result = tcs.TrySetFromTask(Task.FromException(exception));
-        var ex = await Assert.ThrowsAsync<InvalidOperationException>(async () => await tcs.Task);
+        var ex = await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
+            await tcs.Task
+        );
 
         // Assert
         result.Should().BeTrue();
@@ -110,7 +111,7 @@ public class TaskCompletionSourceTests
         ex.Should().Be(exception);
     }
 
-    [Fact]
+    [Test]
     public async Task TrySetFromTask_Canceled_Test()
     {
         // Arrange
@@ -119,17 +120,15 @@ public class TaskCompletionSourceTests
 
         // Act
         var result = tcs.TrySetFromTask(Task.FromCanceled(cancellationToken));
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
-            await tcs.Task
-        );
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () => await tcs.Task);
 
         // Assert
         result.Should().BeTrue();
         tcs.Task.IsCanceled.Should().BeTrue();
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
     }
 
-    [Fact]
+    [Test]
     public void TrySetFromTask_AlreadyCompleted_Test()
     {
         // Arrange
@@ -143,7 +142,7 @@ public class TaskCompletionSourceTests
         result.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TrySetFromTask_NotCompleted_Test()
     {
         // Arrange
@@ -151,10 +150,10 @@ public class TaskCompletionSourceTests
         var other = new TaskCompletionSource();
 
         // Act & assert
-        Assert.Throws<ArgumentException>(() => tcs.TrySetFromTask(other.Task));
+        Assert.ThrowsExactly<ArgumentException>(() => tcs.TrySetFromTask(other.Task));
     }
 
-    [Fact]
+    [Test]
     public async Task SetFromTask_Result_RanToCompletion_Test()
     {
         // Arrange
@@ -169,7 +168,7 @@ public class TaskCompletionSourceTests
         tcs.Task.IsCompletedSuccessfully.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task SetFromTask_Result_Faulted_Test()
     {
         // Arrange
@@ -178,14 +177,16 @@ public class TaskCompletionSourceTests
 
         // Act
         tcs.SetFromTask(Task.FromException<int>(exception));
-        var ex = await Assert.ThrowsAsync<InvalidOperationException>(async () => await tcs.Task);
+        var ex = await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
+            await tcs.Task
+        );
 
         // Assert
         tcs.Task.IsFaulted.Should().BeTrue();
         ex.Should().Be(exception);
     }
 
-    [Fact]
+    [Test]
     public async Task SetFromTask_Result_Canceled_Test()
     {
         // Arrange
@@ -194,16 +195,14 @@ public class TaskCompletionSourceTests
 
         // Act
         tcs.SetFromTask(Task.FromCanceled<int>(cancellationToken));
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
-            await tcs.Task
-        );
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () => await tcs.Task);
 
         // Assert
         tcs.Task.IsCanceled.Should().BeTrue();
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
     }
 
-    [Fact]
+    [Test]
     public void SetFromTask_Result_NotCompleted_Test()
     {
         // Arrange
@@ -211,10 +210,10 @@ public class TaskCompletionSourceTests
         var other = new TaskCompletionSource<int>();
 
         // Act & assert
-        Assert.Throws<ArgumentException>(() => tcs.SetFromTask(other.Task));
+        Assert.ThrowsExactly<ArgumentException>(() => tcs.SetFromTask(other.Task));
     }
 
-    [Fact]
+    [Test]
     public void SetFromTask_Result_AlreadyCompleted_Test()
     {
         // Arrange
@@ -222,10 +221,10 @@ public class TaskCompletionSourceTests
         tcs.SetResult(42);
 
         // Act & assert
-        Assert.Throws<InvalidOperationException>(() => tcs.SetFromTask(Task.FromResult(42)));
+        Assert.ThrowsExactly<InvalidOperationException>(() => tcs.SetFromTask(Task.FromResult(42)));
     }
 
-    [Fact]
+    [Test]
     public async Task TrySetFromTask_Result_RanToCompletion_Test()
     {
         // Arrange
@@ -240,7 +239,7 @@ public class TaskCompletionSourceTests
         taskResult.Should().Be(42);
     }
 
-    [Fact]
+    [Test]
     public async Task TrySetFromTask_Result_Faulted_Test()
     {
         // Arrange
@@ -249,7 +248,9 @@ public class TaskCompletionSourceTests
 
         // Act
         var result = tcs.TrySetFromTask(Task.FromException<int>(exception));
-        var ex = await Assert.ThrowsAsync<InvalidOperationException>(async () => await tcs.Task);
+        var ex = await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
+            await tcs.Task
+        );
 
         // Assert
         result.Should().BeTrue();
@@ -257,7 +258,7 @@ public class TaskCompletionSourceTests
         ex.Should().Be(exception);
     }
 
-    [Fact]
+    [Test]
     public async Task TrySetFromTask_Result_Canceled_Test()
     {
         // Arrange
@@ -266,17 +267,15 @@ public class TaskCompletionSourceTests
 
         // Act
         var result = tcs.TrySetFromTask(Task.FromCanceled<int>(cancellationToken));
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
-            await tcs.Task
-        );
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () => await tcs.Task);
 
         // Assert
         result.Should().BeTrue();
         tcs.Task.IsCanceled.Should().BeTrue();
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
     }
 
-    [Fact]
+    [Test]
     public void TrySetFromTask_Result_AlreadyCompleted_Test()
     {
         // Arrange
@@ -290,7 +289,7 @@ public class TaskCompletionSourceTests
         result.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TrySetFromTask_Result_NotCompleted_Test()
     {
         // Arrange
@@ -298,6 +297,6 @@ public class TaskCompletionSourceTests
         var other = new TaskCompletionSource<int>();
 
         // Act & assert
-        Assert.Throws<ArgumentException>(() => tcs.TrySetFromTask(other.Task));
+        Assert.ThrowsExactly<ArgumentException>(() => tcs.TrySetFromTask(other.Task));
     }
 }

@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
 public class MathTests
 {
-    [Fact]
+    [Test]
     public void Log2_Test()
     {
         // Act & assert

@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class RandomTests
 {
-    [Fact]
+    [Test]
     public void GetItems_Array_Test()
     {
         // Arrange
@@ -28,7 +27,7 @@ public class RandomTests
         }
     }
 
-    [Fact]
+    [Test]
     public void GetItems_Span_Test()
     {
         // Arrange
@@ -50,7 +49,7 @@ public class RandomTests
         }
     }
 
-    [Fact]
+    [Test]
     public void GetItems_SpanDestination_Test()
     {
         // Arrange
@@ -71,7 +70,7 @@ public class RandomTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Shuffle_Array_Test()
     {
         // Arrange
@@ -95,7 +94,7 @@ public class RandomTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Shuffle_Span_Test()
     {
         // Arrange

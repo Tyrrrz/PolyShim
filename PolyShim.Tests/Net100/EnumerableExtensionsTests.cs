@@ -1,13 +1,12 @@
 using System;
 using System.Linq;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net100;
 
 public class EnumerableExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Shuffle_Test()
     {
         // Arrange

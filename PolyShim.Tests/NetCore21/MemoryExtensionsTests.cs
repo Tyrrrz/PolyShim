@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class MemoryExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Array_AsMemory_Start_Length_Test()
     {
         // Arrange
@@ -20,7 +19,7 @@ public class MemoryExtensionsTests
         memory.ToArray().Should().Equal(2, 3, 4);
     }
 
-    [Fact]
+    [Test]
     public void Array_AsMemory_Start_Test()
     {
         // Arrange
@@ -33,7 +32,7 @@ public class MemoryExtensionsTests
         memory.ToArray().Should().Equal(3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Array_AsMemory_Test()
     {
         // Arrange
@@ -46,7 +45,7 @@ public class MemoryExtensionsTests
         memory.ToArray().Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Array_AsSpan_Start_Length_Test()
     {
         // Arrange
@@ -59,7 +58,7 @@ public class MemoryExtensionsTests
         span.ToArray().Should().Equal(2, 3, 4);
     }
 
-    [Fact]
+    [Test]
     public void Array_AsSpan_Start_Test()
     {
         // Arrange
@@ -72,7 +71,7 @@ public class MemoryExtensionsTests
         span.ToArray().Should().Equal(3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Array_AsSpan_Test()
     {
         // Arrange
@@ -85,7 +84,7 @@ public class MemoryExtensionsTests
         span.ToArray().Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Array_CopyTo_Memory_Test()
     {
         // Arrange
@@ -99,7 +98,7 @@ public class MemoryExtensionsTests
         destination.ToArray().Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void Array_CopyTo_Span_Test()
     {
         // Arrange
@@ -113,7 +112,7 @@ public class MemoryExtensionsTests
         destination.ToArray().Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void ArraySegment_AsSpan_Test()
     {
         // Arrange
@@ -126,7 +125,7 @@ public class MemoryExtensionsTests
         span.ToArray().Should().Equal(20, 30, 40);
     }
 
-    [Fact]
+    [Test]
     public void String_AsMemory_Start_Length_Test()
     {
         // Act
@@ -136,7 +135,7 @@ public class MemoryExtensionsTests
         memory.ToArray().Should().Equal('e', 'l', 'l');
     }
 
-    [Fact]
+    [Test]
     public void String_AsMemory_Start_Test()
     {
         // Act
@@ -146,7 +145,7 @@ public class MemoryExtensionsTests
         memory.ToArray().Should().Equal('l', 'l', 'o');
     }
 
-    [Fact]
+    [Test]
     public void String_AsMemory_Test()
     {
         // Act
@@ -156,7 +155,7 @@ public class MemoryExtensionsTests
         memory.ToArray().Should().Equal('h', 'e', 'l', 'l', 'o');
     }
 
-    [Fact]
+    [Test]
     public void String_AsSpan_Start_Length_Test()
     {
         // Act
@@ -166,7 +165,7 @@ public class MemoryExtensionsTests
         span.ToArray().Should().Equal('e', 'l', 'l');
     }
 
-    [Fact]
+    [Test]
     public void String_AsSpan_Start_Test()
     {
         // Act
@@ -176,7 +175,7 @@ public class MemoryExtensionsTests
         span.ToArray().Should().Equal('l', 'l', 'o');
     }
 
-    [Fact]
+    [Test]
     public void String_AsSpan_Test()
     {
         // Act
@@ -186,7 +185,7 @@ public class MemoryExtensionsTests
         span.ToArray().Should().Equal('h', 'e', 'l', 'l', 'o');
     }
 
-    [Fact]
+    [Test]
     public void Span_IndexOf_Found_Test()
     {
         // Arrange
@@ -196,7 +195,7 @@ public class MemoryExtensionsTests
         span.IndexOf(30).Should().Be(2);
     }
 
-    [Fact]
+    [Test]
     public void Span_IndexOf_NotFound_Test()
     {
         // Arrange
@@ -206,7 +205,7 @@ public class MemoryExtensionsTests
         span.IndexOf(99).Should().Be(-1);
     }
 
-    [Fact]
+    [Test]
     public void Span_Reverse_Test()
     {
         // Arrange
@@ -219,7 +218,7 @@ public class MemoryExtensionsTests
         span.ToArray().Should().Equal(5, 4, 3, 2, 1);
     }
 
-    [Fact]
+    [Test]
     public void Span_SequenceEqual_Equal_Test()
     {
         // Arrange
@@ -230,7 +229,7 @@ public class MemoryExtensionsTests
         span.SequenceEqual(other).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Span_SequenceEqual_NotEqual_Test()
     {
         // Arrange
@@ -241,7 +240,7 @@ public class MemoryExtensionsTests
         span.SequenceEqual(other).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Span_SequenceEqual_DifferentLengths_Test()
     {
         // Arrange
@@ -252,7 +251,7 @@ public class MemoryExtensionsTests
         span.SequenceEqual(other).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void ReadOnlySpan_IndexOf_Found_Test()
     {
         // Arrange
@@ -262,7 +261,7 @@ public class MemoryExtensionsTests
         span.IndexOf(30).Should().Be(2);
     }
 
-    [Fact]
+    [Test]
     public void ReadOnlySpan_IndexOf_NotFound_Test()
     {
         // Arrange
@@ -272,7 +271,7 @@ public class MemoryExtensionsTests
         span.IndexOf(99).Should().Be(-1);
     }
 
-    [Fact]
+    [Test]
     public void ReadOnlySpan_SequenceEqual_Equal_Test()
     {
         // Arrange
@@ -283,7 +282,7 @@ public class MemoryExtensionsTests
         span.SequenceEqual(other).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void ReadOnlySpan_SequenceEqual_NotEqual_Test()
     {
         // Arrange

@@ -1,19 +1,18 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class ObjectDisposedExceptionTests
 {
-    [Fact]
+    [Test]
     public void ThrowIf_Type_NotDisposed_Test()
     {
         // Act & assert (should not throw)
         ObjectDisposedException.ThrowIf(false, this.GetType());
     }
 
-    [Fact]
+    [Test]
     public void ThrowIf_Type_Disposed_Test()
     {
         // Act
@@ -23,14 +22,14 @@ public class ObjectDisposedExceptionTests
         act.Should().Throw<ObjectDisposedException>();
     }
 
-    [Fact]
+    [Test]
     public void ThrowIf_Object_NotDisposed_Test()
     {
         // Act & assert (should not throw)
         ObjectDisposedException.ThrowIf(false, this);
     }
 
-    [Fact]
+    [Test]
     public void ThrowIf_Object_Disposed_Test()
     {
         // Act

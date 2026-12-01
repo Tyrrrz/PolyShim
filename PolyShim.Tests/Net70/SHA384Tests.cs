@@ -2,13 +2,12 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
 public class SHA384Tests
 {
-    [Fact]
+    [Test]
     public async Task HashDataAsync_Test()
     {
         // Arrange

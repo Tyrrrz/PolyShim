@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class HashCodeTests
 {
-    [Fact]
+    [Test]
     public void Combine_One_Test()
     {
         // Act
@@ -19,7 +18,7 @@ public class HashCodeTests
         eq1.Should().NotBe(neq);
     }
 
-    [Fact]
+    [Test]
     public void Combine_Two_Test()
     {
         // Act
@@ -32,7 +31,7 @@ public class HashCodeTests
         eq1.Should().NotBe(neq);
     }
 
-    [Fact]
+    [Test]
     public void Combine_Three_Test()
     {
         // Act
@@ -45,7 +44,7 @@ public class HashCodeTests
         eq1.Should().NotBe(neq);
     }
 
-    [Fact]
+    [Test]
     public void Combine_Four_Test()
     {
         // Act
@@ -58,7 +57,7 @@ public class HashCodeTests
         eq1.Should().NotBe(neq);
     }
 
-    [Fact]
+    [Test]
     public void Combine_Five_Test()
     {
         // Act
@@ -71,7 +70,7 @@ public class HashCodeTests
         eq1.Should().NotBe(neq);
     }
 
-    [Fact]
+    [Test]
     public void Combine_Six_Test()
     {
         // Act
@@ -84,7 +83,7 @@ public class HashCodeTests
         eq1.Should().NotBe(neq);
     }
 
-    [Fact]
+    [Test]
     public void Combine_Seven_Test()
     {
         // Act
@@ -97,7 +96,7 @@ public class HashCodeTests
         eq1.Should().NotBe(neq);
     }
 
-    [Fact]
+    [Test]
     public void Combine_Eight_Test()
     {
         // Act

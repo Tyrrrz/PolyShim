@@ -2,13 +2,13 @@ using System;
 using System.Reflection;
 using System.Runtime.Versioning;
 using AwesomeAssertions;
-using Xunit;
+using Assembly = System.Reflection.Assembly;
 
 namespace PolyShim.Tests.NetCore10;
 
 public class AppContextTests
 {
-    [Fact]
+    [Test]
     public void TargetFrameworkName_Test()
     {
         // Arrange

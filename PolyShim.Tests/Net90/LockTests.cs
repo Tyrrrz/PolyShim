@@ -1,12 +1,11 @@
 using System.Threading;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net90;
 
 public class LockTests
 {
-    [Fact]
+    [Test]
     public void Enter_Test()
     {
         // Arrange
@@ -18,7 +17,7 @@ public class LockTests
         syncRoot.IsHeldByCurrentThread.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void TryEnter_Test()
     {
         // Arrange
@@ -30,7 +29,7 @@ public class LockTests
         syncRoot.IsHeldByCurrentThread.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void TryEnter_Timeout_Test()
     {
         // Arrange
@@ -42,7 +41,7 @@ public class LockTests
         syncRoot.IsHeldByCurrentThread.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Exit_Test()
     {
         // Arrange
@@ -56,7 +55,7 @@ public class LockTests
         syncRoot.IsHeldByCurrentThread.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void EnterScope_Test()
     {
         // Arrange
@@ -71,7 +70,7 @@ public class LockTests
         syncRoot.IsHeldByCurrentThread.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void EnterScope_Layered_Test()
     {
         // Arrange

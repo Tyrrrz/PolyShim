@@ -1,12 +1,11 @@
 using System.Numerics;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
 public class BitOperationsTests
 {
-    [Fact]
+    [Test]
     public void PopCount_UInt32_Test()
     {
         // Act & assert
@@ -17,7 +16,7 @@ public class BitOperationsTests
         BitOperations.PopCount(uint.MaxValue).Should().Be(32);
     }
 
-    [Fact]
+    [Test]
     public void PopCount_UInt64_Test()
     {
         // Act & assert
@@ -27,7 +26,7 @@ public class BitOperationsTests
         BitOperations.PopCount(ulong.MaxValue).Should().Be(64);
     }
 
-    [Fact]
+    [Test]
     public void LeadingZeroCount_UInt32_Test()
     {
         // Act & assert
@@ -37,7 +36,7 @@ public class BitOperationsTests
         BitOperations.LeadingZeroCount(0b_1000_0000_0000_0000_0000_0000_0000_0000u).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void LeadingZeroCount_UInt64_Test()
     {
         // Act & assert
@@ -46,7 +45,7 @@ public class BitOperationsTests
         BitOperations.LeadingZeroCount(ulong.MaxValue).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void Log2_UInt32_Test()
     {
         // Act & assert
@@ -58,7 +57,7 @@ public class BitOperationsTests
         BitOperations.Log2(uint.MaxValue).Should().Be(31);
     }
 
-    [Fact]
+    [Test]
     public void Log2_UInt64_Test()
     {
         // Act & assert
@@ -68,7 +67,7 @@ public class BitOperationsTests
         BitOperations.Log2(ulong.MaxValue).Should().Be(63);
     }
 
-    [Fact]
+    [Test]
     public void TrailingZeroCount_Int32_Test()
     {
         // Act & assert
@@ -78,7 +77,7 @@ public class BitOperationsTests
         BitOperations.TrailingZeroCount(-1).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void TrailingZeroCount_UInt32_Test()
     {
         // Act & assert
@@ -88,7 +87,7 @@ public class BitOperationsTests
         BitOperations.TrailingZeroCount(uint.MaxValue).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void TrailingZeroCount_Int64_Test()
     {
         // Act & assert
@@ -97,7 +96,7 @@ public class BitOperationsTests
         BitOperations.TrailingZeroCount(-1L).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void TrailingZeroCount_UInt64_Test()
     {
         // Act & assert
@@ -106,29 +105,29 @@ public class BitOperationsTests
         BitOperations.TrailingZeroCount(ulong.MaxValue).Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void RotateLeft_UInt32_Test() =>
         BitOperations.RotateLeft(0b_1000_0000u, 1).Should().Be(0b_1_0000_0000u);
 
-    [Fact]
+    [Test]
     public void RotateLeft_UInt32_Overflow_Test() =>
         BitOperations
             .RotateLeft(0b_1000_0000_0000_0000_0000_0000_0000_0000u, 1)
             .Should()
             .Be(0b_0000_0000_0000_0000_0000_0000_0000_0001u);
 
-    [Fact]
+    [Test]
     public void RotateLeft_UInt64_Test() =>
         BitOperations.RotateLeft(0b_1000_0000ul, 1).Should().Be(0b_1_0000_0000ul);
 
-    [Fact]
+    [Test]
     public void RotateRight_UInt32_Test() =>
         BitOperations
             .RotateRight(0b_0000_0001u, 1)
             .Should()
             .Be(0b_1000_0000_0000_0000_0000_0000_0000_0000u);
 
-    [Fact]
+    [Test]
     public void RotateRight_UInt64_Test() =>
         BitOperations
             .RotateRight(0b_0000_0001ul, 1)

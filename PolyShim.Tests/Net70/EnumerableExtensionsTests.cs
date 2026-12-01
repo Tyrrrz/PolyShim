@@ -1,12 +1,11 @@
 using System.Linq;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
 public class EnumerableExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Order_Test()
     {
         // Arrange
@@ -16,7 +15,7 @@ public class EnumerableExtensionsTests
         source.Order().Should().Equal(13, 17, 42, 69);
     }
 
-    [Fact]
+    [Test]
     public void OrderDescending_Test()
     {
         // Arrange

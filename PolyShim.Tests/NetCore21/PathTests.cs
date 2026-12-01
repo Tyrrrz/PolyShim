@@ -1,12 +1,11 @@
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class PathTests
 {
-    [Fact]
+    [Test]
     public void IsPathFullyQualified_Test()
     {
         // Act & assert

@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class CollectionExtensionsTests
 {
-    [Fact]
+    [Test]
     public void AddRange_Test()
     {
         // Arrange
@@ -21,7 +20,7 @@ public class CollectionExtensionsTests
         list.Should().Equal(1, 2, 3, 4, 5, 6);
     }
 
-    [Fact]
+    [Test]
     public void AddRange_Empty_Test()
     {
         // Arrange
@@ -35,7 +34,7 @@ public class CollectionExtensionsTests
         list.Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void CopyTo_Test()
     {
         // Arrange
@@ -51,7 +50,7 @@ public class CollectionExtensionsTests
         destination[2].Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void CopyTo_TooSmall_Test()
     {
         // Arrange
@@ -65,7 +64,7 @@ public class CollectionExtensionsTests
         act.Should().Throw<ArgumentException>();
     }
 
-    [Fact]
+    [Test]
     public void InsertRange_Test()
     {
         // Arrange

@@ -1,13 +1,12 @@
 using System;
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
 public class PathTests
 {
-    [Fact]
+    [Test]
     public void Exists_File_Test()
     {
         // Arrange
@@ -23,7 +22,7 @@ public class PathTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Exists_Directory_Test()
     {
         // Arrange
@@ -33,7 +32,7 @@ public class PathTests
         Path.Exists(path).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Exists_NotFound_Test()
     {
         // Arrange
@@ -43,14 +42,14 @@ public class PathTests
         Path.Exists(path).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Exists_Null_Test()
     {
         // Act & assert
         Path.Exists(null).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Exists_Empty_Test()
     {
         // Act & assert

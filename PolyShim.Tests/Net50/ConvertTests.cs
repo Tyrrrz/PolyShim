@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
 public class ConvertTests
 {
-    [Fact]
+    [Test]
     public void FromHexString_String_Test()
     {
         // Act & assert
@@ -14,12 +13,12 @@ public class ConvertTests
         Convert.FromHexString("4a6f686e").Should().Equal("John"u8.ToArray());
         Convert.FromHexString("4A6f686E").Should().Equal("John"u8.ToArray());
         Convert.FromHexString("").Should().BeEmpty();
-        Assert.Throws<FormatException>(() => Convert.FromHexString("4A6F686")); // Odd length
-        Assert.Throws<FormatException>(() => Convert.FromHexString("4A6F68GH")); // Invalid character
+        Assert.ThrowsExactly<FormatException>(() => Convert.FromHexString("4A6F686")); // Odd length
+        Assert.ThrowsExactly<FormatException>(() => Convert.FromHexString("4A6F68GH")); // Invalid character
     }
 
 #if !NETFRAMEWORK
-    [Fact]
+    [Test]
     public void FromHexString_Span_Test()
     {
         // Act & assert
@@ -29,7 +28,7 @@ public class ConvertTests
     }
 #endif
 
-    [Fact]
+    [Test]
     public void ToHexString_Array_Test()
     {
         // Act & assert
@@ -38,7 +37,7 @@ public class ConvertTests
         Convert.ToHexString("John"u8.ToArray(), 1, 2).Should().Be("6F68");
     }
 
-    [Fact]
+    [Test]
     public void ToHexString_Span_Test()
     {
         // Act & assert

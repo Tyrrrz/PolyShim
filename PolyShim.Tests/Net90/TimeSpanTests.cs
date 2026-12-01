@@ -1,26 +1,25 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net90;
 
 public class TimeSpanTests
 {
-    [Fact]
+    [Test]
     public void FromDays_Test()
     {
         // Act & assert
         TimeSpan.FromDays(1, 12, 0L, 0L, 0L, 0L).Should().Be(TimeSpan.FromHours(36));
     }
 
-    [Fact]
+    [Test]
     public void FromHours_Test()
     {
         // Act & assert
         TimeSpan.FromHours(1, 30L, 0L, 0L, 0L).Should().Be(TimeSpan.FromMinutes(90));
     }
 
-    [Fact]
+    [Test]
     public void FromMinutes_Test()
     {
         // Act & assert
@@ -28,7 +27,7 @@ public class TimeSpanTests
         TimeSpan.FromMinutes(1L, 0L, 500L, 0L).Should().Be(TimeSpan.FromMilliseconds(60_500));
     }
 
-    [Fact]
+    [Test]
     public void FromSeconds_Test()
     {
         // Act & assert
@@ -36,7 +35,7 @@ public class TimeSpanTests
         TimeSpan.FromSeconds(1L, 500L, 250L).Should().Be(TimeSpan.FromTicks(15_002_500));
     }
 
-    [Fact]
+    [Test]
     public void FromMilliseconds_Test()
     {
         // Act & assert

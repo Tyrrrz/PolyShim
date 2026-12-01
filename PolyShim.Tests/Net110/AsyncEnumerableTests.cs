@@ -1,13 +1,12 @@
 using System.Linq;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net110;
 
 public class AsyncEnumerableTests
 {
-    [Fact]
+    [Test]
     public async Task FullJoin_Test()
     {
         // Arrange
@@ -38,7 +37,7 @@ public class AsyncEnumerableTests
         asyncResult.Should().Equal("a-", "bx", "bz", "cx", "cz", "-y");
     }
 
-    [Fact]
+    [Test]
     public async Task FullJoin_EmptyFirstArray_PreservesSecondOrder_Test()
     {
         // Arrange
@@ -65,7 +64,7 @@ public class AsyncEnumerableTests
         secondKeySelectorCalls.Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public async Task FullJoin_NullKeys_DoNotMatch_Test()
     {
         // Arrange

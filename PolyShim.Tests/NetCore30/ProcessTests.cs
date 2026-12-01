@@ -1,13 +1,12 @@
 using System;
 using System.Diagnostics;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
 public class ProcessTests
 {
-    [Fact]
+    [Test]
     public void Kill_Test()
     {
         // Arrange

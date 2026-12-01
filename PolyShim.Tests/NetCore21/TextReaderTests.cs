@@ -3,13 +3,12 @@ using System.Buffers;
 using System.IO;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class TextReaderTests
 {
-    [Fact]
+    [Test]
     public void Read_Test()
     {
         // Arrange
@@ -32,7 +31,7 @@ public class TextReaderTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAsync_Test()
     {
         // Arrange

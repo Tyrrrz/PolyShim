@@ -1,12 +1,11 @@
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore10;
 
 public class StreamTests
 {
-    [Fact]
+    [Test]
     public void CopyTo_Test()
     {
         // Arrange

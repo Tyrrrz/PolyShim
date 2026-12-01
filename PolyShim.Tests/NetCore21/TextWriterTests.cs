@@ -4,13 +4,12 @@ using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class TextWriterTests
 {
-    [Fact]
+    [Test]
     public void Write_Test()
     {
         // Arrange
@@ -45,7 +44,7 @@ public class TextWriterTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task WriteAsync_Test()
     {
         // Arrange
@@ -73,7 +72,7 @@ public class TextWriterTests
         stream.ToArray().Should().StartWith("Hello world"u8.ToArray());
     }
 
-    [Fact]
+    [Test]
     public async Task WriteLineAsync_Test()
     {
         // Arrange

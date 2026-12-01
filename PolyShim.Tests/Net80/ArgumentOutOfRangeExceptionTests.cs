@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class ArgumentOutOfRangeExceptionTests
 {
-    [Fact]
+    [Test]
     public void ThrowIfNegative_NonNegative_Test()
     {
         // Act & assert
@@ -15,14 +14,14 @@ public class ArgumentOutOfRangeExceptionTests
         ArgumentOutOfRangeException.ThrowIfNegative(int.MaxValue);
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfNegative_Negative_Test()
     {
         // Arrange
         const int negativeValue = -1;
 
         // Act
-        var ex = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        var ex = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             ArgumentOutOfRangeException.ThrowIfNegative(negativeValue)
         );
 
@@ -30,7 +29,7 @@ public class ArgumentOutOfRangeExceptionTests
         ex.ParamName.Should().Be(nameof(negativeValue));
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfNegativeOrZero_Positive_Test()
     {
         // Act & assert
@@ -38,14 +37,14 @@ public class ArgumentOutOfRangeExceptionTests
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(int.MaxValue);
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfNegativeOrZero_Zero_Test()
     {
         // Arrange
         const int zeroValue = 0;
 
         // Act
-        var ex = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        var ex = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(zeroValue)
         );
 
@@ -53,14 +52,14 @@ public class ArgumentOutOfRangeExceptionTests
         ex.ParamName.Should().Be(nameof(zeroValue));
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfNegativeOrZero_Negative_Test()
     {
         // Arrange
         const int negativeValue = -5;
 
         // Act
-        var ex = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        var ex = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(negativeValue)
         );
 
@@ -68,7 +67,7 @@ public class ArgumentOutOfRangeExceptionTests
         ex.ParamName.Should().Be(nameof(negativeValue));
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfZero_NonZero_Test()
     {
         // Act & assert
@@ -76,14 +75,14 @@ public class ArgumentOutOfRangeExceptionTests
         ArgumentOutOfRangeException.ThrowIfZero(-1);
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfZero_Zero_Test()
     {
         // Arrange
         const int zeroValue = 0;
 
         // Act
-        var ex = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        var ex = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             ArgumentOutOfRangeException.ThrowIfZero(zeroValue)
         );
 
@@ -91,7 +90,7 @@ public class ArgumentOutOfRangeExceptionTests
         ex.ParamName.Should().Be(nameof(zeroValue));
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfGreaterThan_WithinRange_Test()
     {
         // Act & assert
@@ -99,14 +98,14 @@ public class ArgumentOutOfRangeExceptionTests
         ArgumentOutOfRangeException.ThrowIfGreaterThan(10, 10);
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfGreaterThan_ExceedsMax_Test()
     {
         // Arrange
         const int value = 11;
 
         // Act
-        var ex = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        var ex = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             ArgumentOutOfRangeException.ThrowIfGreaterThan(value, 10)
         );
 
@@ -114,7 +113,7 @@ public class ArgumentOutOfRangeExceptionTests
         ex.ParamName.Should().Be(nameof(value));
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfGreaterThanOrEqual_WithinRange_Test()
     {
         // Act & assert
@@ -122,14 +121,14 @@ public class ArgumentOutOfRangeExceptionTests
         ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(-1, 0);
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfGreaterThanOrEqual_Equal_Test()
     {
         // Arrange
         const int value = 10;
 
         // Act
-        var ex = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        var ex = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(value, 10)
         );
 
@@ -137,7 +136,7 @@ public class ArgumentOutOfRangeExceptionTests
         ex.ParamName.Should().Be(nameof(value));
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfLessThan_WithinRange_Test()
     {
         // Act & assert
@@ -145,14 +144,14 @@ public class ArgumentOutOfRangeExceptionTests
         ArgumentOutOfRangeException.ThrowIfLessThan(5, 5);
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfLessThan_BelowMin_Test()
     {
         // Arrange
         const int value = 4;
 
         // Act
-        var ex = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        var ex = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             ArgumentOutOfRangeException.ThrowIfLessThan(value, 5)
         );
 
@@ -160,7 +159,7 @@ public class ArgumentOutOfRangeExceptionTests
         ex.ParamName.Should().Be(nameof(value));
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfLessThanOrEqual_WithinRange_Test()
     {
         // Act & assert
@@ -168,14 +167,14 @@ public class ArgumentOutOfRangeExceptionTests
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(6, 5);
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfLessThanOrEqual_Equal_Test()
     {
         // Arrange
         const int value = 5;
 
         // Act
-        var ex = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        var ex = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(value, 5)
         );
 
@@ -183,7 +182,7 @@ public class ArgumentOutOfRangeExceptionTests
         ex.ParamName.Should().Be(nameof(value));
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfEqual_NotEqual_Test()
     {
         // Act & assert
@@ -191,14 +190,14 @@ public class ArgumentOutOfRangeExceptionTests
         ArgumentOutOfRangeException.ThrowIfEqual("hello", "world");
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfEqual_Equal_Test()
     {
         // Arrange
         const int value = 42;
 
         // Act
-        var ex = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        var ex = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             ArgumentOutOfRangeException.ThrowIfEqual(value, 42)
         );
 
@@ -206,7 +205,7 @@ public class ArgumentOutOfRangeExceptionTests
         ex.ParamName.Should().Be(nameof(value));
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfNotEqual_Equal_Test()
     {
         // Act & assert
@@ -214,14 +213,14 @@ public class ArgumentOutOfRangeExceptionTests
         ArgumentOutOfRangeException.ThrowIfNotEqual("hello", "hello");
     }
 
-    [Fact]
+    [Test]
     public void ThrowIfNotEqual_NotEqual_Test()
     {
         // Arrange
         const int value = 42;
 
         // Act
-        var ex = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        var ex = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             ArgumentOutOfRangeException.ThrowIfNotEqual(value, 100)
         );
 

@@ -1,13 +1,12 @@
 using System;
 using System.Numerics;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class BigIntegerTests
 {
-    [Fact]
+    [Test]
     public void ToByteArray_SignedLittleEndian_Test()
     {
         // Arrange
@@ -20,7 +19,7 @@ public class BigIntegerTests
         bytes.Should().Equal(0xFE, 0x80, 0x00);
     }
 
-    [Fact]
+    [Test]
     public void ToByteArray_SignedBigEndian_Test()
     {
         // Arrange
@@ -33,7 +32,7 @@ public class BigIntegerTests
         bytes.Should().Equal(0x00, 0x80, 0xFE);
     }
 
-    [Fact]
+    [Test]
     public void ToByteArray_UnsignedLittleEndian_Test()
     {
         // Arrange
@@ -46,7 +45,7 @@ public class BigIntegerTests
         bytes.Should().Equal(0xFE, 0x80);
     }
 
-    [Fact]
+    [Test]
     public void ToByteArray_UnsignedBigEndian_Test()
     {
         // Arrange
@@ -59,7 +58,7 @@ public class BigIntegerTests
         bytes.Should().Equal(0x80, 0xFE);
     }
 
-    [Fact]
+    [Test]
     public void ToByteArray_Zero_Test()
     {
         // Arrange
@@ -72,7 +71,7 @@ public class BigIntegerTests
         bytes.Should().Equal(0x00);
     }
 
-    [Fact]
+    [Test]
     public void ToByteArray_NegativeUnsigned_Test()
     {
         // Arrange
@@ -83,7 +82,7 @@ public class BigIntegerTests
         act.Should().Throw<OverflowException>();
     }
 
-    [Fact]
+    [Test]
     public void GetByteCount_Test()
     {
         // Arrange
@@ -94,7 +93,7 @@ public class BigIntegerTests
         value.GetByteCount(isUnsigned: true).Should().Be(2);
     }
 
-    [Fact]
+    [Test]
     public void TryWriteBytes_Success_Test()
     {
         // Arrange
@@ -110,7 +109,7 @@ public class BigIntegerTests
         destination.Should().Equal(0xFE, 0x80, 0x00);
     }
 
-    [Fact]
+    [Test]
     public void TryWriteBytes_TooSmallDestination_Test()
     {
         // Arrange
@@ -125,7 +124,7 @@ public class BigIntegerTests
         bytesWritten.Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void TryWriteBytes_UnsignedBigEndian_Test()
     {
         // Arrange

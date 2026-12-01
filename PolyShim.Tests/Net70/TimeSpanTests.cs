@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
 public class TimeSpanTests
 {
-    [Fact]
+    [Test]
     public void FromMicroseconds_Test()
     {
         // Act & assert

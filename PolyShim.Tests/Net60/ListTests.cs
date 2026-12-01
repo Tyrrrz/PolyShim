@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class ListTests
 {
-    [Fact]
+    [Test]
     public void EnsureCapacity_HigherCapacity_Test()
     {
         // Arrange
@@ -23,7 +22,7 @@ public class ListTests
         list.Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void EnsureCapacity_LowerCapacity_Test()
     {
         // Arrange
@@ -39,7 +38,7 @@ public class ListTests
         list.Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void EnsureCapacity_NegativeCapacity_Test()
     {
         // Arrange

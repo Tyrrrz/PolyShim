@@ -1,13 +1,12 @@
 using System;
 using System.Text.RegularExpressions;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
 public class RegexTests
 {
-    [Fact]
+    [Test]
     public void Count_Test()
     {
         // Arrange
@@ -18,7 +17,7 @@ public class RegexTests
         Regex.Count(input, @"\d+").Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void Count_Options_Test()
     {
         // Arrange
@@ -28,7 +27,7 @@ public class RegexTests
         Regex.Count(input, @"\d+", RegexOptions.None).Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void Count_OptionsAndTimeout_Test()
     {
         // Arrange

@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class DateTimeTests
 {
-    [Fact]
+    [Test]
     public void UnixEpoch_Test()
     {
         // Act

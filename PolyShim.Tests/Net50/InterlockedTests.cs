@@ -1,6 +1,5 @@
 using System.Threading;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
@@ -8,7 +7,7 @@ public class InterlockedTests
 {
     // These tests intermittently crash the .NET 11 test host in CI.
 #if !NET11_0_OR_GREATER
-    [Fact]
+    [Test]
     public void And_Test()
     {
         // int
@@ -35,7 +34,7 @@ public class InterlockedTests
         ul.Should().Be(0xAAAAAAAAAAAAAAAA);
     }
 
-    [Fact]
+    [Test]
     public void Or_Test()
     {
         // int

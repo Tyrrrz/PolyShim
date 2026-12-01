@@ -1,13 +1,12 @@
 using System;
 using System.Buffers;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class RandomTests
 {
-    [Fact]
+    [Test]
     public void NextBytes_Span_Test()
     {
         // Arrange

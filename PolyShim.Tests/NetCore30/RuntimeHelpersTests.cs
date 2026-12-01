@@ -1,11 +1,10 @@
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
 public class RuntimeHelpersTests
 {
-    [Fact]
+    [Test]
     public void GetSubArray_Test()
     {
         // Arrange

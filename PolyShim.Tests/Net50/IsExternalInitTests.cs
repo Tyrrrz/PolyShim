@@ -1,5 +1,4 @@
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
@@ -7,7 +6,7 @@ file record MyRecord(string Foo, int Bar);
 
 public class IsExternalInitTests
 {
-    [Fact]
+    [Test]
     public void Initialization_Test()
     {
         // Act

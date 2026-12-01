@@ -1,5 +1,4 @@
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
@@ -11,7 +10,7 @@ file class DerivedClass : BaseClass;
 
 public class TypeTests
 {
-    [Fact]
+    [Test]
     public void IsAssignableTo_Test()
     {
         typeof(DerivedClass).IsAssignableTo(typeof(DerivedClass)).Should().BeTrue();
