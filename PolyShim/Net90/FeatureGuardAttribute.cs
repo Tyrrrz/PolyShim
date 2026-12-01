@@ -1,4 +1,5 @@
 #if (NETCOREAPP && !NET9_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
+#pragma warning disable CS9216
 #nullable enable
 
 namespace System.Diagnostics.CodeAnalysis;

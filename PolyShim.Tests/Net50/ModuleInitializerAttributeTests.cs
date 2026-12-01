@@ -7,7 +7,9 @@ file static class Initializer
 {
     public static bool IsInitialized { get; private set; }
 
+#pragma warning disable CA2255
     [ModuleInitializer]
+#pragma warning restore CA2255
     public static void Initialize() => IsInitialized = true;
 }
 
