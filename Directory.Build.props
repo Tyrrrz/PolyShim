@@ -9,7 +9,6 @@
     <CheckNotRecommendedTargetFramework>false</CheckNotRecommendedTargetFramework>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
-    <SuppressTfmSupportBuildErrors>true</SuppressTfmSupportBuildErrors>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
