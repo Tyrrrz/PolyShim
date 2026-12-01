@@ -8,6 +8,7 @@
     <TargetFrameworks Condition="$([MSBuild]::IsOsPlatform('Windows'))"
       >$(TargetFrameworks);net472</TargetFrameworks>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
 
   <PropertyGroup>
