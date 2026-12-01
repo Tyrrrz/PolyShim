@@ -46,7 +46,7 @@
     <PackageReference Include="CSharpier.MsBuild" PrivateAssets="all" />
     <PackageReference Include="GitHubActionsTestLogger" PrivateAssets="all" />
     <!-- Needs to be pinned to lowest supported version for compatibility with older targets -->
-    <PackageReference Include="Microsoft.NET.Test.Sdk" VersionOverride="17.14.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" VersionOverride="17.13.0" />
     <PackageReference Include="xunit" />
     <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
     <PackageReference Include="Xunit.SkippableFact" />
