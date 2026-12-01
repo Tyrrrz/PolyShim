@@ -202,16 +202,6 @@ jobs:
       contents: read
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Get favicon URL
-        id: favicon
-        run: |
-          if [ -f favicon.png ]; then
-            echo "url=https://raw.githubusercontent.com/${{ github.event.repository.full_name }}/${{ github.sha }}/favicon.png" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Notify Discord
         uses: tyrrrz/action-http-request@110f1a0f0f7e91c3b2de349539249f4573c243fa # 1.1.5
         with:
@@ -221,7 +211,7 @@ jobs:
             Content-Type: application/json; charset=UTF-8
           body: |
             {
-              ${{ steps.favicon.outputs.url && format('"avatar_url": "{0}",', steps.favicon.outputs.url) || '' }}
+              "avatar_url": "https://raw.githubusercontent.com/${{ github.event.repository.full_name }}/${{ github.sha }}/favicon.png",
               "content": "[**${{ github.event.repository.name }}**](<${{ github.ref_type == 'tag' && format('{0}/releases/tag/{1}', github.event.repository.html_url, github.ref_name) || github.event.repository.html_url }}>) v${{ env.PACKAGE_VERSION }} has been released!"
             }
           retry-count: 5
