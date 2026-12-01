@@ -1,4 +1,3 @@
-#if !FEATURE_INDEXRANGE
 #nullable enable
 #pragma warning disable CS0436
 
@@ -26,4 +25,3 @@ internal static class RuntimeHelpers
         return result;
     }
 }
-#endif

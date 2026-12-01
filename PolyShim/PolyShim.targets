@@ -95,19 +95,6 @@
       <DefineConstants Condition="$(FeatureHttpClient)"
         >$(DefineConstants);FEATURE_HTTPCLIENT</DefineConstants>
 
-      <FeatureIndexRange>false</FeatureIndexRange>
-      <FeatureIndexRange
-        Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'Microsoft.Bcl.Memory'))"
-        >true</FeatureIndexRange>
-      <FeatureIndexRange
-        Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
-        >true</FeatureIndexRange>
-      <FeatureIndexRange
-        Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '3.0'))"
-        >true</FeatureIndexRange>
-      <DefineConstants Condition="$(FeatureIndexRange)"
-        >$(DefineConstants);FEATURE_INDEXRANGE</DefineConstants>
-
       <FeatureJson>false</FeatureJson>
       <FeatureJson
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('NuGetPackageId', 'System.Text.Json'))"

@@ -2,6 +2,7 @@
   <!-- Include polyfill props and targets -->
   <Import Project="PolyShim.props" />
   <Import Project="PolyShim.targets" />
+  <Import Project="../PolyShim.Generator/GeneratedSources.props" />
 
   <PropertyGroup>
     <!-- Target frameworks here are only used to verify source compatibility with different API levels -->
@@ -35,6 +36,7 @@
     <Content Include="PolyShim.targets" Pack="true" PackagePath="build" />
     <Content
       Include="**/*.cs"
+      Exclude="@(PolyShimGeneratedSource)"
       Pack="true"
       PackagePath="contentFiles/cs/any/PolyShim"
       Visible="false"
@@ -42,10 +44,27 @@
     />
     <Content
       Include="**/*.cs"
+      Exclude="@(PolyShimGeneratedSource)"
       Pack="true"
       PackagePath="content/PolyShim"
       Visible="false"
       BuildAction="compile"
+    />
+  </ItemGroup>
+
+  <!-- Source generator that provides the polyfills listed in GeneratedSources.props -->
+  <ItemGroup>
+    <ProjectReference
+      Include="../PolyShim.Generator/PolyShim.Generator.csproj"
+      ReferenceOutputAssembly="false"
+      SetTargetFramework="TargetFramework=netstandard2.0"
+      PrivateAssets="all"
+    />
+    <None
+      Include="../PolyShim.Generator/bin/$(Configuration)/netstandard2.0/PolyShim.Generator.dll"
+      Pack="true"
+      PackagePath="analyzers/dotnet/cs"
+      Visible="false"
     />
   </ItemGroup>
 

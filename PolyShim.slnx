@@ -8,6 +8,7 @@
     <File Path="Readme.md" />
   </Folder>
 
+  <Project Path="PolyShim.Generator/PolyShim.Generator.csproj" />
   <Project Path="PolyShim/PolyShim.csproj" />
   <Project Path="PolyShim.Tests/PolyShim.Tests.csproj" />
 </Solution>

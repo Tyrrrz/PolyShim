@@ -2,6 +2,7 @@
   <!-- Include polyfill props and targets -->
   <Import Project="../PolyShim/PolyShim.props" />
   <Import Project="../PolyShim/PolyShim.targets" />
+  <Import Project="../PolyShim.Generator/GeneratedSources.props" />
 
   <PropertyGroup>
     <TargetFrameworks>net6.0;net7.0;net8.0;net10.0;net11.0</TargetFrameworks>
@@ -37,7 +38,21 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="../PolyShim/**/*.cs" Exclude="**/obj/**/*" Visible="false" />
+    <Compile
+      Include="../PolyShim/**/*.cs"
+      Exclude="**/obj/**/*;@(PolyShimGeneratedSource->'../PolyShim/%(Identity)')"
+      Visible="false"
+    />
+  </ItemGroup>
+
+  <!-- Polyfills listed in GeneratedSources.props are provided by the source generator -->
+  <ItemGroup>
+    <ProjectReference
+      Include="../PolyShim.Generator/PolyShim.Generator.csproj"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false"
+      SetTargetFramework="TargetFramework=netstandard2.0"
+    />
   </ItemGroup>
 
   <ItemGroup>

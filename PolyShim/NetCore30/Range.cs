@@ -1,4 +1,3 @@
-#if !FEATURE_INDEXRANGE
 #nullable enable
 #pragma warning disable CS0436
 
@@ -42,4 +41,3 @@ internal readonly struct Range(Index start, Index end) : IEquatable<Range>
 
     public static Range All => new(Index.Start, Index.End);
 }
-#endif

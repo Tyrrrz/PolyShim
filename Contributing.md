@@ -108,6 +108,20 @@ Typical skeletons:
     #endif
     ```
 
+### Source-generated polyfills
+
+Polyfills listed in `PolyShim.Generator/GeneratedSources.props` are delivered by the `PolyShim.Generator` source generator instead of as plain content files.
+These files are authored without any TFM or `FEATURE_*` guards (keep the `#nullable`, `#pragma` and coverage directives).
+The generator parses each file and removes the declarations whose API is already available in the consuming compilation, inferring the target API from the declaration itself:
+
+- Type declaration: the type's full name (namespace + name + arity)
+  - Static classes that polyfill members of an existing type (e.g. `RuntimeHelpers.GetSubArray`) are only removed when all their public members already exist
+- Member in an `extension(...)` block: the receiver type plus the member's name, kind, static-ness and parameter types
+  - Receivers that can't be resolved by name (e.g. arrays) are always emitted
+
+To migrate a file, remove its guards, add it to `GeneratedSources.props`, and delete the `FEATURE_*` detection from `PolyShim.targets` once no other file uses it.
+Declarations that depend on other APIs that may be missing still need an explicit guard until dependency inference is implemented.
+
 ### Testing
 
 Tests run against the latest version of .NET, as well as the oldest version of .NET that the test framework supports.

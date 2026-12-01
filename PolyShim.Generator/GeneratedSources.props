@@ -1,0 +1,14 @@
+<Project>
+  <!--
+    Polyfill sources that are delivered by the source generator instead of as plain content files.
+    These files have no TFM/feature guards: the generator prunes the declarations that are
+    already available in the consuming compilation.
+    Paths are relative to the PolyShim/ directory.
+  -->
+  <ItemGroup>
+    <PolyShimGeneratedSource Include="NetCore20/Queue.cs" />
+    <PolyShimGeneratedSource Include="NetCore30/Index.cs" />
+    <PolyShimGeneratedSource Include="NetCore30/Range.cs" />
+    <PolyShimGeneratedSource Include="NetCore30/RuntimeHelpers.cs" />
+  </ItemGroup>
+</Project>
