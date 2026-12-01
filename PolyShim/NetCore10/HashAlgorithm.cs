@@ -1,6 +1,5 @@
 #if NETSTANDARD && !NETSTANDARD1_3_OR_GREATER
 #nullable enable
-#pragma warning disable CS0436
 
 using System.Buffers;
 using System.Diagnostics.CodeAnalysis;

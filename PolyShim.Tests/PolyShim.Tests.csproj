@@ -53,6 +53,17 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'">
+    <!--
+      The RuntimeHelpers polyfill shadows the real type from mscorlib, which breaks code that relies
+      on its other members (e.g. TUnit's generated code uses RunClassConstructor) and crashes
+      the C# compiler when emitting span literals while System.Memory is referenced.
+      Skip it (and its test) on this target framework.
+    -->
+    <Compile Remove="../PolyShim/NetCore30/RuntimeHelpers.cs" />
+    <Compile Remove="NetCore30/RuntimeHelpersTests.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'">
     <Reference Include="System.Management" />
     <Reference Include="System.Net.Http" />
   </ItemGroup>

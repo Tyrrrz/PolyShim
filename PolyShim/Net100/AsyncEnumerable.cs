@@ -1,7 +1,6 @@
 #if (NETCOREAPP && !NET10_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #if FEATURE_TASK && !FEATURE_ASYNC_LINQ
 #nullable enable
-#pragma warning disable CS0436
 
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;

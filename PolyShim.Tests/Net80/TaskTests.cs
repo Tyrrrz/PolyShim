@@ -148,11 +148,9 @@ public class TaskTests
         // Act & assert
         // Task<TResult> doesn't support suppressing exceptions, since there's no sensible
         // value to produce as a result in that case.
-#pragma warning disable CA2261
         await Assert.ThrowsExactlyAsync<ArgumentOutOfRangeException>(async () =>
             await task.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing)
         );
-#pragma warning restore CA2261
     }
 
     [Test]

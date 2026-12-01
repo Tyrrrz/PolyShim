@@ -2,7 +2,6 @@
 // Process is not available on all target frameworks within this TFM range without a NuGet package reference
 #if FEATURE_PROCESS
 #nullable enable
-#pragma warning disable CS0436
 
 using System;
 using System.Buffers;
