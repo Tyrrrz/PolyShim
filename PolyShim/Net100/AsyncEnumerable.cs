@@ -1346,18 +1346,15 @@ internal static class AsyncEnumerable
             ArgumentNullException.ThrowIfNull(source);
             ArgumentNullException.ThrowIfNull(keySelector);
 
-            return new OrderedAsyncEnumerable<T>(
-                source,
-                async (items, cancellationToken) =>
-                {
-                    var keys = new List<TKey>();
-                    foreach (var item in items)
-                        keys.Add(await keySelector(item, cancellationToken).ConfigureAwait(false));
+            return new OrderedAsyncEnumerable<T>(source, async (items, cancellationToken) =>
+            {
+                var keys = new List<TKey>();
+                foreach (var item in items)
+                    keys.Add(await keySelector(item, cancellationToken).ConfigureAwait(false));
 
-                    var index = 0;
-                    return items.OrderBy(_ => keys[index++], comparer);
-                }
-            );
+                var index = 0;
+                return items.OrderBy(_ => keys[index++], comparer);
+            });
         }
 
         // https://learn.microsoft.com/dotnet/api/system.linq.asyncenumerable.orderby?system-linq-asyncenumerable-orderby-2(system-collections-generic-iasyncenumerable((-0))-system-func((-0-1))-system-collections-generic-icomparer((-1)))
@@ -1379,18 +1376,15 @@ internal static class AsyncEnumerable
             ArgumentNullException.ThrowIfNull(source);
             ArgumentNullException.ThrowIfNull(keySelector);
 
-            return new OrderedAsyncEnumerable<T>(
-                source,
-                async (items, cancellationToken) =>
-                {
-                    var keys = new List<TKey>();
-                    foreach (var item in items)
-                        keys.Add(await keySelector(item, cancellationToken).ConfigureAwait(false));
+            return new OrderedAsyncEnumerable<T>(source, async (items, cancellationToken) =>
+            {
+                var keys = new List<TKey>();
+                foreach (var item in items)
+                    keys.Add(await keySelector(item, cancellationToken).ConfigureAwait(false));
 
-                    var index = 0;
-                    return items.OrderByDescending(_ => keys[index++], comparer);
-                }
-            );
+                var index = 0;
+                return items.OrderByDescending(_ => keys[index++], comparer);
+            });
         }
 
         // https://learn.microsoft.com/dotnet/api/system.linq.asyncenumerable.orderbydescending?system-linq-asyncenumerable-orderbydescending-2(system-collections-generic-iasyncenumerable((-0))-system-func((-0-1))-system-collections-generic-icomparer((-1)))
@@ -1587,10 +1581,8 @@ internal static class AsyncEnumerable
             Func<T, IAsyncEnumerable<TCollection>> collectionSelector,
             Func<T, TCollection, TResult> resultSelector
         ) =>
-            source.SelectMany(
-                collectionSelector,
-                (item, collectionItem, _) =>
-                    new ValueTask<TResult>(resultSelector(item, collectionItem))
+            source.SelectMany(collectionSelector, (item, collectionItem, _) =>
+                new ValueTask<TResult>(resultSelector(item, collectionItem))
             );
 
         // https://learn.microsoft.com/dotnet/api/system.linq.asyncenumerable.selectmany?system-linq-asyncenumerable-selectmany-2(system-collections-generic-iasyncenumerable((-0))-system-func((-0-system-int32-system-threading-cancellationtoken-system-threading-tasks-valuetask((system-collections-generic-ienumerable((-1)))))))
@@ -2745,38 +2737,26 @@ internal static class AsyncEnumerable
             Func<T, TKey> keySelector,
             IComparer<TKey>? comparer,
             bool descending
-        ) =>
-            new OrderedAsyncEnumerable<T>(
-                source,
-                async (items, cancellationToken) =>
-                {
-                    var ordered = await sorter(items, cancellationToken).ConfigureAwait(false);
-                    return ordered.CreateOrderedEnumerable(keySelector, comparer, descending);
-                }
-            );
+        ) => new OrderedAsyncEnumerable<T>(source, async (items, cancellationToken) =>
+            {
+                var ordered = await sorter(items, cancellationToken).ConfigureAwait(false);
+                return ordered.CreateOrderedEnumerable(keySelector, comparer, descending);
+            });
 
         public IOrderedAsyncEnumerable<T> CreateOrderedAsyncEnumerable<TKey>(
             Func<T, CancellationToken, ValueTask<TKey>> keySelector,
             IComparer<TKey>? comparer,
             bool descending
-        ) =>
-            new OrderedAsyncEnumerable<T>(
-                source,
-                async (items, cancellationToken) =>
-                {
-                    var ordered = await sorter(items, cancellationToken).ConfigureAwait(false);
-                    var keys = new List<TKey>();
-                    foreach (var item in items)
-                        keys.Add(await keySelector(item, cancellationToken).ConfigureAwait(false));
+        ) => new OrderedAsyncEnumerable<T>(source, async (items, cancellationToken) =>
+            {
+                var ordered = await sorter(items, cancellationToken).ConfigureAwait(false);
+                var keys = new List<TKey>();
+                foreach (var item in items)
+                    keys.Add(await keySelector(item, cancellationToken).ConfigureAwait(false));
 
-                    var index = 0;
-                    return ordered.CreateOrderedEnumerable(
-                        _ => keys[index++],
-                        comparer,
-                        descending
-                    );
-                }
-            );
+                var index = 0;
+                return ordered.CreateOrderedEnumerable(_ => keys[index++], comparer, descending);
+            });
 
         public async IAsyncEnumerator<T> GetAsyncEnumerator(
             CancellationToken cancellationToken = default

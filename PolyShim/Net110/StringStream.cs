@@ -15,8 +15,8 @@ internal sealed class StringStream(ReadOnlyMemory<char> text, Encoding encoding)
 {
     private readonly ReadOnlyMemory<char> _text = text;
 
-    private readonly Encoding _encoding =
-        encoding ?? throw new ArgumentNullException(nameof(encoding));
+    private readonly Encoding _encoding = encoding
+        ?? throw new ArgumentNullException(nameof(encoding));
 
     private readonly Encoder _encoder = encoding.GetEncoder();
     private readonly byte[] _buffer = new byte[encoding.GetMaxByteCount(1)];

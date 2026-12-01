@@ -6,8 +6,7 @@
   <PropertyGroup>
     <TargetFrameworks>net6.0;net7.0;net8.0;net10.0;net11.0</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::IsOsPlatform('Windows'))"
-      >$(TargetFrameworks);net472</TargetFrameworks
-    >
+      >$(TargetFrameworks);net472</TargetFrameworks>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
@@ -29,14 +28,11 @@
 
   <PropertyGroup>
     <DefineConstants Condition="$([MSBuild]::IsOsPlatform('Windows'))"
-      >$(DefineConstants);PLATFORM_WINDOWS</DefineConstants
-    >
+      >$(DefineConstants);PLATFORM_WINDOWS</DefineConstants>
     <DefineConstants Condition="$([MSBuild]::IsOsPlatform('Linux'))"
-      >$(DefineConstants);PLATFORM_LINUX</DefineConstants
-    >
+      >$(DefineConstants);PLATFORM_LINUX</DefineConstants>
     <DefineConstants Condition="$([MSBuild]::IsOsPlatform('OSX'))"
-      >$(DefineConstants);PLATFORM_OSX</DefineConstants
-    >
+      >$(DefineConstants);PLATFORM_OSX</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>

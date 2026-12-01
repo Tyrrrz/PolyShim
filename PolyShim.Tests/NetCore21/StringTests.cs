@@ -33,15 +33,11 @@ public class StringTests
     public void Create_Test()
     {
         // Act & assert
-        string.Create(
-                5,
-                'x',
-                (span, c) =>
-                {
-                    for (var i = 0; i < span.Length; i++)
-                        span[i] = c;
-                }
-            )
+        string.Create(5, 'x', (span, c) =>
+            {
+                for (var i = 0; i < span.Length; i++)
+                    span[i] = c;
+            })
             .Should()
             .Be("xxxxx");
     }

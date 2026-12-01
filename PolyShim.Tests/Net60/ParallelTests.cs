@@ -18,14 +18,11 @@ public class ParallelTests
         var results = new ConcurrentBag<char>();
 
         // Act
-        await Parallel.ForEachAsync(
-            items,
-            async (item, cancellationToken) =>
-            {
-                await Task.Delay(10, cancellationToken);
-                results.Add(item);
-            }
-        );
+        await Parallel.ForEachAsync(items, async (item, cancellationToken) =>
+        {
+            await Task.Delay(10, cancellationToken);
+            results.Add(item);
+        });
 
         // Assert
         results.Should().BeEquivalentTo(items);
@@ -102,14 +99,11 @@ public class ParallelTests
         var results = new ConcurrentBag<int>();
 
         // Act
-        await Parallel.ForEachAsync(
-            GetItemsAsync(),
-            async (item, cancellationToken) =>
-            {
-                await Task.Delay(10, cancellationToken);
-                results.Add(item);
-            }
-        );
+        await Parallel.ForEachAsync(GetItemsAsync(), async (item, cancellationToken) =>
+        {
+            await Task.Delay(10, cancellationToken);
+            results.Add(item);
+        });
 
         // Assert
         results.Should().BeEquivalentTo([1, 2, 3, 4, 5]);

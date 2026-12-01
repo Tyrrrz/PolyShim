@@ -7,237 +7,184 @@
     <PropertyGroup>
       <IsNetStandard>false</IsNetStandard>
       <IsNetStandard Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard'"
-        >true</IsNetStandard
-      >
+        >true</IsNetStandard>
       <IsNetCoreApp>false</IsNetCoreApp>
       <IsNetCoreApp Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp'">true</IsNetCoreApp>
       <IsNetFramework>false</IsNetFramework>
       <IsNetFramework Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'"
-        >true</IsNetFramework
-      >
+        >true</IsNetFramework>
     </PropertyGroup>
 
     <!-- Identify feature compatibility -->
     <PropertyGroup>
       <DefineConstants Condition="'$(AllowUnsafeBlocks)' == 'true'"
-        >$(DefineConstants);ALLOW_UNSAFE_BLOCKS</DefineConstants
-      >
+        >$(DefineConstants);ALLOW_UNSAFE_BLOCKS</DefineConstants>
 
       <FeatureArrayPool>false</FeatureArrayPool>
       <FeatureArrayPool
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Buffers'))"
-        >true</FeatureArrayPool
-      >
+        >true</FeatureArrayPool>
       <FeatureArrayPool
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
-        >true</FeatureArrayPool
-      >
+        >true</FeatureArrayPool>
       <FeatureArrayPool
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '1.0'))"
-        >true</FeatureArrayPool
-      >
+        >true</FeatureArrayPool>
       <DefineConstants Condition="$(FeatureArrayPool)"
-        >$(DefineConstants);FEATURE_ARRAYPOOL</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_ARRAYPOOL</DefineConstants>
 
       <FeatureAsyncInterfaces>false</FeatureAsyncInterfaces>
       <FeatureAsyncInterfaces
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'Microsoft.Bcl.AsyncInterfaces'))"
-        >true</FeatureAsyncInterfaces
-      >
+        >true</FeatureAsyncInterfaces>
       <FeatureAsyncInterfaces
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
-        >true</FeatureAsyncInterfaces
-      >
+        >true</FeatureAsyncInterfaces>
       <FeatureAsyncInterfaces
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '3.0'))"
-        >true</FeatureAsyncInterfaces
-      >
+        >true</FeatureAsyncInterfaces>
       <DefineConstants Condition="$(FeatureAsyncInterfaces)"
-        >$(DefineConstants);FEATURE_ASYNCINTERFACES</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_ASYNCINTERFACES</DefineConstants>
 
       <FeatureAsyncLinq>false</FeatureAsyncLinq>
       <FeatureAsyncLinq
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('NuGetPackageId', 'System.Linq.AsyncEnumerable'))"
-        >true</FeatureAsyncLinq
-      >
+        >true</FeatureAsyncLinq>
       <DefineConstants Condition="$(FeatureAsyncLinq)"
-        >$(DefineConstants);FEATURE_ASYNC_LINQ</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_ASYNC_LINQ</DefineConstants>
 
       <FeatureBase64Url>false</FeatureBase64Url>
       <FeatureBase64Url
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'Microsoft.Bcl.Memory'))"
-        >true</FeatureBase64Url
-      >
+        >true</FeatureBase64Url>
       <FeatureBase64Url
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '9.0'))"
-        >true</FeatureBase64Url
-      >
+        >true</FeatureBase64Url>
       <DefineConstants Condition="$(FeatureBase64Url)"
-        >$(DefineConstants);FEATURE_BASE64URL</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_BASE64URL</DefineConstants>
 
       <FeatureHashCode>false</FeatureHashCode>
       <FeatureHashCode
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.HashCode'))"
-        >true</FeatureHashCode
-      >
+        >true</FeatureHashCode>
       <FeatureHashCode
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'Microsoft.Bcl.HashCode'))"
-        >true</FeatureHashCode
-      >
+        >true</FeatureHashCode>
       <FeatureHashCode
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
-        >true</FeatureHashCode
-      >
+        >true</FeatureHashCode>
       <FeatureHashCode
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
-        >true</FeatureHashCode
-      >
+        >true</FeatureHashCode>
       <DefineConstants Condition="$(FeatureHashCode)"
-        >$(DefineConstants);FEATURE_HASHCODE</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_HASHCODE</DefineConstants>
 
       <FeatureHttpClient>false</FeatureHttpClient>
       <FeatureHttpClient
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Net.Http'))"
-        >true</FeatureHttpClient
-      >
+        >true</FeatureHttpClient>
       <FeatureHttpClient
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'Microsoft.Net.Http'))"
-        >true</FeatureHttpClient
-      >
+        >true</FeatureHttpClient>
       <FeatureHttpClient
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '1.1'))"
-        >true</FeatureHttpClient
-      >
+        >true</FeatureHttpClient>
       <FeatureHttpClient
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '1.0'))"
-        >true</FeatureHttpClient
-      >
+        >true</FeatureHttpClient>
       <DefineConstants Condition="$(FeatureHttpClient)"
-        >$(DefineConstants);FEATURE_HTTPCLIENT</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_HTTPCLIENT</DefineConstants>
 
       <FeatureIndexRange>false</FeatureIndexRange>
       <FeatureIndexRange
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'Microsoft.Bcl.Memory'))"
-        >true</FeatureIndexRange
-      >
+        >true</FeatureIndexRange>
       <FeatureIndexRange
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
-        >true</FeatureIndexRange
-      >
+        >true</FeatureIndexRange>
       <FeatureIndexRange
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '3.0'))"
-        >true</FeatureIndexRange
-      >
+        >true</FeatureIndexRange>
       <DefineConstants Condition="$(FeatureIndexRange)"
-        >$(DefineConstants);FEATURE_INDEXRANGE</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_INDEXRANGE</DefineConstants>
 
       <FeatureJson>false</FeatureJson>
       <FeatureJson
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('NuGetPackageId', 'System.Text.Json'))"
-        >true</FeatureJson
-      >
+        >true</FeatureJson>
       <FeatureJson
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '3.0'))"
-        >true</FeatureJson
-      >
+        >true</FeatureJson>
       <DefineConstants Condition="$(FeatureJson)">$(DefineConstants);FEATURE_JSON</DefineConstants>
 
       <FeatureManagement>false</FeatureManagement>
       <FeatureManagement
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Management'))"
-        >true</FeatureManagement
-      >
+        >true</FeatureManagement>
       <DefineConstants Condition="$(FeatureManagement)"
-        >$(DefineConstants);FEATURE_MANAGEMENT</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_MANAGEMENT</DefineConstants>
 
       <FeatureMemory>false</FeatureMemory>
       <FeatureMemory
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Memory'))"
-        >true</FeatureMemory
-      >
+        >true</FeatureMemory>
       <FeatureMemory
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
-        >true</FeatureMemory
-      >
+        >true</FeatureMemory>
       <FeatureMemory
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
-        >true</FeatureMemory
-      >
+        >true</FeatureMemory>
       <DefineConstants Condition="$(FeatureMemory)"
-        >$(DefineConstants);FEATURE_MEMORY</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_MEMORY</DefineConstants>
 
       <FeatureProcess>false</FeatureProcess>
       <FeatureProcess
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Diagnostics.Process'))"
-        >true</FeatureProcess
-      >
+        >true</FeatureProcess>
       <FeatureProcess
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0'))"
-        >true</FeatureProcess
-      >
+        >true</FeatureProcess>
       <FeatureProcess
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '1.0'))"
-        >true</FeatureProcess
-      >
+        >true</FeatureProcess>
       <FeatureProcess
         Condition="$(IsNetFramework) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0'))"
-        >true</FeatureProcess
-      >
+        >true</FeatureProcess>
       <DefineConstants Condition="$(FeatureProcess)"
-        >$(DefineConstants);FEATURE_PROCESS</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_PROCESS</DefineConstants>
 
       <FeatureRuntimeInformation>false</FeatureRuntimeInformation>
       <FeatureRuntimeInformation
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Runtime.InteropServices.RuntimeInformation'))"
-        >true</FeatureRuntimeInformation
-      >
+        >true</FeatureRuntimeInformation>
       <FeatureRuntimeInformation
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '1.1'))"
-        >true</FeatureRuntimeInformation
-      >
+        >true</FeatureRuntimeInformation>
       <FeatureRuntimeInformation
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '1.0'))"
-        >true</FeatureRuntimeInformation
-      >
+        >true</FeatureRuntimeInformation>
       <FeatureRuntimeInformation
         Condition="$(IsNetFramework) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '4.7.1'))"
-        >true</FeatureRuntimeInformation
-      >
+        >true</FeatureRuntimeInformation>
       <DefineConstants Condition="$(FeatureRuntimeInformation)"
-        >$(DefineConstants);FEATURE_RUNTIMEINFORMATION</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_RUNTIMEINFORMATION</DefineConstants>
 
       <FeatureTask>false</FeatureTask>
       <FeatureTask
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Threading.Tasks'))"
-        >true</FeatureTask
-      >
+        >true</FeatureTask>
       <FeatureTask
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'Microsoft.Bcl.Async'))"
-        >true</FeatureTask
-      >
+        >true</FeatureTask>
       <FeatureTask
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '1.0'))"
-        >true</FeatureTask
-      >
+        >true</FeatureTask>
       <FeatureTask
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '1.0'))"
-        >true</FeatureTask
-      >
+        >true</FeatureTask>
       <FeatureTask
         Condition="$(IsNetFramework) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '4.5'))"
-        >true</FeatureTask
-      >
+        >true</FeatureTask>
       <DefineConstants Condition="$(FeatureTask)">$(DefineConstants);FEATURE_TASK</DefineConstants>
 
       <!--
@@ -249,23 +196,18 @@
       <FeatureValueTask>false</FeatureValueTask>
       <FeatureValueTask
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
-        >true</FeatureValueTask
-      >
+        >true</FeatureValueTask>
       <FeatureValueTask
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
-        >true</FeatureValueTask
-      >
+        >true</FeatureValueTask>
       <FeatureValueTask
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0')) AND @(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Threading.Tasks.Extensions'))"
-        >true</FeatureValueTask
-      >
+        >true</FeatureValueTask>
       <FeatureValueTask
         Condition="$(IsNetFramework) AND @(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Threading.Tasks.Extensions'))"
-        >true</FeatureValueTask
-      >
+        >true</FeatureValueTask>
       <DefineConstants Condition="$(FeatureValueTask)"
-        >$(DefineConstants);FEATURE_VALUETASK</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_VALUETASK</DefineConstants>
 
       <!--
         FEATURE_VALUETASK_SOURCES: IValueTaskSource<T>, ValueTaskSourceStatus, and ValueTaskSourceOnCompletedFlags.
@@ -276,57 +218,44 @@
       <FeatureValueTaskSources>false</FeatureValueTaskSources>
       <FeatureValueTaskSources
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
-        >true</FeatureValueTaskSources
-      >
+        >true</FeatureValueTaskSources>
       <FeatureValueTaskSources
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.1'))"
-        >true</FeatureValueTaskSources
-      >
+        >true</FeatureValueTaskSources>
       <FeatureValueTaskSources
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0')) AND @(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Threading.Tasks.Extensions'))"
-        >true</FeatureValueTaskSources
-      >
+        >true</FeatureValueTaskSources>
       <FeatureValueTaskSources
         Condition="$(IsNetFramework) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '4.6.1')) AND @(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.Threading.Tasks.Extensions'))"
-        >true</FeatureValueTaskSources
-      >
+        >true</FeatureValueTaskSources>
       <DefineConstants Condition="$(FeatureValueTaskSources)"
-        >$(DefineConstants);FEATURE_VALUETASK_SOURCES</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_VALUETASK_SOURCES</DefineConstants>
 
       <FeatureValueTuple>false</FeatureValueTuple>
       <FeatureValueTuple
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'System.ValueTuple'))"
-        >true</FeatureValueTuple
-      >
+        >true</FeatureValueTuple>
       <FeatureValueTuple
         Condition="$(IsNetStandard) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0'))"
-        >true</FeatureValueTuple
-      >
+        >true</FeatureValueTuple>
       <FeatureValueTuple
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0'))"
-        >true</FeatureValueTuple
-      >
+        >true</FeatureValueTuple>
       <FeatureValueTuple
         Condition="$(IsNetFramework) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '4.7'))"
-        >true</FeatureValueTuple
-      >
+        >true</FeatureValueTuple>
       <DefineConstants Condition="$(FeatureValueTuple)"
-        >$(DefineConstants);FEATURE_VALUETUPLE</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_VALUETUPLE</DefineConstants>
 
       <FeatureTimeProvider>false</FeatureTimeProvider>
       <FeatureTimeProvider
         Condition="@(ReferencePath-&gt;AnyHaveMetadataValue('Filename', 'Microsoft.Bcl.TimeProvider'))"
-        >true</FeatureTimeProvider
-      >
+        >true</FeatureTimeProvider>
       <FeatureTimeProvider
         Condition="$(IsNetCoreApp) AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '8.0'))"
-        >true</FeatureTimeProvider
-      >
+        >true</FeatureTimeProvider>
       <DefineConstants Condition="$(FeatureTimeProvider)"
-        >$(DefineConstants);FEATURE_TIMEPROVIDER</DefineConstants
-      >
+        >$(DefineConstants);FEATURE_TIMEPROVIDER</DefineConstants>
     </PropertyGroup>
   </Target>
 </Project>

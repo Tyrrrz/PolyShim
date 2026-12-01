@@ -51,10 +51,7 @@ public class RangeTests
     public void ToString_Test()
     {
         // Act & Assert
-        new Range(new Index(0), new Index(5))
-            .ToString()
-            .Should()
-            .Be("0..5");
+        new Range(new Index(0), new Index(5)).ToString().Should().Be("0..5");
         new Range(new Index(3), new Index(0, fromEnd: true)).ToString().Should().Be("3..^0");
         Range.All.ToString().Should().Be("0..^0");
     }

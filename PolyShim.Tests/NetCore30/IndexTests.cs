@@ -50,10 +50,7 @@ public class IndexTests
     public void ToString_Test()
     {
         // Act & Assert
-        new Index(0)
-            .ToString()
-            .Should()
-            .Be("0");
+        new Index(0).ToString().Should().Be("0");
         new Index(7).ToString().Should().Be("7");
         new Index(3, fromEnd: true).ToString().Should().Be("^3");
         new Index(0, fromEnd: true).ToString().Should().Be("^0");

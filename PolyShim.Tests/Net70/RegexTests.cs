@@ -14,10 +14,7 @@ public class RegexTests
         const string input = "There are 3 numbers: 42 and 100";
 
         // Act & assert
-        new Regex(@"\d+")
-            .Count(input)
-            .Should()
-            .Be(3);
+        new Regex(@"\d+").Count(input).Should().Be(3);
         Regex.Count(input, @"\d+").Should().Be(3);
     }
 

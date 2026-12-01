@@ -106,10 +106,7 @@ public class EnumerableExtensionsTests
     public void FirstOrDefault_Test()
     {
         // Act & assert
-        new[] { 1, 2, 3 }
-            .FirstOrDefault(69)
-            .Should()
-            .Be(1);
+        new[] { 1, 2, 3 }.FirstOrDefault(69).Should().Be(1);
         Array.Empty<int>().FirstOrDefault(69).Should().Be(69);
     }
 
@@ -152,10 +149,7 @@ public class EnumerableExtensionsTests
     public void LastOrDefault_Test()
     {
         // Act & assert
-        new[] { 1, 2, 3 }
-            .LastOrDefault(69)
-            .Should()
-            .Be(3);
+        new[] { 1, 2, 3 }.LastOrDefault(69).Should().Be(3);
         Array.Empty<int>().LastOrDefault(69).Should().Be(69);
     }
 
@@ -234,10 +228,7 @@ public class EnumerableExtensionsTests
     public void SingleOrDefault_Test()
     {
         // Act & assert
-        new[] { 1 }
-            .SingleOrDefault(69)
-            .Should()
-            .Be(1);
+        new[] { 1 }.SingleOrDefault(69).Should().Be(1);
         Array.Empty<int>().SingleOrDefault(69).Should().Be(69);
     }
 

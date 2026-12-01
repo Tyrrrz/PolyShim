@@ -13,15 +13,11 @@ public class ParallelTests
     {
         // Act
         var sum = 0;
-        await Parallel.ForAsync(
-            1,
-            6,
-            async (i, cancellationToken) =>
-            {
-                await Task.Delay(10, cancellationToken);
-                Interlocked.Add(ref sum, i);
-            }
-        );
+        await Parallel.ForAsync(1, 6, async (i, cancellationToken) =>
+        {
+            await Task.Delay(10, cancellationToken);
+            Interlocked.Add(ref sum, i);
+        });
 
         // Assert
         sum.Should().Be(15);
@@ -35,15 +31,10 @@ public class ParallelTests
 
         // Act & assert
         var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
-            await Parallel.ForAsync(
-                1,
-                6,
-                cancellationToken,
-                async (_, innerCancellationToken) =>
-                {
-                    await Task.Delay(10, innerCancellationToken);
-                }
-            )
+            await Parallel.ForAsync(1, 6, cancellationToken, async (_, innerCancellationToken) =>
+            {
+                await Task.Delay(10, innerCancellationToken);
+            })
         );
 
         ex.CancellationToken.Should().Be(cancellationToken);
