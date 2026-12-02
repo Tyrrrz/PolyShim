@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System;
@@ -16,4 +15,3 @@ internal static class MemberPolyfills_Net50_String
             str.IndexOf(value.ToString(), comparisonType);
     }
 }
-#endif

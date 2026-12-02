@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP2_1_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
 // HttpClient is not available on all target frameworks within this TFM range without a NuGet package reference
 #if FEATURE_HTTPCLIENT
 #nullable enable
@@ -17,5 +16,4 @@ internal static class MemberPolyfills_NetCore21_HttpMethod
         public static HttpMethod Patch => new("PATCH");
     }
 }
-#endif
 #endif

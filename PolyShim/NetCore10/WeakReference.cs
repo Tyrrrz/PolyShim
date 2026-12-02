@@ -1,4 +1,3 @@
-#if NETFRAMEWORK && !NET45_OR_GREATER
 #nullable enable
 
 using System.Diagnostics.CodeAnalysis;
@@ -25,4 +24,3 @@ internal sealed class WeakReference<T>(T target, bool trackResurrection)
         return target is not null;
     }
 }
-#endif

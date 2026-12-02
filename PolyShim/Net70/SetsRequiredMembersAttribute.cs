@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 namespace System.Diagnostics.CodeAnalysis;
@@ -9,4 +8,3 @@ namespace System.Diagnostics.CodeAnalysis;
 [ExcludeFromCodeCoverage]
 #endif
 internal class SetsRequiredMembersAttribute : Attribute;
-#endif

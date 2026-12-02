@@ -1,11 +1,10 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using System.Diagnostics.CodeAnalysis;
 
 // No file I/O on .NET Standard prior to 1.3
 #if !NETSTANDARD || NETSTANDARD1_3_OR_GREATER
@@ -70,5 +69,4 @@ internal static class MemberPolyfills_Net70_Directory
     }
 }
 
-#endif
 #endif

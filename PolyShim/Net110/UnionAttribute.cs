@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System.Diagnostics.CodeAnalysis;
@@ -11,4 +10,3 @@ namespace System.Runtime.CompilerServices;
 [ExcludeFromCodeCoverage]
 #endif
 internal class UnionAttribute : Attribute;
-#endif

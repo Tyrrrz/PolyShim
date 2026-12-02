@@ -1,4 +1,3 @@
-#if NETFRAMEWORK && !NET45_OR_GREATER
 #nullable enable
 
 using System;
@@ -17,4 +16,3 @@ internal static class MemberPolyfills_NetCore10_MethodInfo
             Delegate.CreateDelegate(delegateType, target, method);
     }
 }
-#endif

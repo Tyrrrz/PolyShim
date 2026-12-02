@@ -1,4 +1,3 @@
-#if !FEATURE_VALUETASK
 #if FEATURE_TASK
 #nullable enable
 
@@ -44,5 +43,4 @@ internal readonly struct ValueTaskAwaiter<TResult>(ValueTask<TResult> value)
     public void UnsafeOnCompleted(Action continuation) =>
         value.AsTask().GetAwaiter().UnsafeOnCompleted(continuation);
 }
-#endif
 #endif

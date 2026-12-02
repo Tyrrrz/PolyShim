@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET8_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System;
@@ -36,4 +35,3 @@ internal static class MemberPolyfills_Net80_TimeOnly
         }
     }
 }
-#endif

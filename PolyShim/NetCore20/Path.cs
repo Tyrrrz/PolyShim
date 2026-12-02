@@ -1,10 +1,9 @@
-#if (NETCOREAPP && !NETCOREAPP2_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
 #nullable enable
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
-using System.Diagnostics.CodeAnalysis;
 
 #if !POLYSHIM_INCLUDE_COVERAGE
 [ExcludeFromCodeCoverage]
@@ -74,4 +73,3 @@ internal static class MemberPolyfills_NetCore20_Path
 #endif
     }
 }
-#endif

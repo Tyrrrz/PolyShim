@@ -1,9 +1,8 @@
-#if (NETCOREAPP && !NETCOREAPP2_1_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
 #nullable enable
 
 using System;
-using System.IO;
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 
 #if !POLYSHIM_INCLUDE_COVERAGE
 [ExcludeFromCodeCoverage]
@@ -27,4 +26,3 @@ internal static class MemberPolyfills_NetCore21_BinaryWriter
         }
     }
 }
-#endif

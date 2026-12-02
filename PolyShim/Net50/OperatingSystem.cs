@@ -1,9 +1,8 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System;
-using System.Runtime.InteropServices;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 
 #if !POLYSHIM_INCLUDE_COVERAGE
@@ -35,7 +34,12 @@ internal static class MemberPolyfills_Net50_OperatingSystem
 #if (!NETSTANDARD || NETSTANDARD2_0_OR_GREATER) && (!NETCOREAPP || NETCOREAPP2_0_OR_GREATER)
         // https://learn.microsoft.com/dotnet/api/system.operatingsystem.iswindowsversionatleast
         [SupportedOSPlatformGuard("windows")]
-        public static bool IsWindowsVersionAtLeast(int major, int minor = 0, int build = 0, int revision = 0)
+        public static bool IsWindowsVersionAtLeast(
+            int major,
+            int minor = 0,
+            int build = 0,
+            int revision = 0
+        )
         {
             if (!IsWindows())
                 return false;
@@ -57,4 +61,3 @@ internal static class MemberPolyfills_Net50_OperatingSystem
 #endif
     }
 }
-#endif

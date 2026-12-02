@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP2_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
 // Task is not available on all target frameworks within this TFM range without a NuGet package reference
 #if FEATURE_TASK
 #nullable enable
@@ -17,5 +16,4 @@ internal static class MemberPolyfills_NetCore20_Task
         public bool IsCompletedSuccessfully => task.Status == TaskStatus.RanToCompletion;
     }
 }
-#endif
 #endif

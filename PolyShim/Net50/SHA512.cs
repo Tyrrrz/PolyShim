@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 // SHA512 is not available on .NET Standard < 1.3
 #if !NETSTANDARD || NETSTANDARD1_3_OR_GREATER
 #nullable enable
@@ -56,5 +55,4 @@ internal static class MemberPolyfills_Net50_SHA512
         }
     }
 }
-#endif
 #endif

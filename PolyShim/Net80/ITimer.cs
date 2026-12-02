@@ -1,4 +1,3 @@
-#if !FEATURE_TIMEPROVIDER
 #nullable enable
 
 namespace System.Threading;
@@ -12,4 +11,3 @@ internal interface ITimer : IDisposable
 {
     bool Change(TimeSpan dueTime, TimeSpan period);
 }
-#endif

@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 namespace System.Diagnostics.CodeAnalysis;
@@ -22,4 +21,3 @@ internal class UnconditionalSuppressMessageAttribute(string category, string che
 
     public string? Target { get; init; }
 }
-#endif

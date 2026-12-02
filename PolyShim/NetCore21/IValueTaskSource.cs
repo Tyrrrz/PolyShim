@@ -1,4 +1,3 @@
-#if !FEATURE_VALUETASK_SOURCES
 #if FEATURE_TASK
 #nullable enable
 
@@ -33,5 +32,4 @@ internal interface IValueTaskSource<out TResult>
 
     TResult GetResult(short token);
 }
-#endif
 #endif

@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System.Collections.Generic;
@@ -93,4 +92,3 @@ internal static class MemberPolyfills_Net110_EnumerableExtensions
             );
     }
 }
-#endif

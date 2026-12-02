@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETSTANDARD) || (NETFRAMEWORK)
 #nullable enable
 
 namespace System.Collections.Generic;
@@ -22,5 +21,4 @@ internal interface IReadOnlySet<T> : IReadOnlyCollection<T>
 
     bool SetEquals(IEnumerable<T> other);
 }
-#endif
 #endif

@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET10_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #if FEATURE_TASK
 #nullable enable
 
@@ -25,5 +24,4 @@ internal interface IOrderedAsyncEnumerable<out T> : IAsyncEnumerable<T>
         bool descending
     );
 }
-#endif
 #endif

@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET8_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 namespace System.Threading.Tasks;
@@ -12,4 +11,3 @@ internal enum ConfigureAwaitOptions
     SuppressThrowing = 2,
     ForceYielding = 4,
 }
-#endif

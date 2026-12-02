@@ -1,4 +1,3 @@
-#if NETSTANDARD && !NETSTANDARD1_2_OR_GREATER
 #nullable enable
 
 using System.Diagnostics.CodeAnalysis;
@@ -150,4 +149,3 @@ internal sealed class Timer(TimerCallback callback, object? state) : IDisposable
         _cts?.Dispose();
     }
 }
-#endif

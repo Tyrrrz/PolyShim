@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 // SHA1 is not available on .NET Standard < 1.3
 #if !NETSTANDARD || NETSTANDARD1_3_OR_GREATER
 #nullable enable
@@ -43,9 +42,7 @@ internal static class MemberPolyfills_Net70_SHA1
             CancellationToken cancellationToken = default
         )
         {
-            var hash = await SHA1
-                .HashDataAsync(source, cancellationToken)
-                .ConfigureAwait(false);
+            var hash = await SHA1.HashDataAsync(source, cancellationToken).ConfigureAwait(false);
 
             if (destination.Length < hash.Length)
                 throw new ArgumentException("Destination is too short.", nameof(destination));
@@ -56,5 +53,4 @@ internal static class MemberPolyfills_Net70_SHA1
 #endif
     }
 }
-#endif
 #endif

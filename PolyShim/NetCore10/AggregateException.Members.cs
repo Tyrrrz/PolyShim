@@ -1,4 +1,3 @@
-#if NETFRAMEWORK && NET40_OR_GREATER && !NET45_OR_GREATER
 #nullable enable
 
 using System;
@@ -28,4 +27,3 @@ internal static class MemberPolyfills_NetCore10_AggregateException
         }
     }
 }
-#endif

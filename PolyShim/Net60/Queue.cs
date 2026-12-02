@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET6_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System;
@@ -20,4 +19,3 @@ internal static class MemberPolyfills_Net60_Queue
         public int EnsureCapacity(int capacity) => Math.Max(capacity, queue.Count);
     }
 }
-#endif

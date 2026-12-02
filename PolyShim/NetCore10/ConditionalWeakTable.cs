@@ -1,4 +1,3 @@
-#if (NETFRAMEWORK && !NET40_OR_GREATER) || (NETSTANDARD && !NETSTANDARD1_3_OR_GREATER)
 #nullable enable
 
 using System.Collections.Generic;
@@ -100,4 +99,3 @@ internal sealed class ConditionalWeakTable<TKey, TValue>
         }
     }
 }
-#endif

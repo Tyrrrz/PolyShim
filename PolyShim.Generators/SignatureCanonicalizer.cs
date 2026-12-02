@@ -34,7 +34,10 @@ internal static class SignatureCanonicalizer
         return string.Join(",", result);
     }
 
-    public static string? Canonicalize(IEnumerable<IParameterSymbol> parameters)
+    public static string? Canonicalize(
+        IEnumerable<IParameterSymbol> parameters,
+        IReadOnlyDictionary<string, string>? typeParameters = null
+    )
     {
         var result = new List<string>();
         foreach (var parameter in parameters)
@@ -46,7 +49,7 @@ internal static class SignatureCanonicalizer
                 RefKind.In or RefKind.RefReadOnlyParameter => "in ",
                 _ => "",
             };
-            var type = Canonicalize(parameter.Type);
+            var type = Canonicalize(parameter.Type, typeParameters);
 
             if (type is null)
                 return null;
@@ -73,7 +76,7 @@ internal static class SignatureCanonicalizer
         return "";
     }
 
-    private static string? Canonicalize(
+    public static string? Canonicalize(
         ITypeSymbol? type,
         IReadOnlyDictionary<string, string>? typeParameters = null
     )

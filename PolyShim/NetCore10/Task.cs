@@ -1,4 +1,3 @@
-#if (NETFRAMEWORK && !NET46_OR_GREATER) || (NETSTANDARD && !NETSTANDARD1_3_OR_GREATER)
 // Task is not available on all target frameworks within this TFM range without a NuGet package reference
 #if FEATURE_TASK
 #nullable enable
@@ -205,5 +204,4 @@ internal static class MemberPolyfills_NetCore10_Task
 #endif
     }
 }
-#endif
 #endif

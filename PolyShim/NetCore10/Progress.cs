@@ -1,4 +1,3 @@
-#if (NETFRAMEWORK && !NET45_OR_GREATER) || (NETSTANDARD && !NETSTANDARD1_3_OR_GREATER)
 #nullable enable
 #pragma warning disable CS0436
 
@@ -47,4 +46,3 @@ internal class Progress<T> : IProgress<T>
 
     void IProgress<T>.Report(T value) => OnReport(value);
 }
-#endif

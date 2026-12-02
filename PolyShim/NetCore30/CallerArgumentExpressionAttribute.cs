@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP3_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System.Diagnostics.CodeAnalysis;
@@ -14,4 +13,3 @@ internal class CallerArgumentExpressionAttribute(string parameterName) : Attribu
 {
     public string ParameterName { get; } = parameterName;
 }
-#endif

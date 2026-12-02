@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET6_0_OR_GREATER) || NETFRAMEWORK || NETSTANDARD
 // ZLibStream is also available on .NET Framework 4.5+ and .NET Standard 1.1+
 #if (!NETFRAMEWORK || NET45_OR_GREATER) && (!NETSTANDARD || NETSTANDARD1_1_OR_GREATER)
 #nullable enable
@@ -342,5 +341,4 @@ internal sealed class ZLibStream : Stream
         }
     }
 }
-#endif
 #endif

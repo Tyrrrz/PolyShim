@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP2_1_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
 #nullable enable
 
 using System;
@@ -30,4 +29,3 @@ internal static class MemberPolyfills_NetCore21_Encoding
         public string GetString(ReadOnlySpan<byte> bytes) => encoding.GetString(bytes.ToArray());
     }
 }
-#endif

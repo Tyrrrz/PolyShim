@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET6_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System.Diagnostics.CodeAnalysis;
@@ -308,4 +307,3 @@ internal readonly struct DateOnly
     public static bool operator >=(DateOnly left, DateOnly right) =>
         left._dateTime >= right._dateTime;
 }
-#endif

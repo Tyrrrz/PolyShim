@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP2_0_OR_GREATER) || (NETFRAMEWORK && !NET472_OR_GREATER) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
 #nullable enable
 
 using System.Collections.Generic;
@@ -31,4 +30,3 @@ internal static class MemberPolyfills_NetCore20_HashSet
         }
     }
 }
-#endif

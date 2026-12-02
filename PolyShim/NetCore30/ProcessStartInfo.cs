@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP3_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
 #if FEATURE_PROCESS
 #nullable enable
 
@@ -151,5 +150,4 @@ internal static class MemberPolyfills_NetCore30_ProcessStartInfo
             );
     }
 }
-#endif
 #endif

@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET6_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System;
@@ -75,4 +74,3 @@ internal static class MemberPolyfills_Net60_Random
         public static Random Shared => RandomEx.Shared ??= new();
     }
 }
-#endif

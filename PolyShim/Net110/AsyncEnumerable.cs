@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #if FEATURE_TASK
 #nullable enable
 
@@ -179,5 +178,4 @@ internal static class MemberPolyfills_Net110_AsyncEnumerable
             );
     }
 }
-#endif
 #endif

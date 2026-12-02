@@ -1,4 +1,3 @@
-#if (NETFRAMEWORK && !NET471_OR_GREATER) || (NETSTANDARD && !NETSTANDARD1_6_OR_GREATER)
 #nullable enable
 
 using System.Collections.Generic;
@@ -47,4 +46,3 @@ internal static class MemberPolyfills_NetCore10_EnumerableExtensions
 #endif
     }
 }
-#endif

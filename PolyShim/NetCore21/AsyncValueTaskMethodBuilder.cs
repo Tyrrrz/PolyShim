@@ -1,4 +1,3 @@
-#if !FEATURE_VALUETASK
 #if FEATURE_TASK
 #nullable enable
 
@@ -86,5 +85,4 @@ internal struct AsyncValueTaskMethodBuilder<TResult>
         where TStateMachine : IAsyncStateMachine =>
         _taskBuilder.AwaitUnsafeOnCompleted(ref awaiter, ref stateMachine);
 }
-#endif
 #endif

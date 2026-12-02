@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -21,6 +22,11 @@ namespace PolyShim.Generators;
 // Anything that can't be matched is kept, so the failure mode is emitting a redundant polyfill.
 internal static class PolyfillPruner
 {
+    private static readonly ConditionalWeakTable<
+        Compilation,
+        IReadOnlyDictionary<string, IMethodSymbol[]>
+    > ExtensionMethods = new();
+
     private static readonly Dictionary<string, string> PredefinedTypes = new()
     {
         ["bool"] = "Boolean",
@@ -197,13 +203,17 @@ internal static class PolyfillPruner
             foreach (var block in container.Members.OfType<ExtensionBlockDeclarationSyntax>())
             {
                 var (receiver, typeParameterMap) = ResolveReceiver(block, ns, usings);
+                var receiverSyntax = block.ParameterList.Parameters.FirstOrDefault()?.Type;
 
                 var keptMembers = 0;
                 var memberRemovals = new List<TextSpan>();
 
                 foreach (var member in block.Members)
                 {
-                    if (receiver is not null && MemberExists(receiver, member, typeParameterMap))
+                    if (
+                        receiver is not null
+                        && MemberExists(receiver, member, typeParameterMap, receiverSyntax)
+                    )
                         memberRemovals.Add(member.FullSpan);
                     else
                         keptMembers++;
@@ -340,7 +350,8 @@ internal static class PolyfillPruner
         private bool MemberExists(
             INamedTypeSymbol type,
             MemberDeclarationSyntax member,
-            IReadOnlyDictionary<string, string> typeParameterMap
+            IReadOnlyDictionary<string, string> typeParameterMap,
+            TypeSyntax? receiverSyntax = null
         )
         {
             var isStatic = member.Modifiers.Any(m => m.IsKind(SyntaxKind.StaticKeyword));
@@ -364,7 +375,7 @@ internal static class PolyfillPruner
                     if (signature is null)
                         return false;
 
-                    return GetHierarchy(type)
+                    var existsOnType = GetHierarchy(type)
                         .SelectMany(t => t.GetMembers(method.Identifier.Text))
                         .OfType<IMethodSymbol>()
                         .Any(m =>
@@ -373,6 +384,18 @@ internal static class PolyfillPruner
                             && m.Arity == methodTypeParameters.Count
                             && compilation.IsSymbolAccessibleWithin(m, compilation.Assembly)
                             && SignatureCanonicalizer.Canonicalize(m.Parameters) == signature
+                        );
+
+                    return existsOnType
+                        || (
+                            !isStatic
+                            && receiverSyntax is not null
+                            && ExtensionMethodExists(
+                                receiverSyntax,
+                                method,
+                                signature,
+                                typeParameterMap
+                            )
                         );
                 }
 
@@ -389,6 +412,209 @@ internal static class PolyfillPruner
                 default:
                     return false;
             }
+        }
+
+        private bool ExtensionMethodExists(
+            TypeSyntax receiverSyntax,
+            MethodDeclarationSyntax method,
+            string signature,
+            IReadOnlyDictionary<string, string> typeParameterMap
+        )
+        {
+            var receiverType = semanticModel.GetTypeInfo(receiverSyntax).Type;
+            if (receiverType is not INamedTypeSymbol namedReceiverType)
+                return false;
+
+            if (
+                !ExtensionMethods
+                    .GetValue(compilation, BuildExtensionMethodIndex)
+                    .TryGetValue(method.Identifier.Text, out var candidates)
+            )
+                return false;
+
+            return candidates.Any(candidate =>
+            {
+                if (
+                    !candidate.IsExtensionMethod
+                    || !candidate.IsStatic
+                    || candidate.Parameters.Length == 0
+                    || !compilation.IsSymbolAccessibleWithin(candidate, compilation.Assembly)
+                )
+                    return false;
+
+                var candidateReceiver = candidate.Parameters[0].Type;
+                if (
+                    candidateReceiver is not INamedTypeSymbol namedCandidateReceiver
+                    || !SymbolEqualityComparer.Default.Equals(
+                        namedCandidateReceiver.OriginalDefinition,
+                        namedReceiverType.OriginalDefinition
+                    )
+                )
+                    return false;
+
+                var candidateTypeParameterMap = new Dictionary<string, string>();
+                if (
+                    !MapTypeParameters(
+                        candidateReceiver,
+                        receiverType,
+                        typeParameterMap,
+                        candidateTypeParameterMap
+                    )
+                )
+                    return false;
+
+                var methodTypeParameterCount = 0;
+                foreach (var typeParameter in candidate.TypeParameters)
+                {
+                    if (!candidateTypeParameterMap.ContainsKey(typeParameter.Name))
+                        candidateTypeParameterMap[typeParameter.Name] =
+                            "!!" + methodTypeParameterCount++;
+                }
+
+                if (methodTypeParameterCount != (method.TypeParameterList?.Parameters.Count ?? 0))
+                    return false;
+
+                return SignatureCanonicalizer.Canonicalize(
+                        candidate.Parameters.Skip(1),
+                        candidateTypeParameterMap
+                    ) == signature;
+            });
+        }
+
+        private static IReadOnlyDictionary<string, IMethodSymbol[]> BuildExtensionMethodIndex(
+            Compilation compilation
+        )
+        {
+            var methods = new Dictionary<string, List<IMethodSymbol>>(StringComparer.Ordinal);
+
+            void VisitType(INamedTypeSymbol type)
+            {
+                foreach (
+                    var method in type.GetMembers()
+                        .OfType<IMethodSymbol>()
+                        .Where(m => m.IsExtensionMethod)
+                )
+                {
+                    if (!methods.TryGetValue(method.Name, out var overloads))
+                        methods.Add(method.Name, overloads = []);
+
+                    overloads.Add(method);
+                }
+
+                foreach (var nestedType in type.GetTypeMembers())
+                    VisitType(nestedType);
+            }
+
+            void VisitNamespace(INamespaceSymbol @namespace)
+            {
+                foreach (var member in @namespace.GetMembers())
+                {
+                    switch (member)
+                    {
+                        case INamespaceSymbol nestedNamespace:
+                            VisitNamespace(nestedNamespace);
+                            break;
+
+                        case INamedTypeSymbol type:
+                            VisitType(type);
+                            break;
+                    }
+                }
+            }
+
+            VisitNamespace(compilation.Assembly.GlobalNamespace);
+            foreach (var reference in compilation.References)
+            {
+                if (compilation.GetAssemblyOrModuleSymbol(reference) is IAssemblySymbol assembly)
+                    VisitNamespace(assembly.GlobalNamespace);
+            }
+
+            return methods.ToDictionary(
+                pair => pair.Key,
+                pair => pair.Value.ToArray(),
+                StringComparer.Ordinal
+            );
+        }
+
+        private static bool MapTypeParameters(
+            ITypeSymbol candidateType,
+            ITypeSymbol sourceType,
+            IReadOnlyDictionary<string, string> sourceTypeParameterMap,
+            IDictionary<string, string> candidateTypeParameterMap
+        )
+        {
+            if (
+                candidateType is ITypeParameterSymbol
+                {
+                    TypeParameterKind: TypeParameterKind.Method
+                } typeParameter
+            )
+            {
+                var canonicalSourceType = SignatureCanonicalizer.Canonicalize(
+                    sourceType,
+                    sourceTypeParameterMap
+                );
+                if (canonicalSourceType is null)
+                    return false;
+
+                candidateTypeParameterMap[typeParameter.Name] = canonicalSourceType;
+                return true;
+            }
+
+            if (candidateType is IArrayTypeSymbol candidateArray)
+            {
+                return sourceType is IArrayTypeSymbol sourceArray
+                    && candidateArray.Rank == sourceArray.Rank
+                    && MapTypeParameters(
+                        candidateArray.ElementType,
+                        sourceArray.ElementType,
+                        sourceTypeParameterMap,
+                        candidateTypeParameterMap
+                    );
+            }
+
+            if (candidateType is IPointerTypeSymbol candidatePointer)
+            {
+                return sourceType is IPointerTypeSymbol sourcePointer
+                    && MapTypeParameters(
+                        candidatePointer.PointedAtType,
+                        sourcePointer.PointedAtType,
+                        sourceTypeParameterMap,
+                        candidateTypeParameterMap
+                    );
+            }
+
+            if (candidateType is INamedTypeSymbol candidateNamedType)
+            {
+                if (
+                    sourceType is not INamedTypeSymbol sourceNamedType
+                    || !SymbolEqualityComparer.Default.Equals(
+                        candidateNamedType.OriginalDefinition,
+                        sourceNamedType.OriginalDefinition
+                    )
+                    || candidateNamedType.TypeArguments.Length
+                        != sourceNamedType.TypeArguments.Length
+                )
+                    return false;
+
+                for (var i = 0; i < candidateNamedType.TypeArguments.Length; i++)
+                {
+                    if (
+                        !MapTypeParameters(
+                            candidateNamedType.TypeArguments[i],
+                            sourceNamedType.TypeArguments[i],
+                            sourceTypeParameterMap,
+                            candidateTypeParameterMap
+                        )
+                    )
+                        return false;
+                }
+
+                return true;
+            }
+
+            return SignatureCanonicalizer.Canonicalize(candidateType)
+                == SignatureCanonicalizer.Canonicalize(sourceType, sourceTypeParameterMap);
         }
 
         private static IEnumerable<INamedTypeSymbol> GetHierarchy(INamedTypeSymbol type)

@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 namespace System.Runtime.CompilerServices;
@@ -8,4 +7,3 @@ internal interface IUnion
 {
     object? Value { get; }
 }
-#endif

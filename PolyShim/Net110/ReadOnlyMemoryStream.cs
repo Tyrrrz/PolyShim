@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System.Diagnostics.CodeAnalysis;
@@ -114,4 +113,3 @@ internal sealed class ReadOnlyMemoryStream(ReadOnlyMemory<byte> source) : Stream
         base.Dispose(disposing);
     }
 }
-#endif

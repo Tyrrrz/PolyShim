@@ -1,4 +1,3 @@
-#if !FEATURE_VALUETASK
 #if FEATURE_TASK
 #nullable enable
 
@@ -82,5 +81,4 @@ internal readonly struct ConfiguredValueTaskAwaitable<TResult>(
                 .UnsafeOnCompleted(continuation);
     }
 }
-#endif
 #endif

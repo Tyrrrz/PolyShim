@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET6_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System.Diagnostics.CodeAnalysis;
@@ -386,4 +385,3 @@ internal readonly struct TimeOnly
         return new TimeSpan(diff);
     }
 }
-#endif

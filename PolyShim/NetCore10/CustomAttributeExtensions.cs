@@ -1,4 +1,3 @@
-#if (NETFRAMEWORK && !NET45_OR_GREATER)
 #nullable enable
 
 using System.Diagnostics.CodeAnalysis;
@@ -46,4 +45,3 @@ internal static class MemberPolyfills_NetCore10_CustomAttributeExtensions
             where T : Attribute => parameter.GetCustomAttribute<T>(true);
     }
 }
-#endif

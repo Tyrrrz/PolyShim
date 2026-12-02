@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System.Diagnostics.CodeAnalysis;
@@ -44,4 +43,3 @@ internal static class MemberPolyfills_Net70_Char
             char.IsAsciiLetter(c) || char.IsAsciiDigit(c);
     }
 }
-#endif

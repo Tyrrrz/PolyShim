@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET6_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 namespace System.Diagnostics.CodeAnalysis;
@@ -23,4 +22,3 @@ internal class RequiresAssemblyFilesAttribute(string? message) : Attribute
 
     public string? Url { get; init; }
 }
-#endif

@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET9_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
 using System;
@@ -24,4 +23,3 @@ internal static class MemberPolyfills_Net90_Convert
             Convert.ToHexString(bytes).ToLowerInvariant();
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 // Process is not available on all target frameworks within this TFM range without a NuGet package reference
 #if FEATURE_PROCESS
 #nullable enable
@@ -34,7 +33,7 @@ internal static class MemberPolyfills_Net50_Process
                 process.EnableRaisingEvents = true;
             }
             // May throw if the process has already exited
-            catch when(process.HasExited)
+            catch when (process.HasExited)
             {
                 return;
             }
@@ -54,5 +53,4 @@ internal static class MemberPolyfills_Net50_Process
     }
 #endif
 }
-#endif
 #endif

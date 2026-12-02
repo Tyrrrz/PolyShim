@@ -1,8 +1,7 @@
-#if (NETCOREAPP && !NETCOREAPP3_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #nullable enable
 
-using System.IO;
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 
 #if !POLYSHIM_INCLUDE_COVERAGE
 [ExcludeFromCodeCoverage]
@@ -22,4 +21,3 @@ internal static class MemberPolyfills_NetCore30_File
     }
 #endif
 }
-#endif
