@@ -832,7 +832,9 @@ public class ProcessTests
         // Arrange
         // The streams are closed right away, but the process itself keeps running
         var startInfo = CreateStartInfo("exec >&- 2>&-; exec sleep 30", string.Empty);
-        using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(500));
+        // The timeout must be long enough for the shell to start and close its streams first,
+        // otherwise cancellation is observed while reading and the call throws instead
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(3));
 
         // Act
         var output = await Process.RunAndCaptureTextAsync(startInfo, cts.Token);
