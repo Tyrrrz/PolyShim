@@ -26,7 +26,6 @@ env:
   DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION: true
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
-  TUNIT_DISABLE_GITHUB_REPORTER: true
 
 jobs:
   format:
@@ -94,6 +93,8 @@ jobs:
             11.0.x
 
       - name: Run tests
+        env:
+          TUNIT_DISABLE_GITHUB_REPORTER: true
         run: >
           dotnet test
           -p:CSharpier_Bypass=true
