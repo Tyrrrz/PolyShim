@@ -98,8 +98,22 @@ internal static class PolyfillPruner
 
                     case ClassDeclarationSyntax @class
                         when @class.Members.OfType<ExtensionBlockDeclarationSyntax>().Any():
-                        PruneExtensionContainer(@class, ns, usings);
+                    {
+                        var arity = @class.TypeParameterList?.Parameters.Count ?? 0;
+                        var type = FindType(
+                            ns.Length == 0
+                                ? @class.Identifier.Text
+                                : ns + "." + @class.Identifier.Text,
+                            arity
+                        );
+
+                        if (type is not null)
+                            PruneType(@class, ns);
+                        else
+                            PruneExtensionContainer(@class, ns, usings);
+
                         break;
+                    }
 
                     case BaseTypeDeclarationSyntax
                     or DelegateDeclarationSyntax:

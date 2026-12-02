@@ -1,4 +1,3 @@
-#if (NETCOREAPP && !NET10_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #if FEATURE_TASK
 #nullable enable
 
@@ -2768,5 +2767,4 @@ internal static class AsyncEnumerable
         }
     }
 }
-#endif
 #endif
