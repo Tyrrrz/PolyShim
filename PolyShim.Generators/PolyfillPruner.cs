@@ -212,7 +212,14 @@ internal static class PolyfillPruner
                 {
                     if (
                         receiver is not null
-                        && MemberExists(receiver, member, typeParameterMap, receiverSyntax)
+                        && MemberExists(
+                            receiver,
+                            member,
+                            typeParameterMap,
+                            receiverSyntax,
+                            ns,
+                            usings
+                        )
                     )
                         memberRemovals.Add(member.FullSpan);
                     else
@@ -351,7 +358,9 @@ internal static class PolyfillPruner
             INamedTypeSymbol type,
             MemberDeclarationSyntax member,
             IReadOnlyDictionary<string, string> typeParameterMap,
-            TypeSyntax? receiverSyntax = null
+            TypeSyntax? receiverSyntax = null,
+            string? extensionNamespace = null,
+            IReadOnlyList<string>? extensionUsings = null
         )
         {
             var isStatic = member.Modifiers.Any(m => m.IsKind(SyntaxKind.StaticKeyword));
@@ -394,7 +403,9 @@ internal static class PolyfillPruner
                                 receiverSyntax,
                                 method,
                                 signature,
-                                typeParameterMap
+                                typeParameterMap,
+                                extensionNamespace,
+                                extensionUsings
                             )
                         );
                 }
@@ -418,7 +429,9 @@ internal static class PolyfillPruner
             TypeSyntax receiverSyntax,
             MethodDeclarationSyntax method,
             string signature,
-            IReadOnlyDictionary<string, string> typeParameterMap
+            IReadOnlyDictionary<string, string> typeParameterMap,
+            string? extensionNamespace,
+            IReadOnlyList<string>? extensionUsings
         )
         {
             var receiverType = semanticModel.GetTypeInfo(receiverSyntax).Type;
@@ -439,6 +452,13 @@ internal static class PolyfillPruner
                     || !candidate.IsStatic
                     || candidate.Parameters.Length == 0
                     || !compilation.IsSymbolAccessibleWithin(candidate, compilation.Assembly)
+                )
+                    return false;
+
+                var candidateNamespace = candidate.ContainingNamespace.ToDisplayString();
+                if (
+                    candidateNamespace != extensionNamespace
+                    && extensionUsings?.Contains(candidateNamespace) != true
                 )
                     return false;
 
