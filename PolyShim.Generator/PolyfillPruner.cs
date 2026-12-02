@@ -42,19 +42,33 @@ internal static class PolyfillPruner
 
     public static string? Prune(SyntaxTree tree, Compilation compilation)
     {
-        var root = (CompilationUnitSyntax)tree.GetRoot();
+        var sourceTree = tree;
+        if (!compilation.ContainsSyntaxTree(tree))
+        {
+            var parseOptions = compilation
+                .SyntaxTrees.Select(t => t.Options)
+                .OfType<CSharpParseOptions>()
+                .FirstOrDefault()
+                ?? (CSharpParseOptions)tree.Options;
+            sourceTree = CSharpSyntaxTree.ParseText(tree.GetText(), parseOptions, tree.FilePath);
+        }
 
-        var walker = new Walker(compilation);
+        var root = (CompilationUnitSyntax)sourceTree.GetRoot();
+
+        var sourceCompilation = compilation.ContainsSyntaxTree(sourceTree)
+            ? compilation
+            : compilation.AddSyntaxTrees(sourceTree);
+        var walker = new Walker(compilation, sourceCompilation.GetSemanticModel(sourceTree));
         walker.VisitMembers(
             root.Members,
             "",
             root.Usings.Select(Walker.GetUsedNamespace).OfType<string>().ToList()
         );
 
-        return walker.Apply(tree);
+        return walker.Apply(sourceTree);
     }
 
-    private sealed class Walker(Compilation compilation)
+    private sealed class Walker(Compilation compilation, SemanticModel semanticModel)
     {
         private readonly List<TextSpan> _removals = [];
         private int _kept;
@@ -340,8 +354,12 @@ internal static class PolyfillPruner
 
                     var signature = SignatureCanonicalizer.Canonicalize(
                         method.ParameterList.Parameters,
-                        map
+                        map,
+                        semanticModel
                     );
+
+                    if (signature is null)
+                        return false;
 
                     return GetHierarchy(type)
                         .SelectMany(t => t.GetMembers(method.Identifier.Text))

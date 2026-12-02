@@ -54,8 +54,14 @@
 
   <!-- Source generator that provides the polyfills listed in GeneratedSources.props -->
   <ItemGroup>
+    <Compile Remove="@(PolyShimGeneratedSource)" />
+  </ItemGroup>
+
+  <!-- Run the generator while compiling this project, too -->
+  <ItemGroup>
     <ProjectReference
       Include="../PolyShim.Generator/PolyShim.Generator.csproj"
+      OutputItemType="Analyzer"
       ReferenceOutputAssembly="false"
       SetTargetFramework="TargetFramework=netstandard2.0"
       PrivateAssets="all"
