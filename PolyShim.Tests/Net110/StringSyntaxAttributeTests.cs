@@ -1,15 +1,11 @@
-using System;
-using System.Collections;
 using System.Diagnostics.CodeAnalysis;
-using System.Text;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net110;
 
 public class StringSyntaxAttributeTests
 {
-    [Fact]
+    [Test]
     public void Constants_Test()
     {
         // Act & assert
@@ -21,7 +17,7 @@ public class StringSyntaxAttributeTests
 #if !NET7_0_OR_GREATER || NET11_0_OR_GREATER
     private static void CSharpSyntax([StringSyntax(StringSyntaxAttribute.CSharp)] string syntax) { }
 
-    [Fact]
+    [Test]
     public void ConstantCanBeUsedInAttribute_Test()
     {
         // Act & assert

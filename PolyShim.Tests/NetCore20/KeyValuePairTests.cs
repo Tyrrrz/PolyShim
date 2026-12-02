@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class KeyValuePairTests
 {
-    [Fact]
+    [Test]
     public void Deconstruct_Test()
     {
         // Arrange

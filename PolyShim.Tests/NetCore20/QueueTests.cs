@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class QueueTests
 {
-    [Fact]
+    [Test]
     public void TryDequeue_WithElements_Test()
     {
         // Arrange
@@ -30,7 +29,7 @@ public class QueueTests
         queue.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void TryDequeue_EmptyQueue_Test()
     {
         // Arrange
@@ -45,7 +44,7 @@ public class QueueTests
         queue.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void TryPeek_WithElements_Test()
     {
         // Arrange
@@ -66,7 +65,7 @@ public class QueueTests
         queue.Should().HaveCount(3);
     }
 
-    [Fact]
+    [Test]
     public void TryPeek_EmptyQueue_Test()
     {
         // Arrange
@@ -81,7 +80,7 @@ public class QueueTests
         queue.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void TryPeek_AfterDequeue_Test()
     {
         // Arrange

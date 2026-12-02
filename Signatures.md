@@ -1,7 +1,7 @@
 # Signatures
 
-- **Total:** 856
-- **Types:** 137
+- **Total:** 855
+- **Types:** 136
 - **Members:** 719
 
 ___
@@ -795,8 +795,6 @@ ___
   - [**[class]**](https://learn.microsoft.com/dotnet/api/system.diagnostics.codeanalysis.requiresdynamiccodeattribute) <sup><sub>.NET 7.0</sub></sup>
 - `RequiresUnreferencedCodeAttribute`
   - [**[class]**](https://learn.microsoft.com/dotnet/api/system.diagnostics.codeanalysis.requiresunreferencedcodeattribute) <sup><sub>.NET 5.0</sub></sup>
-- `RuntimeHelpers`
-  - [**[class]**](https://learn.microsoft.com/dotnet/api/system.runtime.compilerservices.runtimehelpers) <sup><sub>.NET Core 3.0</sub></sup>
 - `RuntimeInformation`
   - [**[class]**](https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.runtimeinformation) <sup><sub>.NET Core 1.0</sub></sup>
 - `sbyte`

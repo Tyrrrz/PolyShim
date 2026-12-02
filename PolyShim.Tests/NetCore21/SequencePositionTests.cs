@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class SequencePositionTests
 {
-    [Fact]
+    [Test]
     public void Constructor_Test()
     {
         // Arrange
@@ -20,7 +19,7 @@ public class SequencePositionTests
         position.GetInteger().Should().Be(42);
     }
 
-    [Fact]
+    [Test]
     public void Equality_Test()
     {
         // Arrange

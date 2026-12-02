@@ -3,13 +3,12 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net110;
 
 public class StringStreamTests
 {
-    [Fact]
+    [Test]
     public void Read_Test()
     {
         // Arrange
@@ -24,7 +23,7 @@ public class StringStreamTests
         result.Should().Be(text);
     }
 
-    [Fact]
+    [Test]
     public void Read_Empty_Test()
     {
         // Arrange
@@ -39,7 +38,7 @@ public class StringStreamTests
         result.Should().Be(text);
     }
 
-    [Fact]
+    [Test]
     public void Read_Large_Test()
     {
         // Arrange
@@ -56,7 +55,7 @@ public class StringStreamTests
         destination.ToArray().Should().Equal(Encoding.UTF8.GetBytes(text));
     }
 
-    [Fact]
+    [Test]
     public void Read_InvalidInput_Test()
     {
         // Arrange
@@ -84,7 +83,7 @@ public class StringStreamTests
         bytesRead.Should().BeLessThanOrEqualTo(1023);
     }
 
-    [Fact]
+    [Test]
     public void Dispose_Test()
     {
         // Arrange

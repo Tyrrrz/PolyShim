@@ -11,6 +11,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Content Include="PolyShim.props" Pack="true" PackagePath="buildTransitive" />
     <None Include="../favicon.png" Pack="true" PackagePath="" Visible="false" />
     <None

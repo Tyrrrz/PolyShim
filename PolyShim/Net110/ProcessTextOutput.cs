@@ -2,7 +2,6 @@
 // ProcessTextOutput is a part of the System.Diagnostics.Process assembly
 #if FEATURE_PROCESS
 #nullable enable
-#pragma warning disable CS0436
 
 using System.Diagnostics.CodeAnalysis;
 

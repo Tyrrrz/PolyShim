@@ -1,13 +1,12 @@
 using System;
 using System.Threading;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore10;
 
 public class ProgressTests
 {
-    [Fact]
+    [Test]
     public void Report_WithHandler_Test()
     {
         // Arrange
@@ -27,7 +26,7 @@ public class ProgressTests
         receivedValue.Should().Be(42);
     }
 
-    [Fact]
+    [Test]
     public void Report_WithEvent_Test()
     {
         // Arrange
@@ -48,7 +47,7 @@ public class ProgressTests
         receivedValue.Should().Be(99);
     }
 
-    [Fact]
+    [Test]
     public void Report_NoHandler_Test()
     {
         // Arrange

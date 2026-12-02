@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
@@ -16,7 +15,7 @@ file static class Initializer
 
 public class ModuleInitializerAttributeTests
 {
-    [Fact]
+    [Test]
     public void Initialization_Test()
     {
         // Assert

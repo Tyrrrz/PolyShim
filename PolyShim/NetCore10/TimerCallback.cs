@@ -1,6 +1,5 @@
 #if NETSTANDARD && !NETSTANDARD1_2_OR_GREATER
 #nullable enable
-#pragma warning disable CS0436
 
 namespace System.Threading;
 

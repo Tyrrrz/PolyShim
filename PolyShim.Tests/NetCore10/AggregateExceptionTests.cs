@@ -1,13 +1,12 @@
 using System;
 using System.Linq;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore10;
 
 public class AggregateExceptionTests
 {
-    [Fact]
+    [Test]
     public void Throw_Test()
     {
         // Arrange
@@ -18,7 +17,7 @@ public class AggregateExceptionTests
         );
 
         // Act
-        var result = Assert.Throws<AggregateException>(void () => throw exception);
+        var result = Assert.ThrowsExactly<AggregateException>(void () => throw exception);
 
         // Assert
         result.Message.Should().Contain("One or more errors occurred");
@@ -27,7 +26,7 @@ public class AggregateExceptionTests
         result.InnerExceptions[2].Message.Should().Be("Exception 3");
     }
 
-    [Fact]
+    [Test]
     public void Flatten_Test()
     {
         // Arrange
@@ -46,7 +45,7 @@ public class AggregateExceptionTests
             .BeEquivalentTo("Exception 1", "Exception 2", "Exception 3");
     }
 
-    [Fact]
+    [Test]
     public void Handle_Test()
     {
         // Arrange
@@ -57,7 +56,7 @@ public class AggregateExceptionTests
         );
 
         // Act
-        var result = Assert.Throws<AggregateException>(void () =>
+        var result = Assert.ThrowsExactly<AggregateException>(void () =>
             exception.Handle(ex => ex.Message == "Exception 2")
         );
 

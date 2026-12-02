@@ -1,12 +1,11 @@
 using System.Security.Cryptography;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
 public class RandomNumberGeneratorTests
 {
-    [Fact]
+    [Test]
     public void GetInt32_MaxValue_Test()
     {
         for (var i = 0; i < 100; i++)
@@ -19,7 +18,7 @@ public class RandomNumberGeneratorTests
         }
     }
 
-    [Fact]
+    [Test]
     public void GetInt32_Range_Test()
     {
         for (var i = 0; i < 100; i++)

@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class ArgumentExceptionTests
 {
-    [Fact]
+    [Test]
     public void ThrowIfNullOrWhiteSpace_Test()
     {
         // Arrange
@@ -17,13 +16,13 @@ public class ArgumentExceptionTests
         // Act & assert
         ArgumentException.ThrowIfNullOrWhiteSpace(notWhiteSpaceValue);
 
-        var ex1 = Assert.Throws<ArgumentException>(() =>
+        var ex1 = Assert.ThrowsExactly<ArgumentException>(() =>
             ArgumentException.ThrowIfNullOrWhiteSpace(whiteSpaceValue)
         );
 
         ex1.ParamName.Should().Be(nameof(whiteSpaceValue));
 
-        var ex2 = Assert.Throws<ArgumentNullException>(() =>
+        var ex2 = Assert.ThrowsExactly<ArgumentNullException>(() =>
             ArgumentException.ThrowIfNullOrWhiteSpace(nullValue)
         );
 

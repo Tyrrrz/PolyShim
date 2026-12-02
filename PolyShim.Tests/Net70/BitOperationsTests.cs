@@ -1,13 +1,12 @@
 using System;
 using System.Numerics;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
 public class BitOperationsTests
 {
-    [Fact]
+    [Test]
     public void IsPow2_IntPtr_Test()
     {
         // Act & assert
@@ -17,7 +16,7 @@ public class BitOperationsTests
         BitOperations.IsPow2((IntPtr)3).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void IsPow2_UIntPtr_Test()
     {
         // Act & assert
@@ -27,7 +26,7 @@ public class BitOperationsTests
         BitOperations.IsPow2((UIntPtr)1023u).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void RoundUpToPowerOf2_UIntPtr_Test()
     {
         // Act & assert
@@ -37,7 +36,7 @@ public class BitOperationsTests
         BitOperations.RoundUpToPowerOf2((UIntPtr)1000u).Should().Be((UIntPtr)1024u);
     }
 
-    [Fact]
+    [Test]
     public void LeadingZeroCount_UIntPtr_Test()
     {
         // Arrange
@@ -48,7 +47,7 @@ public class BitOperationsTests
         BitOperations.LeadingZeroCount((UIntPtr)1u).Should().Be(bitWidth - 1);
     }
 
-    [Fact]
+    [Test]
     public void Log2_UIntPtr_Test()
     {
         // Act & assert
@@ -56,7 +55,7 @@ public class BitOperationsTests
         BitOperations.Log2((UIntPtr)16u).Should().Be(4);
     }
 
-    [Fact]
+    [Test]
     public void PopCount_UIntPtr_Test()
     {
         // Act & assert
@@ -64,7 +63,7 @@ public class BitOperationsTests
         BitOperations.PopCount((UIntPtr)7u).Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void TrailingZeroCount_IntPtr_Test()
     {
         // Arrange
@@ -75,7 +74,7 @@ public class BitOperationsTests
         BitOperations.TrailingZeroCount((IntPtr)8).Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void TrailingZeroCount_UIntPtr_Test()
     {
         // Arrange
@@ -86,17 +85,17 @@ public class BitOperationsTests
         BitOperations.TrailingZeroCount((UIntPtr)8u).Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void RotateLeft_UIntPtr_Test() =>
         // Explicit casts are required for .NET Framework
         BitOperations.RotateLeft((UIntPtr)0b_1000_0000u, 1).Should().Be((UIntPtr)0b_1_0000_0000u);
 
-    [Fact]
+    [Test]
     public void RotateRight_UIntPtr_Test() =>
         // Explicit casts are required for .NET Framework
         BitOperations.RotateRight((UIntPtr)0b_0000_0010u, 1).Should().Be((UIntPtr)0b_0000_0001u);
 
-    [Fact]
+    [Test]
     public void RotateRight_UIntPtr_FullCircle_Test()
     {
         // Arrange

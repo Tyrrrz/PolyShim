@@ -1,6 +1,5 @@
 #if !FEATURE_RUNTIMEINFORMATION
 #nullable enable
-#pragma warning disable CS0436
 
 using System.Diagnostics.CodeAnalysis;
 

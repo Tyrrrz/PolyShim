@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class TimeOnlyTests
 {
-    [Fact]
+    [Test]
     public void Deconstruct_HourMinute_Test()
     {
         // Arrange
@@ -20,7 +19,7 @@ public class TimeOnlyTests
         minute.Should().Be(45);
     }
 
-    [Fact]
+    [Test]
     public void Deconstruct_HourMinuteSecond_Test()
     {
         // Arrange
@@ -35,7 +34,7 @@ public class TimeOnlyTests
         second.Should().Be(30);
     }
 
-    [Fact]
+    [Test]
     public void Deconstruct_HourMinuteSecondMillisecond_Test()
     {
         // Arrange

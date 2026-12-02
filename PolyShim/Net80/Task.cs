@@ -2,7 +2,6 @@
 // Task is not available on all target frameworks within this TFM range.
 #if FEATURE_TASK
 #nullable enable
-#pragma warning disable CS0436
 
 using System;
 #if NET40

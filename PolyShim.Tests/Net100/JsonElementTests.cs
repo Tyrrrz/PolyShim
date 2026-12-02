@@ -2,13 +2,12 @@
 using System;
 using System.Text.Json;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net100;
 
 public class JsonElementTests
 {
-    [Fact]
+    [Test]
     public void Parse_String_Test()
     {
         // Act
@@ -18,7 +17,7 @@ public class JsonElementTests
         element.GetProperty("a").GetInt32().Should().Be(1);
     }
 
-    [Fact]
+    [Test]
     public void Parse_CharSpan_Test()
     {
         // Act
@@ -28,7 +27,7 @@ public class JsonElementTests
         element.GetArrayLength().Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void Parse_Utf8Span_Test()
     {
         // Act

@@ -1,6 +1,5 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
@@ -13,7 +12,7 @@ public class MethodInfoTests
         public int Multiply(int value) => value * factor;
     }
 
-    [Fact]
+    [Test]
     public void CreateDelegate_Test()
     {
         // Arrange
@@ -29,7 +28,7 @@ public class MethodInfoTests
         del(2, 3).Should().Be(5);
     }
 
-    [Fact]
+    [Test]
     public void CreateDelegate_WithTarget_Test()
     {
         // Arrange

@@ -1,13 +1,12 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net100;
 
 public class CollectionExtensionsTests
 {
-    [Fact]
+    [Test]
     public void AsReadOnly_ISet_Test()
     {
         // Arrange
@@ -25,7 +24,7 @@ public class CollectionExtensionsTests
         readOnly.IsSupersetOf(new[] { 1 }).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void AsReadOnly_ISet_ReflectsChanges_Test()
     {
         // Arrange

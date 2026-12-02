@@ -3,13 +3,12 @@ using System.Buffers;
 using System.IO;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
 public class StreamTests
 {
-    [Fact]
+    [Test]
     public void ReadAtLeast_Array_Test()
     {
         // Arrange
@@ -24,7 +23,7 @@ public class StreamTests
         buffer.Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void ReadAtLeast_Array_Overflow_Test()
     {
         // Arrange
@@ -32,10 +31,10 @@ public class StreamTests
         var buffer = new byte[10];
 
         // Act & assert
-        Assert.ThrowsAny<EndOfStreamException>(() => stream.ReadAtLeast(buffer, 10));
+        Assert.Throws<EndOfStreamException>(() => stream.ReadAtLeast(buffer, 10));
     }
 
-    [Fact]
+    [Test]
     public void ReadAtLeast_Array_SilentOverflow_Test()
     {
         // Arrange
@@ -50,7 +49,7 @@ public class StreamTests
         buffer.Should().StartWith([1, 2, 3, 4, 5]);
     }
 
-    [Fact]
+    [Test]
     public void ReadExactly_Array_Test()
     {
         // Arrange
@@ -64,7 +63,7 @@ public class StreamTests
         buffer.Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void ReadExactly_Array_OffsetAndCount_Test()
     {
         // Arrange
@@ -78,7 +77,7 @@ public class StreamTests
         buffer.Should().Equal(0, 1, 0);
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAtLeastAsync_Array_Test()
     {
         // Arrange
@@ -93,7 +92,7 @@ public class StreamTests
         buffer.Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAtLeastAsync_Array_Overflow_Test()
     {
         // Arrange
@@ -101,12 +100,12 @@ public class StreamTests
         var buffer = new byte[10];
 
         // Act & assert
-        await Assert.ThrowsAnyAsync<EndOfStreamException>(async () =>
+        await Assert.ThrowsAsync<EndOfStreamException>(async () =>
             await stream.ReadAtLeastAsync(buffer, 10)
         );
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAtLeastAsync_Array_SilentOverflow_Test()
     {
         // Arrange
@@ -121,7 +120,7 @@ public class StreamTests
         buffer.Should().StartWith([1, 2, 3, 4, 5]);
     }
 
-    [Fact]
+    [Test]
     public async Task ReadExactlyAsync_Array_Test()
     {
         // Arrange
@@ -135,7 +134,7 @@ public class StreamTests
         buffer.Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public async Task ReadExactlyAsync_Array_OffsetAndCount_Test()
     {
         // Arrange
@@ -149,7 +148,7 @@ public class StreamTests
         buffer.Should().Equal(0, 1, 0);
     }
 
-    [Fact]
+    [Test]
     public void ReadAtLeast_Span_Test()
     {
         // Arrange
@@ -171,7 +170,7 @@ public class StreamTests
         }
     }
 
-    [Fact]
+    [Test]
     public void ReadAtLeast_Span_Overflow_Test()
     {
         // Arrange
@@ -181,7 +180,9 @@ public class StreamTests
         // Act & assert
         try
         {
-            Assert.Throws<EndOfStreamException>(() => stream.ReadAtLeast(buffer.AsSpan(), 10));
+            Assert.ThrowsExactly<EndOfStreamException>(() =>
+                stream.ReadAtLeast(buffer.AsSpan(), 10)
+            );
         }
         finally
         {
@@ -189,7 +190,7 @@ public class StreamTests
         }
     }
 
-    [Fact]
+    [Test]
     public void ReadAtLeast_Span_SilentOverflow_Test()
     {
         // Arrange
@@ -211,7 +212,7 @@ public class StreamTests
         }
     }
 
-    [Fact]
+    [Test]
     public void ReadExactly_Span_Test()
     {
         // Arrange
@@ -232,7 +233,7 @@ public class StreamTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAtLeastAsync_Memory_Test()
     {
         // Arrange
@@ -247,7 +248,7 @@ public class StreamTests
         buffer.Memory.ToArray().Should().StartWith([1, 2, 3]);
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAtLeastAsync_Memory_Overflow_Test()
     {
         // Arrange
@@ -255,12 +256,12 @@ public class StreamTests
         using var buffer = MemoryPool<byte>.Shared.Rent(10);
 
         // Act & assert
-        await Assert.ThrowsAnyAsync<EndOfStreamException>(async () =>
+        await Assert.ThrowsAsync<EndOfStreamException>(async () =>
             await stream.ReadAtLeastAsync(buffer.Memory, 10)
         );
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAtLeastAsync_Memory_SilentOverflow_Test()
     {
         // Arrange
@@ -275,7 +276,7 @@ public class StreamTests
         buffer.Memory.ToArray().Should().StartWith([1, 2, 3, 4]);
     }
 
-    [Fact]
+    [Test]
     public async Task ReadExactlyAsync_Memory_Test()
     {
         // Arrange

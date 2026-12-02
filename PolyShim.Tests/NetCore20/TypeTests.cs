@@ -1,5 +1,4 @@
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
@@ -11,7 +10,7 @@ file class DerivedClass : BaseClass;
 
 public class TypeTests
 {
-    [Fact]
+    [Test]
     public void IsAssignableFrom_Test()
     {
         typeof(DerivedClass).IsAssignableFrom(typeof(DerivedClass)).Should().BeTrue();
@@ -25,7 +24,7 @@ public class TypeTests
         typeof(IBaseInterface).IsAssignableFrom(typeof(BaseClass)).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void IsSubclassOf_Test()
     {
         typeof(DerivedClass).IsSubclassOf(typeof(DerivedClass)).Should().BeFalse();

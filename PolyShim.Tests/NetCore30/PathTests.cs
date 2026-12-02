@@ -1,12 +1,11 @@
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
 public class PathTests
 {
-    [Fact]
+    [Test]
     public void EndsInDirectorySeparator_Test()
     {
         // Act & assert
@@ -22,7 +21,7 @@ public class PathTests
 #endif
     }
 
-    [Fact]
+    [Test]
     public void TrimEndingDirectorySeparator_Test()
     {
         // Act & assert
@@ -51,7 +50,7 @@ public class PathTests
 #endif
     }
 
-    [Fact]
+    [Test]
     public void Join_Test()
     {
         // Act & assert

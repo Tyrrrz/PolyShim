@@ -92,7 +92,15 @@ public sealed class PolyfillGenerator : IIncrementalGenerator
 
         foreach (var feature in FeatureTypes)
         {
-            if (feature.Value.Any(name => compilation.GetTypesByMetadataName(name).Length > 0))
+            if (
+                feature.Value.Any(name =>
+                    compilation
+                        .GetTypesByMetadataName(name)
+                        .Any(type =>
+                            compilation.IsSymbolAccessibleWithin(type, compilation.Assembly)
+                        )
+                )
+            )
                 symbols.Add(feature.Key);
         }
 

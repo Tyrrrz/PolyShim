@@ -1,13 +1,12 @@
 using System.IO;
 using AwesomeAssertions;
 using PolyShim.Tests.Utils.Extensions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
 public class FileTests
 {
-    [Fact]
+    [Test]
     public void Move_Overwrite_TargetDoesNotExist_Test()
     {
         // Arrange
@@ -33,7 +32,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Move_Overwrite_TargetExists_Test()
     {
         // Arrange

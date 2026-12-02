@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class ArgumentNullExceptionTests
 {
-    [Fact]
+    [Test]
     public void ThrowIfNull_Test()
     {
         // Arrange
@@ -16,7 +15,7 @@ public class ArgumentNullExceptionTests
         // Act & assert
         ArgumentNullException.ThrowIfNull(notNullValue);
 
-        var ex = Assert.Throws<ArgumentNullException>(() =>
+        var ex = Assert.ThrowsExactly<ArgumentNullException>(() =>
             ArgumentNullException.ThrowIfNull(nullValue)
         );
 

@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class ReadOnlySpanTests
 {
-    [Fact]
+    [Test]
     public void ImplicitConversion_Test()
     {
         // Act
@@ -17,7 +16,7 @@ public class ReadOnlySpanTests
         readOnlySpan.ToArray().Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Indexer_Test()
     {
         // Arrange
@@ -31,7 +30,7 @@ public class ReadOnlySpanTests
         readOnlySpan[4].Should().Be(50);
     }
 
-    [Fact]
+    [Test]
     public void Slice_Test()
     {
         // Arrange
@@ -44,7 +43,7 @@ public class ReadOnlySpanTests
         slice.ToArray().Should().Equal(20, 30, 40);
     }
 
-    [Fact]
+    [Test]
     public void CopyTo_Test()
     {
         // Arrange
@@ -58,7 +57,7 @@ public class ReadOnlySpanTests
         destination.ToArray().Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void TryCopyTo_Test()
     {
         // Arrange
@@ -73,7 +72,7 @@ public class ReadOnlySpanTests
         destination.ToArray().Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Enumeration_Test()
     {
         // Arrange
@@ -88,7 +87,7 @@ public class ReadOnlySpanTests
         result.Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void Contains_Test()
     {
         // Act & Assert

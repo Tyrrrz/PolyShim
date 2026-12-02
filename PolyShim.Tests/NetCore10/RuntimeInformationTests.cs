@@ -1,12 +1,11 @@
 using System.Runtime.InteropServices;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore10;
 
 public class RuntimeInformationTests
 {
-    [Fact]
+    [Test]
     public void IsOsPlatform_Test()
     {
         // Act

@@ -1,13 +1,12 @@
 using System;
 using System.Security.Cryptography;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
 public class SHA1Tests
 {
-    [Fact]
+    [Test]
     public void HashData_Test()
     {
         // Arrange
@@ -42,7 +41,7 @@ public class SHA1Tests
             ]);
     }
 
-    [Fact]
+    [Test]
     public void TryHashData_Test()
     {
         // Arrange

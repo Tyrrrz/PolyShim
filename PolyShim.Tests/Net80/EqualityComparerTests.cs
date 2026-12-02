@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class EqualityComparerTests
 {
-    [Fact]
+    [Test]
     public void Create_Test()
     {
         // Arrange
@@ -23,7 +22,7 @@ public class EqualityComparerTests
         comparer.GetHashCode(5).Should().Be(comparer.GetHashCode(-5));
     }
 
-    [Fact]
+    [Test]
     public void Create_NoGetHashCode_Test()
     {
         // Arrange
@@ -33,6 +32,6 @@ public class EqualityComparerTests
         comparer.Equals(5, 5).Should().BeTrue();
         comparer.Equals(5, -5).Should().BeTrue();
         comparer.Equals(5, 4).Should().BeFalse();
-        Assert.Throws<NotSupportedException>(() => comparer.GetHashCode(5));
+        Assert.ThrowsExactly<NotSupportedException>(() => comparer.GetHashCode(5));
     }
 }

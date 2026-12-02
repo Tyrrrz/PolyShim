@@ -1,13 +1,12 @@
 using System;
 using System.Security.Cryptography;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore21;
 
 public class RandomNumberGeneratorTests
 {
-    [Fact]
+    [Test]
     public void Fill_Test()
     {
         for (var i = 0; i < 100; i++)
@@ -26,7 +25,7 @@ public class RandomNumberGeneratorTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Fill_Empty_Test()
     {
         // Arrange
@@ -37,7 +36,7 @@ public class RandomNumberGeneratorTests
         RandomNumberGenerator.Fill(span);
     }
 
-    [Fact]
+    [Test]
     public void GetBytes_Span_Test()
     {
         for (var i = 0; i < 100; i++)
@@ -54,7 +53,7 @@ public class RandomNumberGeneratorTests
         }
     }
 
-    [Fact]
+    [Test]
     public void GetBytes_Span_Empty_Test()
     {
         // Arrange
@@ -66,7 +65,7 @@ public class RandomNumberGeneratorTests
         rng.GetBytes(span);
     }
 
-    [Fact]
+    [Test]
     public void GetNonZeroBytes_Span_Test()
     {
         for (var i = 0; i < 100; i++)

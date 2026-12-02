@@ -1,7 +1,6 @@
 #if (NETCOREAPP && !NETCOREAPP2_1_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
 #if FEATURE_TASK
 #nullable enable
-#pragma warning disable CS0436
 
 using System.Diagnostics.CodeAnalysis;
 

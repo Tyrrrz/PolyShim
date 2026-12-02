@@ -1,15 +1,11 @@
-using System;
 using System.Collections;
-using System.Diagnostics.CodeAnalysis;
-using System.Text;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net110;
 
 public class BitArrayTests
 {
-    [Fact]
+    [Test]
     public void PopCount_Test()
     {
         // Arrange
@@ -19,7 +15,7 @@ public class BitArrayTests
         bits.PopCount().Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void PopCount_Empty_Test()
     {
         // Arrange

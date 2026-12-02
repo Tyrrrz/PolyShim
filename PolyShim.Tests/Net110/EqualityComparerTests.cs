@@ -1,13 +1,11 @@
-using System;
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net110;
 
 public class EqualityComparerTests
 {
-    [Fact]
+    [Test]
     public void Create_KeySelectorComparerUsed_Test()
     {
         // Arrange

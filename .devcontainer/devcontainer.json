@@ -3,7 +3,7 @@
   "features": {
     "ghcr.io/devcontainers/features/dotnet:2": {
       "version": "latest",
-      "additionalVersions": "6.0,7.0,8.0,10.0"
+      "additionalVersions": "6.0,7.0,8.0,9.0,10.0"
     },
     "ghcr.io/nikiforovall/devcontainer-features/dotnet-csharpier:2": {}
   },

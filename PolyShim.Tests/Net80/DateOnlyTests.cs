@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class DateOnlyTests
 {
-    [Fact]
+    [Test]
     public void Deconstruct_Test()
     {
         // Arrange

@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
 public class DictionaryTests
 {
-    [Fact]
+    [Test]
     public void EnsureCapacity_HigherCapacity_Test()
     {
         // Arrange
@@ -21,7 +20,7 @@ public class DictionaryTests
         dict.Should().ContainKey("b");
     }
 
-    [Fact]
+    [Test]
     public void EnsureCapacity_LowerCapacity_Test()
     {
         // Arrange

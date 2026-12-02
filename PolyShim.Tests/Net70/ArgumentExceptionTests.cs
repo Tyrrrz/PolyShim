@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
 public class ArgumentExceptionTests
 {
-    [Fact]
+    [Test]
     public void ThrowIfNullOrEmpty_Test()
     {
         // Arrange
@@ -17,13 +16,13 @@ public class ArgumentExceptionTests
         // Act & assert
         ArgumentException.ThrowIfNullOrEmpty(notEmptyValue);
 
-        var ex1 = Assert.Throws<ArgumentException>(() =>
+        var ex1 = Assert.ThrowsExactly<ArgumentException>(() =>
             ArgumentException.ThrowIfNullOrEmpty(emptyValue)
         );
 
         ex1.ParamName.Should().Be(nameof(emptyValue));
 
-        var ex2 = Assert.Throws<ArgumentNullException>(() =>
+        var ex2 = Assert.ThrowsExactly<ArgumentNullException>(() =>
             ArgumentException.ThrowIfNullOrEmpty(nullValue)
         );
 

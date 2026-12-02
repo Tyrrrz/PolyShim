@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class StringTests
 {
-    [Fact]
+    [Test]
     public void ReplaceLineEndings_Test()
     {
         // Arrange
@@ -32,7 +31,7 @@ public class StringTests
             );
     }
 
-    [Fact]
+    [Test]
     public void ReplaceLineEndings_ReplacementText_Test()
     {
         // Arrange

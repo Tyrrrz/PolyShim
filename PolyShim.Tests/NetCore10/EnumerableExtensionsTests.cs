@@ -1,12 +1,11 @@
 using System.Linq;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore10;
 
 public class EnumerableExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Append_Test()
     {
         // Arrange
@@ -16,7 +15,7 @@ public class EnumerableExtensionsTests
         source.Append(4).Should().Equal(1, 2, 3, 4);
     }
 
-    [Fact]
+    [Test]
     public void Prepend_Test()
     {
         // Arrange

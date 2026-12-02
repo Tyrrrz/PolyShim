@@ -1,12 +1,11 @@
 using System.Text;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore10;
 
 public class StringBuilderTests
 {
-    [Fact]
+    [Test]
     public void Clear_Test()
     {
         // Arrange

@@ -1,13 +1,12 @@
 using System;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class TaskTests
 {
-    [Fact]
+    [Test]
     public void IsCompletedSuccessfully_Test()
     {
         // Arrange

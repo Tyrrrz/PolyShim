@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
@@ -26,7 +25,7 @@ file static class AsyncEnumerableHelpers
 
 public class AsyncEnumerableTests
 {
-    [Fact]
+    [Test]
     public async Task AwaitForEach_Test()
     {
         // Arrange
@@ -40,7 +39,7 @@ public class AsyncEnumerableTests
         result.Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public async Task AwaitForEach_Empty_Test()
     {
         // Arrange
@@ -54,7 +53,7 @@ public class AsyncEnumerableTests
         result.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task AwaitForEach_WithCancellation_Test()
     {
         // Arrange
@@ -73,7 +72,7 @@ public class AsyncEnumerableTests
         result.Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public async Task AwaitForEach_WithCancellation_Canceled_Test()
     {
         // Arrange

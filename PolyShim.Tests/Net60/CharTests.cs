@@ -1,12 +1,10 @@
-using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class CharTests
 {
-    [Fact]
+    [Test]
     public void IsAscii_Test()
     {
         // Act & assert

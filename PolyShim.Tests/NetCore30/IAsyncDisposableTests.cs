@@ -1,7 +1,6 @@
 using System;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
@@ -18,7 +17,7 @@ file class AsyncResource : IAsyncDisposable
 
 public class AsyncDisposableTests
 {
-    [Fact]
+    [Test]
     public async Task DisposeAsync_Test()
     {
         // Arrange
@@ -31,7 +30,7 @@ public class AsyncDisposableTests
         resource.IsDisposed.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task DisposeAsync_AwaitUsing_Test()
     {
         // Arrange

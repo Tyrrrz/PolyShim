@@ -1,13 +1,12 @@
 using System.IO;
 using AwesomeAssertions;
 using PolyShim.Tests.Utils.Extensions;
-using Xunit;
 
 namespace PolyShim.Tests.Net60;
 
 public class FileTests
 {
-    [Fact]
+    [Test]
     public void Open_Test()
     {
         // Arrange
@@ -31,7 +30,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Open_Write_Test()
     {
         // Arrange
@@ -60,7 +59,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Open_ReadWrite_Test()
     {
         // Arrange

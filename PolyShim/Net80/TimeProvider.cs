@@ -1,6 +1,5 @@
 #if !FEATURE_TIMEPROVIDER
 #nullable enable
-#pragma warning disable CS0436
 
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;

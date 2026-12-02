@@ -1,13 +1,12 @@
 using System.IO;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
 public class TextWriterTests
 {
-    [Fact]
+    [Test]
     public async Task DisposeAsync_Test()
     {
         // Arrange

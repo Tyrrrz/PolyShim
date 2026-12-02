@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net100;
 
 public class RandomTests
 {
-    [Fact]
+    [Test]
     public void GetHexString_Test()
     {
         // Arrange
@@ -21,7 +20,7 @@ public class RandomTests
         }
     }
 
-    [Fact]
+    [Test]
     public void GetString_Array_Test()
     {
         // Arrange
@@ -44,7 +43,7 @@ public class RandomTests
         }
     }
 
-    [Fact]
+    [Test]
     public void GetString_Span_Test()
     {
         // Arrange

@@ -5,14 +5,13 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net50;
 
 // These tests cover HttpContent polyfills as well
 public class HttpClientTests
 {
-    [Fact]
+    [Test]
     public async Task GetStreamAsync_Test()
     {
         // Arrange
@@ -32,7 +31,7 @@ public class HttpClientTests
         content.Should().Contain("Example Domain");
     }
 
-    [Fact]
+    [Test]
     public async Task GetStreamAsync_Cancellation_Test()
     {
         // Arrange
@@ -40,14 +39,14 @@ public class HttpClientTests
         using var httpClient = new HttpClient();
 
         // Act & assert
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await httpClient.GetStreamAsync("https://example.com", cancellationToken)
         );
 
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
     }
 
-    [Fact]
+    [Test]
     public async Task GetByteArrayAsync_Test()
     {
         // Arrange
@@ -62,7 +61,7 @@ public class HttpClientTests
         content.Should().Contain("Example Domain");
     }
 
-    [Fact]
+    [Test]
     public async Task GetByteArrayAsync_Cancellation_Test()
     {
         // Arrange
@@ -70,14 +69,14 @@ public class HttpClientTests
         using var httpClient = new HttpClient();
 
         // Act & assert
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await httpClient.GetByteArrayAsync("https://example.com", cancellationToken)
         );
 
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
     }
 
-    [Fact]
+    [Test]
     public async Task GetStringAsync_Test()
     {
         // Arrange
@@ -91,7 +90,7 @@ public class HttpClientTests
         content.Should().Contain("Example Domain");
     }
 
-    [Fact]
+    [Test]
     public async Task GetStringAsync_Cancellation_Test()
     {
         // Arrange
@@ -99,14 +98,14 @@ public class HttpClientTests
         using var httpClient = new HttpClient();
 
         // Act & assert
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await httpClient.GetStringAsync("https://example.com", cancellationToken)
         );
 
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
     }
 
-    [Fact]
+    [Test]
     public async Task PatchAsync_Test()
     {
         // Arrange
@@ -127,7 +126,7 @@ public class HttpClientTests
         response.IsSuccessStatusCode.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task PatchAsync_Cancellation_Test()
     {
         // Arrange
@@ -140,7 +139,7 @@ public class HttpClientTests
         );
 
         // Act & assert
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await httpClient.PatchAsync(
                 "https://jsonplaceholder.typicode.com/posts/1",
                 content,
@@ -148,10 +147,10 @@ public class HttpClientTests
             )
         );
 
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
     }
 
-    [Fact]
+    [Test]
     public async Task CopyToAsync_Test()
     {
         // Arrange
@@ -169,7 +168,7 @@ public class HttpClientTests
         result.Should().Be("Hello world!");
     }
 
-    [Fact]
+    [Test]
     public async Task CopyToAsync_Cancellation_Test()
     {
         // Arrange
@@ -178,14 +177,14 @@ public class HttpClientTests
         using var stream = new MemoryStream();
 
         // Act & assert
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await content.CopyToAsync(stream, cancellationToken)
         );
 
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
     }
 
-    [Fact]
+    [Test]
     public async Task CopyToAsync_WithTransportContext_Test()
     {
         // Arrange
@@ -203,7 +202,7 @@ public class HttpClientTests
         result.Should().Be("Hello world!");
     }
 
-    [Fact]
+    [Test]
     public async Task CopyToAsync_WithTransportContext_Cancellation_Test()
     {
         // Arrange
@@ -212,10 +211,10 @@ public class HttpClientTests
         using var stream = new MemoryStream();
 
         // Act & assert
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await content.CopyToAsync(stream, context: null, cancellationToken)
         );
 
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
     }
 }

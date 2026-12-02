@@ -1,13 +1,12 @@
 using System;
 using System.Globalization;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore20;
 
 public class StringTests
 {
-    [Fact]
+    [Test]
     public void StartsWith_Test()
     {
         // Arrange
@@ -18,7 +17,7 @@ public class StringTests
         str.StartsWith('b').Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void EndsWith_Test()
     {
         // Arrange
@@ -29,7 +28,7 @@ public class StringTests
         str.EndsWith('b').Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Contains_Test()
     {
         // Arrange
@@ -40,7 +39,7 @@ public class StringTests
         str.Contains('d').Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void GetHashCode_Test()
     {
         // Arrange
@@ -60,7 +59,7 @@ public class StringTests
             .NotBe(str3.GetHashCode(StringComparison.Ordinal));
     }
 
-    [Fact]
+    [Test]
     public void Replace_StringComparison_Test()
     {
         // Arrange
@@ -72,7 +71,7 @@ public class StringTests
         str.Replace("ab", null, StringComparison.OrdinalIgnoreCase).Should().Be("cFooCbar");
     }
 
-    [Fact]
+    [Test]
     public void Replace_CultureInfo_Test()
     {
         // Arrange
@@ -84,7 +83,7 @@ public class StringTests
         str.Replace("ab", null, true, CultureInfo.InvariantCulture).Should().Be("cFooCbar");
     }
 
-    [Fact]
+    [Test]
     public void Split_Char_Test()
     {
         // Arrange
@@ -95,7 +94,7 @@ public class StringTests
         str.Split('b').Should().Equal("a ", " c");
     }
 
-    [Fact]
+    [Test]
     public void Split_Char_Count_Test()
     {
         // Arrange
@@ -107,7 +106,7 @@ public class StringTests
         str.Split(' ', 1).Should().Equal("a b c");
     }
 
-    [Fact]
+    [Test]
     public void Split_String_Test()
     {
         // Arrange
@@ -118,7 +117,7 @@ public class StringTests
         str.Split("b").Should().Equal("a ", " c");
     }
 
-    [Fact]
+    [Test]
     public void Split_String_Count_Test()
     {
         // Arrange
@@ -130,7 +129,7 @@ public class StringTests
         str.Split(" ", 1).Should().Equal("a b c");
     }
 
-    [Fact]
+    [Test]
     public void Join_CharSeparator_ObjectArray_Test()
     {
         // Act & assert
@@ -139,7 +138,7 @@ public class StringTests
         string.Join(',', new object?[] { null, "a", null }).Should().Be(",a,");
     }
 
-    [Fact]
+    [Test]
     public void Join_CharSeparator_StringArray_Test()
     {
         // Act & assert
@@ -148,7 +147,7 @@ public class StringTests
         string.Join(',', new string?[] { null, "a", null }).Should().Be(",a,");
     }
 
-    [Fact]
+    [Test]
     public void Join_CharSeparator_EnumerableT_Test()
     {
         // Act & assert
@@ -160,7 +159,7 @@ public class StringTests
             .Be("a,,b");
     }
 
-    [Fact]
+    [Test]
     public void Join_CharSeparator_WithIndexAndCount_Test()
     {
         // Arrange

@@ -2,13 +2,12 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class TaskTests
 {
-    [Fact]
+    [Test]
     public async Task ConfigureAwait_Options_Test()
     {
         // Arrange
@@ -18,19 +17,19 @@ public class TaskTests
         await task.ConfigureAwait(ConfigureAwaitOptions.ContinueOnCapturedContext);
     }
 
-    [Fact]
+    [Test]
     public async Task ConfigureAwait_Options_None_Test()
     {
         // Arrange
         var task = Task.FromException(new InvalidOperationException());
 
         // Act & assert
-        await Assert.ThrowsAsync<InvalidOperationException>(async () =>
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
             await task.ConfigureAwait(ConfigureAwaitOptions.None)
         );
     }
 
-    [Fact]
+    [Test]
     public async Task ConfigureAwait_Options_SuppressThrowing_Test()
     {
         // Arrange
@@ -43,7 +42,7 @@ public class TaskTests
         );
     }
 
-    [Fact]
+    [Test]
     public async Task ConfigureAwait_Options_SuppressThrowing_Cancellation_Test()
     {
         // Arrange
@@ -57,7 +56,7 @@ public class TaskTests
         );
     }
 
-    [Fact]
+    [Test]
     public async Task ConfigureAwait_Options_ForceYielding_Test()
     {
         // Arrange
@@ -72,7 +71,7 @@ public class TaskTests
         await awaitable;
     }
 
-    [Fact]
+    [Test]
     public async Task ConfigureAwait_Options_ForceYielding_Exception_Test()
     {
         // Arrange
@@ -80,24 +79,24 @@ public class TaskTests
 
         // Act & assert
         // ForceYielding doesn't suppress the exception on its own.
-        await Assert.ThrowsAsync<InvalidOperationException>(async () =>
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
             await task.ConfigureAwait(ConfigureAwaitOptions.ForceYielding)
         );
     }
 
-    [Fact]
+    [Test]
     public async Task ConfigureAwait_Options_Invalid_Test()
     {
         // Arrange
         var task = Task.CompletedTask;
 
         // Act & assert
-        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () =>
+        await Assert.ThrowsExactlyAsync<ArgumentOutOfRangeException>(async () =>
             await task.ConfigureAwait((ConfigureAwaitOptions)64)
         );
     }
 
-    [Fact]
+    [Test]
     public async Task ConfigureAwait_Result_Options_Test()
     {
         // Arrange
@@ -110,19 +109,19 @@ public class TaskTests
         result.Should().Be(42);
     }
 
-    [Fact]
+    [Test]
     public async Task ConfigureAwait_Result_Options_None_Test()
     {
         // Arrange
         var task = Task.FromException<int>(new InvalidOperationException());
 
         // Act & assert
-        await Assert.ThrowsAsync<InvalidOperationException>(async () =>
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
             await task.ConfigureAwait(ConfigureAwaitOptions.None)
         );
     }
 
-    [Fact]
+    [Test]
     public async Task ConfigureAwait_Result_Options_ForceYielding_Test()
     {
         // Arrange
@@ -140,7 +139,7 @@ public class TaskTests
         result.Should().Be(42);
     }
 
-    [Fact]
+    [Test]
     public async Task ConfigureAwait_Result_Options_SuppressThrowing_Test()
     {
         // Arrange
@@ -150,20 +149,20 @@ public class TaskTests
         // Task<TResult> doesn't support suppressing exceptions, since there's no sensible
         // value to produce as a result in that case.
 #pragma warning disable CA2261
-        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () =>
+        await Assert.ThrowsExactlyAsync<ArgumentOutOfRangeException>(async () =>
             await task.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing)
         );
 #pragma warning restore CA2261
     }
 
-    [Fact]
+    [Test]
     public async Task ConfigureAwait_Result_Options_Invalid_Test()
     {
         // Arrange
         var task = Task.FromResult(42);
 
         // Act & assert
-        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () =>
+        await Assert.ThrowsExactlyAsync<ArgumentOutOfRangeException>(async () =>
             await task.ConfigureAwait((ConfigureAwaitOptions)64)
         );
     }

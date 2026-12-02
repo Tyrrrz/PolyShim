@@ -1,13 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net90;
 
 public class EnumerableExtensionsTests
 {
-    [Fact]
+    [Test]
     public void AggregateBy_Test()
     {
         // Arrange
@@ -30,7 +29,7 @@ public class EnumerableExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void CountBy_Test()
     {
         // Arrange
@@ -53,7 +52,7 @@ public class EnumerableExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void Index_Test()
     {
         // Arrange

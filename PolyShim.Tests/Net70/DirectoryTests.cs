@@ -1,19 +1,17 @@
-using System;
 using System.IO;
 using System.Runtime.Versioning;
 using AwesomeAssertions;
-using Xunit;
+using TUnit.Core.Enums;
 
 namespace PolyShim.Tests.Net70;
 
 public class DirectoryTests
 {
-    [SkippableFact]
+    [Test]
+    [ExcludeOn(OS.Windows)]
     [UnsupportedOSPlatform("windows")]
     public void CreateDirectory_UnixFileMode_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
-
         // Arrange
         var tempDirPath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
 
@@ -37,7 +35,7 @@ public class DirectoryTests
         }
     }
 
-    [Fact]
+    [Test]
     public void CreateTempSubdirectory_Test()
     {
         // Act
@@ -58,7 +56,7 @@ public class DirectoryTests
         }
     }
 
-    [Fact]
+    [Test]
     public void CreateTempSubdirectory_Prefix_Test()
     {
         // Arrange

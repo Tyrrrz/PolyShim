@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore30;
 
 public class IndexTests
 {
-    [Fact]
+    [Test]
     public void Indexer_Test()
     {
         // Arrange
@@ -17,7 +16,7 @@ public class IndexTests
         array[^2].Should().Be(4);
     }
 
-    [Fact]
+    [Test]
     public void Equals_Test()
     {
         // Arrange
@@ -33,7 +32,7 @@ public class IndexTests
         a.Equals(null).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void GetHashCode_Test()
     {
         // Arrange
@@ -46,7 +45,7 @@ public class IndexTests
         a.GetHashCode().Should().NotBe(c.GetHashCode());
     }
 
-    [Fact]
+    [Test]
     public void ToString_Test()
     {
         // Act & Assert
@@ -56,7 +55,7 @@ public class IndexTests
         new Index(0, fromEnd: true).ToString().Should().Be("^0");
     }
 
-    [Fact]
+    [Test]
     public void Start_Test()
     {
         // Act
@@ -69,7 +68,7 @@ public class IndexTests
         start.Equals(new Index(0)).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void End_Test()
     {
         // Act

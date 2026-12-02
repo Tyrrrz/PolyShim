@@ -1,13 +1,12 @@
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net80;
 
 public class CancellationTokenSourceTests
 {
-    [Fact]
+    [Test]
     public async Task CancelAsync_Test()
     {
         // Arrange

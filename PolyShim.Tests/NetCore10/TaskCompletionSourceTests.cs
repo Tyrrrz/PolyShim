@@ -2,13 +2,12 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.NetCore10;
 
 public class TaskCompletionSourceTests
 {
-    [Fact]
+    [Test]
     public async Task TrySetCanceled_Test()
     {
         // Arrange
@@ -17,18 +16,16 @@ public class TaskCompletionSourceTests
 
         // Act
         var result = tcs.TrySetCanceled(cancellationToken);
-        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
-            await tcs.Task
-        );
+        var ex = await Assert.ThrowsAsync<OperationCanceledException>(async () => await tcs.Task);
 
         // Assert
         result.Should().BeTrue();
         tcs.Task.IsCanceled.Should().BeTrue();
-        ex.CancellationToken.Should().Be(cancellationToken);
+        ex!.CancellationToken.Should().Be(cancellationToken);
         ex.CancellationToken.IsCancellationRequested.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void TrySetCanceled_AlreadyCompleted_Test()
     {
         // Arrange

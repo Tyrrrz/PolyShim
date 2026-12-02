@@ -3,13 +3,12 @@ using System.IO;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PolyShim.Tests.Utils.Extensions;
-using Xunit;
 
 namespace PolyShim.Tests.Net90;
 
 public class FileTests
 {
-    [Fact]
+    [Test]
     public void AppendAllBytes_Array_Test()
     {
         // Arrange
@@ -32,7 +31,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public void AppendAllBytes_Span_Test()
     {
         // Arrange
@@ -56,7 +55,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task AppendAllBytesAsync_Array_Test()
     {
         // Arrange
@@ -79,7 +78,7 @@ public class FileTests
         }
     }
 
-    [Fact]
+    [Test]
     public async Task AppendAllBytesAsync_Memory_Test()
     {
         // Arrange

@@ -1,7 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PolyShim.Tests.Net70;
 
@@ -11,7 +10,7 @@ public class StringSyntaxAttributeTests
     private static Regex CreateRegex([StringSyntax(StringSyntaxAttribute.Regex)] string pattern) =>
         new(pattern);
 
-    [Fact]
+    [Test]
     public void Initialization_Test()
     {
         // Act
