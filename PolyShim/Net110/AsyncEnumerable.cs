@@ -1,5 +1,5 @@
 #if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#if FEATURE_TASK && !FEATURE_ASYNC_LINQ
+#if FEATURE_TASK
 #nullable enable
 #pragma warning disable CS0436
 

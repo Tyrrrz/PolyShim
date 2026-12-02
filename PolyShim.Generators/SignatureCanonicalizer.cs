@@ -3,7 +3,7 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace PolyShim.Generator;
+namespace PolyShim.Generators;
 
 // Renders parameter lists from both syntax (polyfill declaration) and symbols (existing API)
 // into the same canonical form, so that they can be compared by simple string equality.

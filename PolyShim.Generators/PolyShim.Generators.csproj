@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="GeneratedSources.props" />
-
+  <PropertyGroup>
+    <AssemblyName>PolyShim.Generators</AssemblyName>
+  </PropertyGroup>
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <IsPackable>false</IsPackable>
     <IsRoslynComponent>true</IsRoslynComponent>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
-    <NoWarn>$(NoWarn);NU1701</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,14 +23,12 @@
     <PackageReference Include="CSharpier.MsBuild" PrivateAssets="all" />
   </ItemGroup>
 
-  <!-- Embed sources under their path relative to PolyShim/, which is used for the hint names -->
-  <Target Name="EmbedPolyfillSources" BeforeTargets="AssignTargetPaths">
-    <ItemGroup>
-      <EmbeddedResource
-        Include="$(MSBuildThisFileDirectory)../PolyShim/%(PolyShimGeneratedSource.Identity)"
-        LogicalName="%(PolyShimGeneratedSource.Identity)"
-        Visible="false"
-      />
-    </ItemGroup>
-  </Target>
+  <ItemGroup>
+    <EmbeddedResource
+      Include="$(MSBuildThisFileDirectory)../PolyShim/**/*.cs"
+      Exclude="$(MSBuildThisFileDirectory)../PolyShim/**/obj/**/*.cs;$(MSBuildThisFileDirectory)../PolyShim/**/bin/**/*.cs"
+      LogicalName="%(RecursiveDir)%(Filename)%(Extension)"
+      Visible="false"
+    />
+  </ItemGroup>
 </Project>

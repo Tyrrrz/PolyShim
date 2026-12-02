@@ -1,12 +1,12 @@
 #if (NETCOREAPP && !NET8_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-// Task is not available on all target frameworks within this TFM range without a NuGet package reference
+// Task is not available on all target frameworks within this TFM range.
 #if FEATURE_TASK
 #nullable enable
 #pragma warning disable CS0436
 
 using System;
 #if NET40
-// Microsoft.Bcl.Async exposes ConfiguredTaskAwaitable in a different namespace on net40.
+// ConfiguredTaskAwaitable is in this namespace on .NET Framework 4.0.
 using Microsoft.Runtime.CompilerServices;
 #else
 using System.Runtime.CompilerServices;

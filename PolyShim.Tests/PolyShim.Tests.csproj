@@ -1,15 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Include polyfill props and targets -->
-  <Import Project="../PolyShim/PolyShim.props" />
-  <Import Project="../PolyShim/PolyShim.targets" />
-  <Import Project="../PolyShim.Generator/GeneratedSources.props" />
-
   <PropertyGroup>
     <TargetFrameworks>net6.0;net7.0;net8.0;net10.0;net11.0</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::IsOsPlatform('Windows'))"
       >$(TargetFrameworks);net472</TargetFrameworks>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -38,17 +34,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile
-      Include="../PolyShim/**/*.cs"
-      Exclude="**/obj/**/*;@(PolyShimGeneratedSource->'../PolyShim/%(Identity)')"
-      Visible="false"
-    />
-  </ItemGroup>
-
-  <!-- Polyfills listed in GeneratedSources.props are provided by the source generator -->
-  <ItemGroup>
     <ProjectReference
-      Include="../PolyShim.Generator/PolyShim.Generator.csproj"
+      Include="../PolyShim.Generators/PolyShim.Generators.csproj"
       OutputItemType="Analyzer"
       ReferenceOutputAssembly="false"
       SetTargetFramework="TargetFramework=netstandard2.0"

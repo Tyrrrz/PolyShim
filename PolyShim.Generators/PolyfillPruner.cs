@@ -6,7 +6,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
-namespace PolyShim.Generator;
+namespace PolyShim.Generators;
 
 // Removes declarations from a polyfill source file if the API they polyfill is already
 // available in the compilation. The target API is inferred from the declaration itself:
@@ -40,32 +40,21 @@ internal static class PolyfillPruner
         ["object"] = "Object",
     };
 
-    public static string? Prune(SyntaxTree tree, Compilation compilation)
+    public static string? Prune(
+        SyntaxTree tree,
+        Compilation compilation,
+        Compilation sourceCompilation
+    )
     {
-        var sourceTree = tree;
-        if (!compilation.ContainsSyntaxTree(tree))
-        {
-            var parseOptions = compilation
-                .SyntaxTrees.Select(t => t.Options)
-                .OfType<CSharpParseOptions>()
-                .FirstOrDefault()
-                ?? (CSharpParseOptions)tree.Options;
-            sourceTree = CSharpSyntaxTree.ParseText(tree.GetText(), parseOptions, tree.FilePath);
-        }
-
-        var root = (CompilationUnitSyntax)sourceTree.GetRoot();
-
-        var sourceCompilation = compilation.ContainsSyntaxTree(sourceTree)
-            ? compilation
-            : compilation.AddSyntaxTrees(sourceTree);
-        var walker = new Walker(compilation, sourceCompilation.GetSemanticModel(sourceTree));
+        var root = (CompilationUnitSyntax)tree.GetRoot();
+        var walker = new Walker(compilation, sourceCompilation.GetSemanticModel(tree));
         walker.VisitMembers(
             root.Members,
             "",
             root.Usings.Select(Walker.GetUsedNamespace).OfType<string>().ToList()
         );
 
-        return walker.Apply(sourceTree);
+        return walker.Apply(tree);
     }
 
     private sealed class Walker(Compilation compilation, SemanticModel semanticModel)

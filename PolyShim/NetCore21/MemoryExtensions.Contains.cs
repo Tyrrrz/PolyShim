@@ -7,9 +7,8 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace System;
 
-// These polyfills are provided separately because System.Memory package (which provides Span<T> and
-// ReadOnlySpan<T> for older frameworks) does not include the Contains(T) method. This method was added
-// to the BCL in .NET Core 2.1 / .NET Standard 2.1, but the System.Memory NuGet package doesn't backport it.
+// The Contains(T) overload is part of the BCL starting with .NET Core 2.1 / .NET Standard 2.1.
+// Span<T> can be available on older targets without this member.
 #if !POLYSHIM_INCLUDE_COVERAGE
 [ExcludeFromCodeCoverage]
 #endif
