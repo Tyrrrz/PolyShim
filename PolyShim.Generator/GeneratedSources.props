@@ -9,6 +9,5 @@
     <PolyShimGeneratedSource Include="NetCore20/Queue.cs" />
     <PolyShimGeneratedSource Include="NetCore30/Index.cs" />
     <PolyShimGeneratedSource Include="NetCore30/Range.cs" />
-    <PolyShimGeneratedSource Include="NetCore30/RuntimeHelpers.cs" />
   </ItemGroup>
 </Project>
