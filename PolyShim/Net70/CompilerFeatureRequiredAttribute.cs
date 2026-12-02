@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Runtime.CompilerServices;
@@ -23,4 +20,3 @@ internal partial class CompilerFeatureRequiredAttribute
 
     public const string RequiredMembers = nameof(RequiredMembers);
 }
-#endif

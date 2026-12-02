@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP2_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
-#nullable enable
-
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
@@ -20,4 +17,3 @@ internal static class MemberPolyfills_NetCore20_KeyValuePair
         }
     }
 }
-#endif

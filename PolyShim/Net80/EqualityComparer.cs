@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET8_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -28,4 +25,3 @@ internal static class MemberPolyfills_Net80_EqualityComparer
         ) => new DelegateEqualityComparer<T>(equals, getHashCode);
     }
 }
-#endif

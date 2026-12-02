@@ -1,6 +1,5 @@
 #if !FEATURE_ASYNCINTERFACES
 #if FEATURE_TASK
-#nullable enable
 
 using System.Threading;
 

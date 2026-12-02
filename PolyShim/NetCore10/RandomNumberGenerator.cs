@@ -1,6 +1,3 @@
-#if NETSTANDARD && !NETSTANDARD1_3_OR_GREATER
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Security.Cryptography;
@@ -33,4 +30,3 @@ file class RandomWrapper : RandomNumberGenerator
 
     public override void GetBytes(byte[] data) => _random.NextBytes(data);
 }
-#endif

@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 #if !POLYSHIM_INCLUDE_COVERAGE
@@ -21,4 +18,3 @@ internal static class MemberPolyfills_Net110_StringSyntaxAttribute
         public static string VisualBasic => "Visual Basic";
     }
 }
-#endif

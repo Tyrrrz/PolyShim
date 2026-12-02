@@ -1,6 +1,3 @@
-#if NETSTANDARD && !NETSTANDARD1_3_OR_GREATER
-#nullable enable
-
 using System.Buffers;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
@@ -59,4 +56,3 @@ internal abstract class HashAlgorithm : IDisposable
         GC.SuppressFinalize(this);
     }
 }
-#endif

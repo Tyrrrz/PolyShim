@@ -1,7 +1,5 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 // Process is not available on all target frameworks within this TFM range without a NuGet package reference
 #if FEATURE_PROCESS
-#nullable enable
 
 using System;
 using System.Buffers;
@@ -116,16 +114,14 @@ internal static class MemberPolyfills_Net110_Process
     {
         var startInfo = CreateStartInfo(fileName, arguments, true);
 
-        using var process =
-            Process.Start(startInfo)
+        using var process = Process.Start(startInfo)
             ?? throw new InvalidOperationException("The process could not be started.");
 
         try
         {
             // The streams must be drained, otherwise the process may block on a full pipe buffer
-            await foreach (
-                var _ in process.ReadBytesAsync(cancellationToken).ConfigureAwait(false)
-            ) { }
+            await foreach (var _ in process.ReadBytesAsync(cancellationToken).ConfigureAwait(false))
+            { }
         }
         // The process is killed below unless it has already exited
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { }
@@ -497,8 +493,18 @@ internal static class MemberPolyfills_Net110_Process
             var errorBuffer = new byte[BufferSize];
 
             // The pending reads, which are null once the respective stream has ended
-            var outputRead = standardOutput.ReadAsync(outputBuffer, 0, outputBuffer.Length, cancellationToken);
-            var errorRead = standardError.ReadAsync(errorBuffer, 0, errorBuffer.Length, cancellationToken);
+            var outputRead = standardOutput.ReadAsync(
+                outputBuffer,
+                0,
+                outputBuffer.Length,
+                cancellationToken
+            );
+            var errorRead = standardError.ReadAsync(
+                errorBuffer,
+                0,
+                errorBuffer.Length,
+                cancellationToken
+            );
 
             while (outputRead is not null || errorRead is not null)
             {
@@ -528,7 +534,12 @@ internal static class MemberPolyfills_Net110_Process
 
                     // Keep reading until the stream ends (zero bytes)
                     if (bytesRead > 0)
-                        errorRead = standardError.ReadAsync(errorBuffer, 0, errorBuffer.Length, cancellationToken);
+                        errorRead = standardError.ReadAsync(
+                            errorBuffer,
+                            0,
+                            errorBuffer.Length,
+                            cancellationToken
+                        );
                 }
                 else
                 {
@@ -538,7 +549,12 @@ internal static class MemberPolyfills_Net110_Process
                     yield return (new ArraySegment<byte>(outputBuffer, 0, bytesRead), false);
 
                     if (bytesRead > 0)
-                        outputRead = standardOutput.ReadAsync(outputBuffer, 0, outputBuffer.Length, cancellationToken);
+                        outputRead = standardOutput.ReadAsync(
+                            outputBuffer,
+                            0,
+                            outputBuffer.Length,
+                            cancellationToken
+                        );
                 }
             }
         }
@@ -784,8 +800,7 @@ internal static class MemberPolyfills_Net110_Process
                 );
             }
 
-            using var process =
-                Process.Start(startInfo)
+            using var process = Process.Start(startInfo)
                 ?? throw new InvalidOperationException("The process could not be started.");
 
             return await process
@@ -815,22 +830,21 @@ internal static class MemberPolyfills_Net110_Process
         {
             ArgumentNullException.ThrowIfNull(startInfo);
 
-        if (startInfo.UseShellExecute)
-        {
-            throw new InvalidOperationException(
-                "RunAndCaptureTextAsync does not support UseShellExecute. Set UseShellExecute to false."
-            );
-        }
+            if (startInfo.UseShellExecute)
+            {
+                throw new InvalidOperationException(
+                    "RunAndCaptureTextAsync does not support UseShellExecute. Set UseShellExecute to false."
+                );
+            }
 
-        if (!startInfo.RedirectStandardOutput || !startInfo.RedirectStandardError)
-        {
-            throw new InvalidOperationException(
-                "RunAndCaptureTextAsync requires both RedirectStandardOutput and RedirectStandardError to be set to true."
-            );
-        }
+            if (!startInfo.RedirectStandardOutput || !startInfo.RedirectStandardError)
+            {
+                throw new InvalidOperationException(
+                    "RunAndCaptureTextAsync requires both RedirectStandardOutput and RedirectStandardError to be set to true."
+                );
+            }
 
-            using var process =
-                Process.Start(startInfo)
+            using var process = Process.Start(startInfo)
                 ?? throw new InvalidOperationException("The process could not be started.");
 
             var processId = process.Id;
@@ -907,5 +921,4 @@ internal static class MemberPolyfills_Net110_Process
         }
     }
 }
-#endif
 #endif

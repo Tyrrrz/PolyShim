@@ -1,5 +1,4 @@
 #if !FEATURE_MEMORY
-#nullable enable
 using System.Diagnostics.CodeAnalysis;
 
 namespace System;

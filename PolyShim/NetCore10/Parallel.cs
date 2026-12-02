@@ -1,6 +1,3 @@
-#if (NETFRAMEWORK && !NET40_OR_GREATER) || (NETSTANDARD && !NETSTANDARD2_0_OR_GREATER)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Threading.Tasks;
@@ -10,4 +7,3 @@ namespace System.Threading.Tasks;
 [ExcludeFromCodeCoverage]
 #endif
 internal static class Parallel;
-#endif

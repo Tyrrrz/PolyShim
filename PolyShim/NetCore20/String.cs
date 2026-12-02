@@ -1,12 +1,9 @@
-#if (NETCOREAPP && !NETCOREAPP2_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
-#nullable enable
-
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using System.Diagnostics.CodeAnalysis;
 
 #if !POLYSHIM_INCLUDE_COVERAGE
 [ExcludeFromCodeCoverage]
@@ -159,4 +156,3 @@ internal static class MemberPolyfills_NetCore20_String
             string.Join(separator.ToString(), value, startIndex, count);
     }
 }
-#endif

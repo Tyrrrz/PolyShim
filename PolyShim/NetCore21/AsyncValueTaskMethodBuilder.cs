@@ -1,6 +1,4 @@
-#if !FEATURE_VALUETASK
 #if FEATURE_TASK
-#nullable enable
 
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
@@ -86,5 +84,4 @@ internal struct AsyncValueTaskMethodBuilder<TResult>
         where TStateMachine : IAsyncStateMachine =>
         _taskBuilder.AwaitUnsafeOnCompleted(ref awaiter, ref stateMachine);
 }
-#endif
 #endif

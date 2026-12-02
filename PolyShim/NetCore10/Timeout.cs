@@ -1,6 +1,3 @@
-#if (NETFRAMEWORK && !NET45_OR_GREATER)
-#nullable enable
-
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
@@ -16,4 +13,3 @@ internal static class MemberPolyfills_NetCore10_Timeout
         public static TimeSpan InfiniteTimeSpan => TimeSpan.FromMilliseconds(Timeout.Infinite);
     }
 }
-#endif

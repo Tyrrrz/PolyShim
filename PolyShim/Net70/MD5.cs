@@ -1,7 +1,5 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 // MD5 is not available on .NET Standard < 1.3
 #if !NETSTANDARD || NETSTANDARD1_3_OR_GREATER
-#nullable enable
 
 using System;
 using System.Diagnostics.CodeAnalysis;
@@ -43,9 +41,7 @@ internal static class MemberPolyfills_Net70_MD5
             CancellationToken cancellationToken = default
         )
         {
-            var hash = await MD5
-                .HashDataAsync(source, cancellationToken)
-                .ConfigureAwait(false);
+            var hash = await MD5.HashDataAsync(source, cancellationToken).ConfigureAwait(false);
 
             if (destination.Length < hash.Length)
                 throw new ArgumentException("Destination is too short.", nameof(destination));
@@ -56,5 +52,4 @@ internal static class MemberPolyfills_Net70_MD5
 #endif
     }
 }
-#endif
 #endif

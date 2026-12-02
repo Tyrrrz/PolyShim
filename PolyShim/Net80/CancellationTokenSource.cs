@@ -1,7 +1,5 @@
-#if (NETCOREAPP && !NET8_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 // Task is not available on all target frameworks within this TFM range without a NuGet package reference
 #if FEATURE_TASK
-#nullable enable
 
 using System.Threading;
 using System.Threading.Tasks;
@@ -29,5 +27,4 @@ internal static class MemberPolyfills_Net80_CancellationTokenSource
         }
     }
 }
-#endif
 #endif

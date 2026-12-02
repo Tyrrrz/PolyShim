@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Runtime.Versioning;
@@ -40,4 +37,3 @@ internal class ObsoletedOSPlatformAttribute(string platformName, string? message
 
     public string? Url { get; init; }
 }
-#endif

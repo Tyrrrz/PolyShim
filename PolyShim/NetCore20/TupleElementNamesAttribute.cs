@@ -1,6 +1,3 @@
-#if !FEATURE_VALUETUPLE
-#nullable enable
-
 namespace System.Runtime.CompilerServices;
 
 using System.Diagnostics.CodeAnalysis;
@@ -22,4 +19,3 @@ internal class TupleElementNamesAttribute(string[] transformNames) : Attribute
 {
     public string[] TransformNames { get; } = transformNames;
 }
-#endif

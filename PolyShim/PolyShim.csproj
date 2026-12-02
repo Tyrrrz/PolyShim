@@ -1,182 +1,41 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Include polyfill props and targets -->
-  <Import Project="PolyShim.props" />
-  <Import Project="PolyShim.targets" />
-
   <PropertyGroup>
-    <!-- Target frameworks here are only used to verify source compatibility with different API levels -->
-    <TargetFrameworks>
-      netstandard1.0;netstandard1.1;netstandard1.6;netstandard2.0;netstandard2.1;
-      netcoreapp1.1;netcoreapp2.2;netcoreapp3.1;
-      net35;net40;net45;net461;net462;net48;
-      net5.0;net7.0;net8.0
-    </TargetFrameworks>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
     <IsPackable>true</IsPackable>
-    <IsTrimmable
-      Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net6.0'))"
-      >true</IsTrimmable>
-    <IsAotCompatible
-      Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net7.0'))"
-      >true</IsAotCompatible>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
-    <NuGetAudit>false</NuGetAudit>
-  </PropertyGroup>
-
-  <PropertyGroup>
     <PackageIcon>favicon.png</PackageIcon>
     <NoPackageAnalysis>true</NoPackageAnalysis>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <DevelopmentDependency>true</DevelopmentDependency>
+    <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="PolyShim.props" Pack="true" PackagePath="build" />
-    <Content Include="PolyShim.targets" Pack="true" PackagePath="build" />
-    <Content
-      Include="**/*.cs"
-      Pack="true"
-      PackagePath="contentFiles/cs/any/PolyShim"
-      Visible="false"
-      BuildAction="compile"
-    />
-    <Content
-      Include="**/*.cs"
-      Pack="true"
-      PackagePath="content/PolyShim"
-      Visible="false"
-      BuildAction="compile"
-    />
+    <Compile Remove="**/*.cs" />
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="PolyShim.props" Pack="true" PackagePath="buildTransitive" />
     <None Include="../favicon.png" Pack="true" PackagePath="" Visible="false" />
+    <None
+      Include="../PolyShim.Generators/bin/$(Configuration)/netstandard2.0/PolyShim.Generators.dll"
+      Pack="true"
+      PackagePath="analyzers/dotnet/cs"
+      Visible="false"
+    />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference
+      Include="../PolyShim.Generators/PolyShim.Generators.csproj"
+      ReferenceOutputAssembly="false"
+      SetTargetFramework="TargetFramework=netstandard2.0"
+      PrivateAssets="all"
+    />
     <PackageReference Include="CSharpier.MsBuild" PrivateAssets="all" />
   </ItemGroup>
 
-  <!-- Import official compatibility packages for metadata references -->
-  <ItemGroup>
-    <PackageReference
-      Include="Microsoft.Bcl.AsyncInterfaces"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard' AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0'))"
-    />
-    <PackageReference
-      Include="Microsoft.Bcl.AsyncInterfaces"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0')) AND $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '3.0'))"
-    />
-    <PackageReference
-      Include="Microsoft.Bcl.AsyncInterfaces"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '4.6.1'))"
-    />
-    <PackageReference
-      Include="System.Management"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard' AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0'))"
-    />
-    <PackageReference
-      Include="System.Management"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0')) AND $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '5.0'))"
-    />
-    <PackageReference
-      Include="System.Memory"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard' AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '1.1')) AND $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '2.1'))"
-    />
-    <PackageReference
-      Include="System.Memory"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' AND $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '2.1'))"
-    />
-    <PackageReference
-      Include="System.Memory"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '4.6.1'))"
-    />
-    <PackageReference
-      Include="System.ValueTuple"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard' AND $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '2.0'))"
-    />
-    <PackageReference
-      Include="System.ValueTuple"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' AND $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '2.0'))"
-    />
-    <PackageReference
-      Include="System.ValueTuple"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '4.6.1'))"
-    />
-    <PackageReference
-      Include="System.Threading.Tasks.Extensions"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard' AND $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '2.0'))"
-    />
-    <PackageReference
-      Include="System.Threading.Tasks.Extensions"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' AND $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '2.1'))"
-    />
-    <PackageReference
-      Include="System.Threading.Tasks.Extensions"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '4.6.1'))"
-    />
-    <PackageReference
-      Include="Microsoft.Bcl.Async"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' AND $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '4.0'))"
-    />
-    <PackageReference
-      Include="Microsoft.Bcl.Memory"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' AND $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '4.6.2'))"
-    />
-    <PackageReference
-      Include="Microsoft.Net.Http"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' AND $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '4.0'))"
-    />
-    <PackageReference
-      Include="Microsoft.Bcl.TimeProvider"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard' AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0'))"
-    />
-    <PackageReference
-      Include="Microsoft.Bcl.TimeProvider"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '2.0')) AND $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '8.0'))"
-    />
-    <PackageReference
-      Include="Microsoft.Bcl.TimeProvider"
-      PrivateAssets="all"
-      Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' AND $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '4.6.2'))"
-    />
-  </ItemGroup>
-
-  <!-- Import common .NET Framework libraries for metadata references -->
-  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'">
-    <Reference Include="System.Management" />
-    <Reference
-      Include="System.Net.Http"
-      Condition="$([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '4.5'))"
-    />
-  </ItemGroup>
-
-  <!-- Generate the list of polyfill signatures -->
-  <!-- (condition added to run it once per build, not per TFM) -->
-  <Target
-    Name="ListSignatures"
-    AfterTargets="AfterBuild"
-    Condition="'$(TargetFramework)' == 'netstandard2.0'"
-  >
+  <Target Name="ListSignatures" AfterTargets="AfterBuild">
     <Exec Command="dotnet run --file &quot;$(MSBuildThisFileDirectory)../GenerateSignatures.csx&quot;" />
   </Target>
 </Project>

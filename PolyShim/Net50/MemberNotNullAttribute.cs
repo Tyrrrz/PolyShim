@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 namespace System.Diagnostics.CodeAnalysis;
 
 // https://learn.microsoft.com/dotnet/api/system.diagnostics.codeanalysis.membernotnullattribute
@@ -12,4 +9,3 @@ internal class MemberNotNullAttribute(params string[] members) : Attribute
 {
     public string[] Members { get; } = members;
 }
-#endif

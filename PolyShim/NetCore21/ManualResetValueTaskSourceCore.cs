@@ -1,7 +1,4 @@
-// System.Threading.Tasks.Extensions compatibility package does NOT provide this type, so no FEATURE_VALUETASK* guards
-#if (NETCOREAPP && !NETCOREAPP2_1_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
 #if FEATURE_TASK
-#nullable enable
 
 using System.Diagnostics.CodeAnalysis;
 
@@ -109,5 +106,4 @@ internal struct ManualResetValueTaskSourceCore<TResult>
             );
     }
 }
-#endif
 #endif

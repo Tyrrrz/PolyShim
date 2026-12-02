@@ -1,6 +1,3 @@
-#if (NETFRAMEWORK && !NET40_OR_GREATER)
-#nullable enable
-
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
@@ -141,4 +138,3 @@ internal sealed class BlockingCollection<T> : IDisposable
 
     public void Dispose() { }
 }
-#endif

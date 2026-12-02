@@ -1,7 +1,5 @@
-#if NETFRAMEWORK && !NET45_OR_GREATER
 // Task is not available on all target frameworks within this TFM range without a NuGet package reference
 #if FEATURE_TASK
-#nullable enable
 
 using System;
 using System.Threading;
@@ -91,5 +89,4 @@ internal static class MemberPolyfills_NetCore10_SemaphoreSlim
             );
     }
 }
-#endif
 #endif

@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -21,4 +18,3 @@ internal static class MemberPolyfills_Net50_Dictionary
         public int EnsureCapacity(int capacity) => Math.Max(capacity, dictionary.Count);
     }
 }
-#endif

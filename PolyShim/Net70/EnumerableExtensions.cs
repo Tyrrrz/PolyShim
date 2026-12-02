@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
@@ -29,4 +26,3 @@ internal static class MemberPolyfills_Net70_EnumerableExtensions
             source.OrderDescending(Comparer<T>.Default);
     }
 }
-#endif

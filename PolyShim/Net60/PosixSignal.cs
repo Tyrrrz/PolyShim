@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET6_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 namespace System.Runtime.InteropServices;
 
 // https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.posixsignal
@@ -17,4 +14,3 @@ internal enum PosixSignal
     SIGTTOU = -9,
     SIGTSTP = -10,
 }
-#endif

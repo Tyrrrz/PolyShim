@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP2_1_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
-#nullable enable
-
 using System;
 using System.Diagnostics.CodeAnalysis;
 
@@ -22,4 +19,3 @@ internal static class MemberPolyfills_NetCore21_Convert
         }
     }
 }
-#endif

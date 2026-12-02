@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET9_0_OR_GREATER) || (NETSTANDARD) || (NETFRAMEWORK)
-#nullable enable
-
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
@@ -38,5 +35,4 @@ internal sealed class ReadOnlySet<T> : IReadOnlySet<T>
 
     public bool SetEquals(IEnumerable<T> other) => _set.SetEquals(other);
 }
-#endif
 #endif

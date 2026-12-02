@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 namespace System.IO;
 
 // https://learn.microsoft.com/dotnet/api/system.io.unixfilemode
@@ -21,5 +18,3 @@ internal enum UnixFileMode
     SetGroup = 1024,
     SetUser = 2048,
 }
-
-#endif

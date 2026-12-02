@@ -1,6 +1,4 @@
-#if (NETCOREAPP && !NETCOREAPP3_0_OR_GREATER) || (NET35_OR_GREATER) || (NETSTANDARD)
 #if FEATURE_PROCESS
-#nullable enable
 
 using System;
 using System.Diagnostics;
@@ -65,5 +63,4 @@ internal static class MemberPolyfills_NetCore30_Process
 #endif
     }
 }
-#endif
 #endif

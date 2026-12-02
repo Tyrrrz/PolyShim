@@ -1,6 +1,4 @@
 #if FEATURE_JSON
-#if (NETCOREAPP && !NET10_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
 
 using System;
 using System.Diagnostics.CodeAnalysis;
@@ -41,5 +39,4 @@ internal static class MemberPolyfills_Net100_JsonElement
         }
     }
 }
-#endif
 #endif

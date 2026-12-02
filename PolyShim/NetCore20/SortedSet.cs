@@ -1,7 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP2_0_OR_GREATER) || (NETFRAMEWORK && !NET472_OR_GREATER) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
-#if !NETFRAMEWORK || NET40_OR_GREATER
-#nullable enable
-
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
@@ -32,5 +28,3 @@ internal static class MemberPolyfills_NetCore20_SortedSet
         }
     }
 }
-#endif
-#endif

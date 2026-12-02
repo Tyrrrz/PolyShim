@@ -1,6 +1,4 @@
-#if !FEATURE_VALUETASK_SOURCES
 #if FEATURE_TASK
-#nullable enable
 
 namespace System.Threading.Tasks.Sources;
 
@@ -12,5 +10,4 @@ internal enum ValueTaskSourceOnCompletedFlags
     UseSchedulingContext = 1,
     FlowExecutionContext = 2,
 }
-#endif
 #endif

@@ -1,6 +1,3 @@
-#if (NETFRAMEWORK && !NET40_OR_GREATER)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Runtime.Versioning;
@@ -16,4 +13,3 @@ internal class TargetFrameworkAttribute(string frameworkName) : Attribute
 
     public string? FrameworkDisplayName { get; set; }
 }
-#endif

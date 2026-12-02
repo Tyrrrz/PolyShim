@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Runtime.InteropServices;
@@ -25,4 +22,3 @@ internal class LibraryImportAttribute(string libraryName) : Attribute
 
     public Type? StringMarshallingCustomType { get; init; }
 }
-#endif

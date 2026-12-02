@@ -1,6 +1,4 @@
 #if FEATURE_PROCESS
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
 
 using System;
 using System.Diagnostics;
@@ -24,5 +22,4 @@ internal static class MemberPolyfills_Net70_Process
         }
     }
 }
-#endif
 #endif

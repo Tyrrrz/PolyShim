@@ -1,7 +1,5 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 // ProcessTextOutput is a part of the System.Diagnostics.Process assembly
 #if FEATURE_PROCESS
-#nullable enable
 
 using System.Diagnostics.CodeAnalysis;
 
@@ -29,5 +27,4 @@ internal sealed class ProcessTextOutput(
 
     public int ProcessId { get; } = processId;
 }
-#endif
 #endif

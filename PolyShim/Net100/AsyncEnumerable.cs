@@ -1,6 +1,4 @@
-#if (NETCOREAPP && !NET10_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#if FEATURE_TASK && !FEATURE_ASYNC_LINQ
-#nullable enable
+#if FEATURE_TASK
 
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -2768,5 +2766,4 @@ internal static class AsyncEnumerable
         }
     }
 }
-#endif
 #endif

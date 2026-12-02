@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 namespace System.Diagnostics.CodeAnalysis;
 
 // https://learn.microsoft.com/dotnet/api/system.diagnostics.codeanalysis.dynamicallyaccessedmembertypes
@@ -24,4 +21,3 @@ internal enum DynamicallyAccessedMemberTypes
     NonPublicEvents = 4096,
     Interfaces = 8192,
 }
-#endif

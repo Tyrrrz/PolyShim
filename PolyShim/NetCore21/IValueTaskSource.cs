@@ -1,6 +1,4 @@
-#if !FEATURE_VALUETASK_SOURCES
 #if FEATURE_TASK
-#nullable enable
 
 namespace System.Threading.Tasks.Sources;
 
@@ -33,5 +31,4 @@ internal interface IValueTaskSource<out TResult>
 
     TResult GetResult(short token);
 }
-#endif
 #endif

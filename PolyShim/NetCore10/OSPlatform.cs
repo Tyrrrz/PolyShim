@@ -1,6 +1,3 @@
-#if !FEATURE_RUNTIMEINFORMATION
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Runtime.InteropServices;
@@ -36,4 +33,3 @@ internal partial struct OSPlatform
 
     public static OSPlatform Windows { get; } = new("Windows");
 }
-#endif

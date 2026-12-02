@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 namespace System.Runtime.InteropServices;
 
 // https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.stringmarshalling
@@ -10,4 +7,3 @@ internal enum StringMarshalling
     Utf8,
     Utf16,
 }
-#endif

@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP3_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System;
 using System.Diagnostics.CodeAnalysis;
 
@@ -15,4 +12,3 @@ internal static class MemberPolyfills_NetCore30_Math
         public static double Log2(double x) => Math.Log(x, 2);
     }
 }
-#endif

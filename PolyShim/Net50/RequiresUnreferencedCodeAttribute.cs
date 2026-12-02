@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 namespace System.Diagnostics.CodeAnalysis;
 
 // https://learn.microsoft.com/dotnet/api/system.diagnostics.codeanalysis.requiresunreferencedcodeattribute
@@ -17,4 +14,3 @@ internal class RequiresUnreferencedCodeAttribute(string message) : Attribute
 
     public string? Url { get; init; }
 }
-#endif

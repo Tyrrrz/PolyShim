@@ -1,10 +1,7 @@
-#if (NETCOREAPP && !NETCOREAPP3_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Diagnostics.CodeAnalysis;
 
 file static class PathEx
 {
@@ -78,4 +75,3 @@ internal static class MemberPolyfills_NetCore30_Path
         }
     }
 }
-#endif

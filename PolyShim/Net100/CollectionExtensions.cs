@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET10_0_OR_GREATER) || (NETSTANDARD) || (NETFRAMEWORK)
-#nullable enable
-
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
@@ -19,4 +16,3 @@ internal static class MemberPolyfills_Net100_CollectionExtensions
     }
 #endif
 }
-#endif

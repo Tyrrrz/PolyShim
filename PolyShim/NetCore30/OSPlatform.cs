@@ -1,8 +1,5 @@
-#if (NETCOREAPP && !NETCOREAPP3_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
-using System.Runtime.InteropServices;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.InteropServices;
 
 #if !POLYSHIM_INCLUDE_COVERAGE
 [ExcludeFromCodeCoverage]
@@ -15,4 +12,3 @@ internal static class MemberPolyfills_NetCore30_OSPlatform
         public static OSPlatform FreeBSD => OSPlatform.Create("FreeBSD");
     }
 }
-#endif
