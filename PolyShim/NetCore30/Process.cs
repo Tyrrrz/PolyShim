@@ -1,5 +1,4 @@
 #if FEATURE_PROCESS
-#nullable enable
 
 using System;
 using System.Diagnostics;

@@ -1,5 +1,3 @@
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 #if !POLYSHIM_INCLUDE_COVERAGE

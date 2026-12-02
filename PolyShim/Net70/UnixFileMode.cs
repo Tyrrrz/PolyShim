@@ -1,5 +1,3 @@
-#nullable enable
-
 namespace System.IO;
 
 // https://learn.microsoft.com/dotnet/api/system.io.unixfilemode

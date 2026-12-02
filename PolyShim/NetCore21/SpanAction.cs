@@ -1,5 +1,3 @@
-#nullable enable
-
 namespace System.Buffers;
 
 // https://learn.microsoft.com/dotnet/api/system.buffers.spanaction-2

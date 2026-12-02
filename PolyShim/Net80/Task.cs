@@ -1,6 +1,5 @@
 // Task is not available on all target frameworks within this TFM range.
 #if FEATURE_TASK
-#nullable enable
 
 using System;
 #if NET40

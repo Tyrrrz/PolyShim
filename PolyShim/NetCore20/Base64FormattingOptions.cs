@@ -1,5 +1,3 @@
-#nullable enable
-
 namespace System;
 
 // https://learn.microsoft.com/dotnet/api/system.base64formattingoptions

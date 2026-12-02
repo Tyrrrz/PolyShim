@@ -1,5 +1,4 @@
 #pragma warning disable CS9216
-#nullable enable
 
 namespace System.Diagnostics.CodeAnalysis;
 

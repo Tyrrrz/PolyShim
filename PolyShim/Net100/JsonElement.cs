@@ -1,5 +1,4 @@
 #if FEATURE_JSON
-#nullable enable
 
 using System;
 using System.Diagnostics.CodeAnalysis;

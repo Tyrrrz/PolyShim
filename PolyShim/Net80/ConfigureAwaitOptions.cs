@@ -1,5 +1,3 @@
-#nullable enable
-
 namespace System.Threading.Tasks;
 
 // https://learn.microsoft.com/dotnet/api/system.threading.tasks.configureawaitoptions

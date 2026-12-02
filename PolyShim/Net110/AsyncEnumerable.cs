@@ -1,5 +1,4 @@
 #if FEATURE_TASK
-#nullable enable
 
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;

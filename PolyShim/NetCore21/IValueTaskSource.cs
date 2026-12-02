@@ -1,5 +1,4 @@
 #if FEATURE_TASK
-#nullable enable
 
 namespace System.Threading.Tasks.Sources;
 

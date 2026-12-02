@@ -47,7 +47,7 @@ Make sure you use VS Code or any other [compatible IDE or tooling](https://conta
   - The generator evaluates these conditions for the consuming compilation and emits only the applicable implementation
   - Keep the scope of the condition as narrow as possible and precede it with a short explanation
 - Try to use existing polyfills where implementing others; avoid duplication as much as possible
-- Add `#nullable enable` to each source file to ensure nullability checks even if the consumer has them disabled
+- The generator enables nullable annotations and checks for every generated source
 - Always prioritize correctness over simplicity and simplicity over performance
 
 Typical skeletons:

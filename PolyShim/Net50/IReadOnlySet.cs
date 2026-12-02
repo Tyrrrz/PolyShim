@@ -1,5 +1,3 @@
-#nullable enable
-
 namespace System.Collections.Generic;
 
 #if !NETFRAMEWORK || NET45_OR_GREATER

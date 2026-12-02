@@ -1,4 +1,3 @@
-#nullable enable
 #pragma warning disable CS9216
 
 using System.Diagnostics.CodeAnalysis;

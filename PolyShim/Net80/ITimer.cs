@@ -1,5 +1,3 @@
-#nullable enable
-
 namespace System.Threading;
 
 // https://learn.microsoft.com/dotnet/api/system.threading.itimer

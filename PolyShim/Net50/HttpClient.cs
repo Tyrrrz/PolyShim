@@ -1,6 +1,5 @@
 // HttpClient is not available on all target frameworks within this TFM range without a NuGet package reference
 #if FEATURE_HTTPCLIENT
-#nullable enable
 
 using System;
 using System.IO;

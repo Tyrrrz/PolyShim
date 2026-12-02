@@ -1,6 +1,5 @@
 // ProcessExitStatus is a part of the System.Diagnostics.Process assembly
 #if FEATURE_PROCESS
-#nullable enable
 
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;

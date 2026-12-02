@@ -43,7 +43,7 @@ public sealed class PolyfillGenerator : IIncrementalGenerator
                         {
                             cancellationToken.ThrowIfCancellationRequested();
                             var tree = CSharpSyntaxTree.ParseText(
-                                source.Text,
+                                "#nullable enable\n" + source.Text,
                                 parseOptions,
                                 source.Name
                             );

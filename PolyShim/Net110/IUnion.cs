@@ -1,5 +1,3 @@
-#nullable enable
-
 namespace System.Runtime.CompilerServices;
 
 // https://learn.microsoft.com/dotnet/api/system.runtime.compilerservices.iunion

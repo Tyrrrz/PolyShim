@@ -1,4 +1,3 @@
-#nullable enable
 #pragma warning disable CS0436
 
 namespace System;

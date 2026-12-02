@@ -1,5 +1,3 @@
-#nullable enable
-
 namespace System.Runtime.CompilerServices;
 
 using System.Diagnostics.CodeAnalysis;
