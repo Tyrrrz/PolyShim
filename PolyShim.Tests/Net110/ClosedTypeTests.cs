@@ -14,7 +14,7 @@ public class ClosedTypeTests
     public void ClosedModifier_Test()
     {
         // Act
-        var shapes = new Shape[] {new Circle(), new Square()};
+        var shapes = new Shape[] { new Circle(), new Square() };
 
         // Assert
         shapes.Should().HaveCount(2);
