@@ -35,6 +35,7 @@ It's distributed as a source-only package that can be referenced without imposin
 
 - Facilitates compiler support for:
   - [Union types](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/union)
+  - [Closed types](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/closed)
   - [Nullable reference types](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/nullable-reference-types)
   - [Record types](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record)
   - [Init-only properties](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/init)
