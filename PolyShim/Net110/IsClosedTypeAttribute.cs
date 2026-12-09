@@ -10,5 +10,8 @@ namespace System.Runtime.CompilerServices;
 #if !POLYSHIM_INCLUDE_COVERAGE
 [ExcludeFromCodeCoverage]
 #endif
-internal class IsClosedTypeAttribute : Attribute;
+internal class IsClosedTypeAttribute : Attribute
+{
+    public Type[] DerivedTypes { get; set; } = [];
+}
 #endif
