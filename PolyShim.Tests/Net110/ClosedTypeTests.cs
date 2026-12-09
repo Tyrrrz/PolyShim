@@ -1,0 +1,22 @@
+using AwesomeAssertions;
+
+namespace PolyShim.Tests.Net110;
+
+public class ClosedTypeTests
+{
+    private closed class Shape;
+
+    private sealed class Circle : Shape;
+
+    private sealed class Square : Shape;
+
+    [Test]
+    public void ClosedModifier_Test()
+    {
+        // Act
+        Shape[] shapes = [new Circle(), new Square()];
+
+        // Assert
+        shapes.Should().HaveCount(2);
+    }
+}

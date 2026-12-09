@@ -570,6 +570,8 @@ ___
   - [**[interface]**](https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1) <sup><sub>.NET 5.0</sub></sup>
 - `ISet<T>`
   - [`ReadOnlySet<T> AsReadOnly()`](https://learn.microsoft.com/dotnet/api/system.collections.generic.collectionextensions.asreadonly#system-collections-generic-collectionextensions-asreadonly-1(system-collections-generic-iset((-0)))) <sup><sub>.NET 10.0</sub></sup>
+- `IsClosedTypeAttribute`
+  - [**[class]**](https://learn.microsoft.com/dotnet/api/system.runtime.compilerservices.isclosedtypeattribute) <sup><sub>.NET 11.0</sub></sup>
 - `IsExternalInit`
   - [**[class]**](https://learn.microsoft.com/dotnet/api/system.runtime.compilerservices.isexternalinit) <sup><sub>.NET 5.0</sub></sup>
 - `ITimer`
