@@ -1,7 +1,5 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 // ProcessOutputLine is a part of the System.Diagnostics.Process assembly
 #if FEATURE_PROCESS
-#nullable enable
 
 using System.Diagnostics.CodeAnalysis;
 
@@ -19,5 +17,4 @@ internal readonly struct ProcessOutputLine(string content, bool standardError)
 
     public override string ToString() => Content ?? string.Empty;
 }
-#endif
 #endif

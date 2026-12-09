@@ -1,6 +1,3 @@
-#if !FEATURE_INDEXRANGE
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System;
@@ -56,4 +53,3 @@ internal readonly struct Index(int value) : IEquatable<Index>
 
     public static implicit operator Index(int value) => FromStart(value);
 }
-#endif

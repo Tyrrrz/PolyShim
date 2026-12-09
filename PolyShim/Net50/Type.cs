@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System;
 using System.Diagnostics.CodeAnalysis;
 
@@ -15,4 +12,3 @@ internal static class MemberPolyfills_Net50_Type
         public bool IsAssignableTo(Type? otherType) => otherType?.IsAssignableFrom(type) == true;
     }
 }
-#endif

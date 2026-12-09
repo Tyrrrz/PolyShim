@@ -1,5 +1,3 @@
-#if (NETFRAMEWORK && !NET45_OR_GREATER) || (NETSTANDARD && !NETSTANDARD1_1_OR_GREATER)
-#nullable enable
 #pragma warning disable CS0436
 
 namespace System;
@@ -9,4 +7,3 @@ internal interface IProgress<in T>
 {
     void Report(T value);
 }
-#endif

@@ -1,7 +1,5 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 // HttpClient is not available on all target frameworks within this TFM range without a NuGet package reference
 #if FEATURE_HTTPCLIENT
-#nullable enable
 
 using System.IO;
 using System.Net;
@@ -27,7 +25,9 @@ internal static class MemberPolyfills_Net50_HttpContent
         }
 
         // https://learn.microsoft.com/dotnet/api/system.net.http.httpcontent.readasbytearrayasync#system-net-http-httpcontent-readasbytearrayasync(system-threading-cancellationtoken)
-        public async Task<byte[]> ReadAsByteArrayAsync(CancellationToken cancellationToken = default)
+        public async Task<byte[]> ReadAsByteArrayAsync(
+            CancellationToken cancellationToken = default
+        )
         {
             cancellationToken.ThrowIfCancellationRequested();
             return await httpContent.ReadAsByteArrayAsync().ConfigureAwait(false);
@@ -60,5 +60,4 @@ internal static class MemberPolyfills_Net50_HttpContent
     }
 #endif
 }
-#endif
 #endif

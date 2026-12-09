@@ -1,6 +1,4 @@
-#if !FEATURE_VALUETASK
 #if FEATURE_TASK
-#nullable enable
 
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
@@ -208,5 +206,4 @@ internal readonly struct ValueTask<TResult>(Task<TResult> task) : IEquatable<Val
     public static bool operator !=(ValueTask<TResult> left, ValueTask<TResult> right) =>
         !left.Equals(right);
 }
-#endif
 #endif

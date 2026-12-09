@@ -1,6 +1,3 @@
-#if !FEATURE_INDEXRANGE
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System;
@@ -41,4 +38,3 @@ internal readonly struct Range(Index start, Index end) : IEquatable<Range>
 
     public static Range All => new(Index.Start, Index.End);
 }
-#endif

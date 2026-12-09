@@ -1,6 +1,3 @@
-#if !FEATURE_HASHCODE
-#nullable enable
-
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
@@ -147,4 +144,3 @@ internal partial class HashCode
         return hc.ToHashCode();
     }
 }
-#endif

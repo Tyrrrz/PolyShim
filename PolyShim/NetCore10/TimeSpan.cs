@@ -1,6 +1,3 @@
-#if (NETFRAMEWORK && !NET40_OR_GREATER)
-#nullable enable
-
 using System;
 using System.Diagnostics.CodeAnalysis;
 
@@ -38,4 +35,3 @@ internal static class MemberPolyfills_NetCore10_TimeSpan
         }
     }
 }
-#endif

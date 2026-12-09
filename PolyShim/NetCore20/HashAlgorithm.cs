@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP2_0_OR_GREATER) || (NETSTANDARD && !NETSTANDARD2_0_OR_GREATER)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 using System.Security.Cryptography;
 
@@ -15,4 +12,3 @@ internal static class MemberPolyfills_NetCore20_HashAlgorithm
         public void Clear() => hashAlgorithm.Dispose();
     }
 }
-#endif

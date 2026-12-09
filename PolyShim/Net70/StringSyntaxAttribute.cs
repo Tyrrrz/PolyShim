@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 namespace System.Diagnostics.CodeAnalysis;
 
 // https://learn.microsoft.com/dotnet/api/system.diagnostics.codeanalysis.stringsyntaxattribute
@@ -56,4 +53,3 @@ internal partial class StringSyntaxAttribute
 
     public const string Xml = nameof(Xml);
 }
-#endif

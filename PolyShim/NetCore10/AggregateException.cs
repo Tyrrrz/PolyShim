@@ -1,6 +1,3 @@
-#if (NETFRAMEWORK && !NET40_OR_GREATER)
-#nullable enable
-
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
@@ -99,4 +96,3 @@ internal class AggregateException : Exception
         return text;
     }
 }
-#endif

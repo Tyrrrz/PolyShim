@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP2_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD && !NETSTANDARD2_1_OR_GREATER)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Runtime.CompilerServices;
@@ -22,4 +19,3 @@ internal sealed class AsyncMethodBuilderAttribute(Type builderType) : Attribute
 {
     public Type BuilderType { get; } = builderType;
 }
-#endif

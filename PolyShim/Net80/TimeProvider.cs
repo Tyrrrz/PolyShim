@@ -1,6 +1,3 @@
-#if !FEATURE_TIMEPROVIDER
-#nullable enable
-
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
@@ -86,4 +83,3 @@ internal abstract class TimeProvider
 #endif
     }
 }
-#endif

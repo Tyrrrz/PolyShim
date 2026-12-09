@@ -1,7 +1,3 @@
-#if !FEATURE_BASE64URL
-#if (NETCOREAPP && !NET9_0_OR_GREATER) || (NETSTANDARD) || (NETFRAMEWORK)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
@@ -208,5 +204,3 @@ internal static class Base64Url
 
     public static string EncodeToString(ReadOnlySpan<byte> source) => new(EncodeToChars(source));
 }
-#endif
-#endif

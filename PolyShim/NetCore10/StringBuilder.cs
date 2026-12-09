@@ -1,6 +1,3 @@
-#if (NETFRAMEWORK && !NET40_OR_GREATER)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
@@ -19,4 +16,3 @@ internal static class MemberPolyfills_NetCore10_StringBuilder
         }
     }
 }
-#endif

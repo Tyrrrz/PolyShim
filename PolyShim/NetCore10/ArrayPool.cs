@@ -1,6 +1,3 @@
-#if !FEATURE_ARRAYPOOL
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Buffers;
@@ -40,4 +37,3 @@ internal class ArrayPool<T>
 
     public static ArrayPool<T> Shared { get; } = new();
 }
-#endif

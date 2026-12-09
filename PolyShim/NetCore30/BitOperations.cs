@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP3_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Numerics;
@@ -131,4 +128,3 @@ internal static class BitOperations
     public static ulong RotateRight(ulong value, int offset) =>
         (value >> offset) | (value << (64 - offset));
 }
-#endif

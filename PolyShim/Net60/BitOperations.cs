@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET6_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 
@@ -57,4 +54,3 @@ internal static class MemberPolyfills_Net60_BitOperations
         }
     }
 }
-#endif

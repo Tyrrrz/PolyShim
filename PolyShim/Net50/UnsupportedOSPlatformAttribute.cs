@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Runtime.Versioning;
@@ -29,4 +26,3 @@ internal class UnsupportedOSPlatformAttribute(string platformName, string? messa
 {
     public string? Message { get; } = message;
 }
-#endif

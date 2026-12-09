@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System;
 using System.Buffers.Binary;
 using System.Diagnostics.CodeAnalysis;
@@ -185,4 +182,3 @@ internal static class MemberPolyfills_Net50_BinaryPrimitives
         }
     }
 }
-#endif

@@ -1,6 +1,4 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#if FEATURE_TASK && !FEATURE_ASYNC_LINQ
-#nullable enable
+#if FEATURE_TASK
 
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -179,5 +177,4 @@ internal static class MemberPolyfills_Net110_AsyncEnumerable
             );
     }
 }
-#endif
 #endif

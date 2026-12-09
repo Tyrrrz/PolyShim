@@ -1,9 +1,6 @@
-#if (NETFRAMEWORK && !NET40_OR_GREATER)
-#nullable enable
-
 using System.Collections.Generic;
-using System.Linq;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 
 #if !POLYSHIM_INCLUDE_COVERAGE
 [ExcludeFromCodeCoverage]
@@ -25,4 +22,3 @@ internal static class MemberPolyfills_NetCore10_String
             string.Join(separator, values.Select(v => ((object?)v)?.ToString()).ToArray());
     }
 }
-#endif

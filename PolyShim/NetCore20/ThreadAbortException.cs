@@ -1,5 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP2_0_OR_GREATER) || (NETSTANDARD && !NETSTANDARD2_0_OR_GREATER)
-#nullable enable
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Threading;
@@ -15,4 +13,3 @@ internal class ThreadAbortException : SystemException
 
     public object? ExceptionState => null;
 }
-#endif

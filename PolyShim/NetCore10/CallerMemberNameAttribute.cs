@@ -1,6 +1,3 @@
-#if (NETFRAMEWORK && !NET45_OR_GREATER)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System.Runtime.CompilerServices;
@@ -11,4 +8,3 @@ namespace System.Runtime.CompilerServices;
 [ExcludeFromCodeCoverage]
 #endif
 internal class CallerMemberNameAttribute : Attribute;
-#endif

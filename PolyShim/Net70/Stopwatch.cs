@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
@@ -39,4 +36,3 @@ internal static class MemberPolyfills_Net70_Stopwatch
             Stopwatch.GetElapsedTime(startingTimestamp, Stopwatch.GetTimestamp());
     }
 }
-#endif

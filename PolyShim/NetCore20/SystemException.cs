@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NETCOREAPP2_0_OR_GREATER) || (NETSTANDARD && !NETSTANDARD2_0_OR_GREATER)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 namespace System;
@@ -11,4 +8,3 @@ namespace System;
 #endif
 internal class SystemException(string? message = null, Exception? innerException = null)
     : Exception(message, innerException);
-#endif

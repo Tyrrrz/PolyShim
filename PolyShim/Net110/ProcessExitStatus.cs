@@ -1,7 +1,5 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 // ProcessExitStatus is a part of the System.Diagnostics.Process assembly
 #if FEATURE_PROCESS
-#nullable enable
 
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
@@ -20,5 +18,4 @@ internal sealed class ProcessExitStatus(int exitCode, bool canceled, PosixSignal
 
     public bool Canceled { get; } = canceled;
 }
-#endif
 #endif

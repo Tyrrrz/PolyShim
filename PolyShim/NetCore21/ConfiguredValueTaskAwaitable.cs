@@ -1,6 +1,4 @@
-#if !FEATURE_VALUETASK
 #if FEATURE_TASK
-#nullable enable
 
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
@@ -82,5 +80,4 @@ internal readonly struct ConfiguredValueTaskAwaitable<TResult>(
                 .UnsafeOnCompleted(continuation);
     }
 }
-#endif
 #endif

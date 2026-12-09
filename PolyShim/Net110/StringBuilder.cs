@@ -1,9 +1,6 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System;
-using System.Text;
 using System.Diagnostics.CodeAnalysis;
+using System.Text;
 
 #if !POLYSHIM_INCLUDE_COVERAGE
 [ExcludeFromCodeCoverage]
@@ -24,4 +21,3 @@ internal static class MemberPolyfills_Net110_StringBuilder
         }
     }
 }
-#endif

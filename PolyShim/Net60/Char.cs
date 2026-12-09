@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET6_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 
 #if !POLYSHIM_INCLUDE_COVERAGE
@@ -14,4 +11,3 @@ internal static class MemberPolyfills_Net60_Char
         public static bool IsAscii(char c) => (uint)c <= '\x7f';
     }
 }
-#endif

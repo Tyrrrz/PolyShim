@@ -1,9 +1,6 @@
-#if (NETFRAMEWORK && !NET40_OR_GREATER)
-#nullable enable
-
 using System.Buffers;
-using System.IO;
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 
 #if !POLYSHIM_INCLUDE_COVERAGE
 [ExcludeFromCodeCoverage]
@@ -37,4 +34,3 @@ internal static class MemberPolyfills_NetCore10_Stream
         public void CopyTo(Stream destination) => source.CopyTo(destination, 81920);
     }
 }
-#endif

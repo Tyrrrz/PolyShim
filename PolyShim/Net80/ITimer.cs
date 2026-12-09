@@ -1,6 +1,3 @@
-#if !FEATURE_TIMEPROVIDER
-#nullable enable
-
 namespace System.Threading;
 
 // https://learn.microsoft.com/dotnet/api/system.threading.itimer
@@ -12,4 +9,3 @@ internal interface ITimer : IDisposable
 {
     bool Change(TimeSpan dueTime, TimeSpan period);
 }
-#endif

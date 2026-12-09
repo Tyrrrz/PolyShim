@@ -1,6 +1,3 @@
-#if !FEATURE_RUNTIMEINFORMATION
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 
@@ -46,4 +43,3 @@ internal static class RuntimeInformation
     }
 #endif
 }
-#endif

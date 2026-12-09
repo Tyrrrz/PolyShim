@@ -1,9 +1,6 @@
-#if (NETFRAMEWORK && !NET40_OR_GREATER)
-#nullable enable
-
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
-using System.Diagnostics.CodeAnalysis;
 
 #if !POLYSHIM_INCLUDE_COVERAGE
 [ExcludeFromCodeCoverage]
@@ -17,4 +14,3 @@ internal static class MemberPolyfills_NetCore10_Path
             paths.Aggregate(string.Empty, Path.Combine);
     }
 }
-#endif

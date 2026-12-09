@@ -1,5 +1,4 @@
 #if !FEATURE_ASYNCINTERFACES
-#nullable enable
 
 using System.Diagnostics.CodeAnalysis;
 

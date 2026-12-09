@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET7_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
@@ -24,4 +21,3 @@ internal static class MemberPolyfills_Net70_Int64
         ) => long.TryParse(new string(s.ToArray()), provider, out result);
     }
 }
-#endif

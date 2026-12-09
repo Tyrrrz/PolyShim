@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET6_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 namespace System.Diagnostics.CodeAnalysis;
 
 // https://learn.microsoft.com/dotnet/api/system.diagnostics.codeanalysis.requiresassemblyfilesattribute
@@ -23,4 +20,3 @@ internal class RequiresAssemblyFilesAttribute(string? message) : Attribute
 
     public string? Url { get; init; }
 }
-#endif

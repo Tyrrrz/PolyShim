@@ -1,6 +1,4 @@
-#if (NETCOREAPP && !NET9_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
 #pragma warning disable CS9216
-#nullable enable
 
 using System.Diagnostics.CodeAnalysis;
 
@@ -18,4 +16,3 @@ internal class OverloadResolutionPriorityAttribute(int priority) : Attribute
 {
     public int Priority { get; } = priority;
 }
-#endif

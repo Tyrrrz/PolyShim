@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET8_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 
@@ -65,4 +62,3 @@ internal static class MemberPolyfills_Net80_BitOperations
             BitOperations.Crc32C(BitOperations.Crc32C(crc, (uint)data), (uint)(data >> 32));
     }
 }
-#endif

@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET5_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
@@ -46,4 +43,3 @@ internal static class MemberPolyfills_Net50_IntPtr
         }
     }
 }
-#endif

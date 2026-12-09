@@ -1,6 +1,3 @@
-#if (NETCOREAPP && !NET11_0_OR_GREATER) || (NETFRAMEWORK) || (NETSTANDARD)
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
@@ -117,4 +114,3 @@ internal sealed class StringStream(ReadOnlyMemory<char> text, Encoding encoding)
         base.Dispose(disposing);
     }
 }
-#endif
