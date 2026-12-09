@@ -2,7 +2,7 @@ using AwesomeAssertions;
 
 namespace PolyShim.Tests.Net110;
 
-public class ClosedTypeTests
+public class IsClosedTypeAttributeTests
 {
     private closed class Shape;
 
@@ -11,7 +11,7 @@ public class ClosedTypeTests
     private sealed class Square : Shape;
 
     [Test]
-    public void ClosedModifier_Test()
+    public void Initialization_Test()
     {
         // Act
         var shapes = new Shape[] { new Circle(), new Square() };
